@@ -469,7 +469,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div id="app" tabindex="-1"><main><div class="wrap"><p>載入中…</p></div></main></div>
 <footer class="foot"><div class="wrap">歷屆試題來源：教育部教師資格考試（tqa.rcpet.edu.tw）、臺北市國民中學教師聯合甄選公告。依著作權法第 9 條，依法令舉行之考試試題不受著作權保護。解析、參考答案與課本為本站自編並使用 AI 協助撰寫，未逐題人工審校，僅供參考，請以官方公告為準。<span id="foot-store">不登入時，作答紀錄只存在你這台裝置的瀏覽器。</span><nav class="flinks" aria-label="網站資訊"><a href="#privacy">隱私權政策</a><a href="#terms">服務條款</a><a href="#about">關於本站</a><a href="https://github.com/steve28818183232-glitch/teacher-exam-bank/issues" target="_blank" rel="noopener">問題回報</a></nav></div></footer>
 <div id="dlg"></div>
-<script src="data.js?v=5535f941"></script><script id="qdata" type="application/json">[]</script>
+<script src="data.js?v=5535f941"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script>window.FB_CONFIG={"apiKey": "AIzaSyAZhjkwVemO-h-n4-wwdevlUFTMlxr1yxE", "authDomain": "teacher-exam-bank.firebaseapp.com", "projectId": "teacher-exam-bank", "storageBucket": "teacher-exam-bank.firebasestorage.app", "messagingSenderId": "335687954778", "appId": "1:335687954778:web:760e739292893e1754c363"}</script>
+<script id="qdata" type="application/json">[]</script>
 <script id="bookdata" type="application/json">[]</script>
 <script id="skindata" type="application/json">[{"id":"cyber","name":"賽博龐克","sw":["#07060f","#ff2bd6","#00f0ff"]},{"id":"pixel","name":"像素風","sw":["#dfe7bd","#3b2f8f","#ffd700"]},{"id":"sweet","name":"可愛甜美","sw":["#fff0f5","#d0558a","#bfe8d6"]},{"id":"forest","name":"森林手帳","sw":["#e7e3cf","#2f4a32","#5a3e25"]},{"id":"night","name":"深夜護眼","sw":["#17130f","#e6b36a","#efe3d0"]},{"id":"retro","name":"復古報紙","sw":["#e9e2d0","#111111","#b00020"]},{"id":"ocean","name":"海洋","sw":["#e6f2f7","#0b4a6b","#0a62a8"]},{"id":"lofi","name":"咖啡廳夜讀","sw":["#1e1a2b","#ff9ec0","#ffb86b"]}]</script>
 <script>
@@ -560,7 +561,7 @@ async function fbFlush(){const ref=FB.db.collection('users').doc(fbUser.uid);con
   for(const a of atts)await ref.collection('atts').doc(a.id).set(a);
   note('已同步・'+(myName||'已登入'));pushStats()}catch(e){console.warn(e);note('雲端儲存失敗，已存本機')}}
 function summary(){let total=0,correct=0;Object.values(S.prog).forEach(p=>{total+=p.n||0;correct+=p.c||0});
- const wk=Date.now()-7*864e5;const o={name:(myName||'同學').slice(0,20),total,correct,week:S.atts.filter(a=>a.t>wk).reduce((x,a)=>x+(a.n||0),0),wrong:Object.keys(S.prog).filter(inWrong).length,last:FB.TS()};
+ const wk=Date.now()-7*864e5;const o={name:(myName||'同學').slice(0,20),total,correct,week:S.atts.filter(a=>a.t>wk).reduce((x,a)=>x+Object.values(a.ans||{}).filter(v=>v!==''&&v!=null).length,0),wrong:Object.keys(S.prog).filter(inWrong).length,last:FB.TS()};
  JJS.forEach((s,i)=>{const t=sstat('教檢',s,'past');o['d'+i]=t.seen;o['c'+i]=t.acc==null?-1:t.acc});return o}
 async function pushStats(force){if(!fbUser||!S.groups.length)return;if(!force&&Date.now()-statT<30000)return;statT=Date.now();const o=summary();
  for(const g of S.groups){try{await FB.db.doc('groups/'+g.id+'/members/'+fbUser.uid).set(o)}catch(e){console.warn(e)}}}
@@ -573,13 +574,13 @@ function form(html,btns){return new Promise(r=>{const {box,close}=openDlg(html+'
  const f=box.querySelector('input:not([type=checkbox])')||box.querySelector('[data-i]');f&&f.focus();form.box=box})}
 const AE={'auth/invalid-email':'email 格式不對','auth/missing-password':'請輸入密碼','auth/weak-password':'密碼至少 8 個字','auth/email-already-in-use':'這個 email 已經註冊過，請直接登入','auth/invalid-credential':'帳號或密碼錯誤','auth/wrong-password':'帳號或密碼錯誤','auth/user-not-found':'帳號或密碼錯誤','auth/too-many-requests':'嘗試太多次，請稍後再試','auth/popup-blocked':'彈出視窗被擋，請改用 email 登入','auth/popup-closed-by-user':'登入視窗被關掉了','auth/unauthorized-domain':'這個網址還沒加入授權網域'};
 async function loginDlg(msg){if(!FB)return;
- const r=await form(`<h3>登入帳號</h3><p class="small mute">登入後進度存在你自己的帳號，換手機、換電腦都接得上；別人看不到你的作答與筆記。</p>${msg?'<p class="small mark">'+esc(msg)+'</p>':''}
- <button class="pri" data-g style="width:100%;margin:6px 0 14px">用 Google 帳號登入</button>
- <div class="small mute" style="margin-bottom:6px">或用 email＋密碼</div><input id="f-mail" type="email" placeholder="email" style="width:100%;margin-bottom:8px" autocomplete="username"><input id="f-pw" type="password" placeholder="密碼（至少 8 個字）" style="width:100%" autocomplete="current-password">
- <label class="agree"><input type="checkbox" id="f-agree"> <span>我已閱讀並同意<a href="#terms" target="_blank" rel="noopener">服務條款</a>與<a href="#privacy" target="_blank" rel="noopener">隱私權政策</a>（第一次使用 Google 登入或註冊新帳號時需要勾選）</span></label>`,[['取消'],['忘記密碼'],['註冊新帳號'],['登入','pri']]);
+ const r=await form(`<h3>登入帳號</h3><p class="small mute">用 email＋密碼登入後，進度存在你自己的帳號，換手機、換電腦都接得上；別人看不到你的作答與筆記。</p>${msg?'<p class="small mark">'+esc(msg)+'</p>':''}
+ 
+ <input id="f-mail" type="email" placeholder="email" style="width:100%;margin-bottom:8px" autocomplete="username"><input id="f-pw" type="password" placeholder="密碼（至少 8 個字）" style="width:100%" autocomplete="current-password">
+ <label class="agree"><input type="checkbox" id="f-agree"> <span>我已閱讀並同意<a href="#terms" target="_blank" rel="noopener">服務條款</a>與<a href="#privacy" target="_blank" rel="noopener">隱私權政策</a>（註冊新帳號時需要勾選）</span></label>`,[['取消'],['忘記密碼'],['註冊新帳號'],['登入','pri']]);
  return r}
 async function doLogin(){if(!FB)return;let msg='';
- for(;;){const p=new Promise(res=>{setTimeout(()=>{const g=$('#dlg [data-g]'),ag=$('#f-agree'),rg=$('#dlg [data-i="2"]');const sync=()=>{g.disabled=!ag.checked;rg.disabled=!ag.checked};if(ag){ag.onchange=sync;sync()}if(g)g.onclick=async()=>{$('#dlg').innerHTML='';try{await FB.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());res({ok:1})}catch(e){res({err:AE[e.code]||e.message})}}},0)});
+ for(;;){const p=new Promise(res=>{setTimeout(()=>{const g=$('#dlg [data-g]'),ag=$('#f-agree'),rg=$('#dlg [data-i="2"]');const sync=()=>{if(g)g.disabled=!ag.checked;rg.disabled=!ag.checked};if(ag){ag.onchange=sync;sync()}if(g)g.onclick=async()=>{$('#dlg').innerHTML='';try{await FB.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());res({ok:1})}catch(e){res({err:AE[e.code]||e.message})}}},0)});
   const r=await Promise.race([loginDlg(msg),p]);if(r.ok)return;if(r.err){msg=r.err;continue}
   const m=(r['f-mail']||'').trim(),pw=r['f-pw']||'';if(r.i<=0)return;if(r.i===2&&pw.length<8){msg='密碼至少 8 個字';continue}
   try{if(r.i===1){await FB.auth.sendPasswordResetEmail(m);msg='重設密碼信已寄到 '+m;continue}
@@ -644,7 +645,7 @@ function scard(ex,s,go_){const t=sstat(ex,s,'past');const done=t.qs.length?Math.
 V.home=()=>{
  const dq=daily();const done=Object.values(S.prog);const tot=done.reduce((a,p)=>a+p.n,0),cor=done.reduce((a,p)=>a+p.c,0);
  const wn=Object.keys(S.prog).filter(inWrong).filter(id=>QM.has(id)).length;
- const td=S.atts.filter(a=>a.day===today()).reduce((a,x)=>a+x.n,0);
+ const td=S.atts.filter(a=>a.day===today()).reduce((a,x)=>a+Object.values(x.ans||{}).filter(v=>v!==''&&v!=null).length,0);
  const jzs=[...new Set(BUILT.filter(q=>q.src==='past'&&q.exam==='教甄').map(q=>q.subj))];
  $('#app').innerHTML=`<section class="hero"><div class="wrap hgrid">
  <div><h1>把歷屆<mark>一份一份</mark>寫熟</h1><p>收錄教檢 106～115 年中等學校四科、臺北市國中教甄 113～115 年的官方試題。可以整份模擬考或邊寫邊看解析，答錯的題目自動收進錯題本。</p>
@@ -733,8 +734,8 @@ V.privacy=()=>legalPage('隱私權政策',`
 <h2>三、蒐集的資料</h2>
 <p><b>不登入也能使用本站</b>；不登入時，資料只存在你自己這台裝置的瀏覽器裡，本站與維護者都拿不到。登入後會蒐集：</p>
 <div class="scroll"><table><thead><tr><th>資料</th><th>來源</th><th>誰看得到</th></tr></thead><tbody>
-<tr><td>email、登入帳號識別碼</td><td>你註冊或用 Google 登入時</td><td>只有你（以及提供登入服務的 Google Firebase）</td></tr>
-<tr><td>Google 帳號提供的姓名、大頭貼</td><td>用 Google 登入時由 Google 提供</td><td>本站不讀取、不顯示、不另外儲存</td></tr>
+<tr><td>email、登入帳號識別碼</td><td>你註冊時填寫</td><td>只有你（以及提供登入服務的 Google Firebase）</td></tr>
+
 <tr><td>暱稱、好友碼</td><td>你自己設定；好友碼由系統產生</td><td>你的好友與讀書會成員看得到暱稱</td></tr>
 <tr><td>作答紀錄、錯題、收藏、筆記、畫線、書籤、設定</td><td>你使用本站時產生</td><td>只有你</td></tr>
 <tr><td>進度摘要（累積題數、正確率、本週題數、錯題數、各科進度、最近作答時間）</td><td>由你的作答紀錄自動計算</td><td>你加入的讀書會成員</td></tr>
@@ -871,7 +872,8 @@ function skinDlg(){const cur=document.documentElement.dataset.skin||'';const all
 let FR={list:{},pres:{},reqs:[]},frUnsub=[],presT=null,presLast=0;
 const isOn=p=>p&&p.on&&p.at&&p.at.toMillis&&Date.now()-p.at.toMillis()<150000;
 const doingNow=()=>{const h=location.hash;return h.startsWith('#book')?'讀課本':h==='#exam'?'寫題目':h.startsWith('#result')?'看解析':'在網站上'};
-const todayN=()=>S.atts.filter(a=>a.day===today()).reduce((x,a)=>x+(a.n||0),0);
+const ansN=a=>Object.values(a.ans||{}).filter(v=>v!==''&&v!=null).length;
+const todayN=()=>S.atts.filter(a=>a.day===today()).reduce((x,a)=>x+ansN(a),0);
 function presence(on){if(!fbUser)return;presLast=Date.now();FB.db.doc('presence/'+fbUser.uid).set({name:(myName||'同學').slice(0,20),at:FB.TS(),on:!!on,doing:on?doingNow():'',today:todayN()}).catch(()=>{})}
 function presStart(){presence(true);clearInterval(presT);presT=setInterval(()=>{if(document.visibilityState==='visible')presence(true);frPaint()},60000)}
 document.addEventListener('visibilitychange',()=>{if(fbUser)presence(document.visibilityState==='visible')});
@@ -1034,7 +1036,7 @@ V.groups=async()=>{
  $('#g-new').onclick=async()=>{const n=$('#g-name').value.trim().slice(0,30);if(!n)return;let id='';for(let i=0;i<8;i++)id+=CODE[Math.floor(Math.random()*CODE.length)];
   try{await FB.db.doc('groups/'+id).set({name:n,owner:fbUser.uid,createdAt:FB.TS()});S.groups.push({id,name:n});save('groups');await pushStats(true);V.groups()}catch(e){ask('<h3>建立失敗</h3><p>'+esc(e.message)+'</p>',[['好','pri']])}};
  $('#g-join').onclick=async()=>{const id=$('#g-code').value.trim().toUpperCase();if(!/^[A-Z2-9]{8}$/.test(id))return ask('<p>邀請碼是 8 個英文字母或數字。</p>',[['好','pri']]);if(S.groups.some(g=>g.id===id))return V.groups();
-  try{const g=await FB.db.doc('groups/'+id).get();if(!g.exists)return ask('<p>找不到這個讀書會，請確認邀請碼。</p>',[['好','pri']]);S.groups.push({id,name:g.data().name});save('groups');await pushStats(true);V.groups()}catch(e){ask('<h3>加入失敗</h3><p>'+esc(e.message)+'</p>',[['好','pri']])}};
+  try{const g=await FB.db.doc('groups/'+id).get();if(!g.exists)return ask('<p>找不到這個讀書會，請確認邀請碼。</p>',[['好','pri']]);await FB.db.doc('groups/'+id+'/members/'+fbUser.uid).set(summary());S.groups.push({id,name:g.data().name});save('groups');V.groups()}catch(e){ask('<h3>加入失敗</h3><p>'+(e.code==='permission-denied'?'你可能已經被這個讀書會的房主移出，無法再加入。':esc(e.message))+'</p>',[['好','pri']])}};
  const box=$('#g-list');if(!S.groups.length){box.innerHTML='<div class="card"><p>還沒有加入任何讀書會。建立一個，把邀請碼傳給夥伴；或輸入別人給你的邀請碼。</p></div>';return}
  box.innerHTML='';const tot=JJS.map(s=>sstat('教檢',s,'past').qs.length);
  for(const g of S.groups){const d=document.createElement('div');d.className='card';d.innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(g.name)}</h2><div class="row"><span class="small mute">邀請碼</span><b class="hand" style="font-size:22px;letter-spacing:.08em">${esc(g.id)}</b><button class="sm" data-cp>複製</button><button class="sm" data-leave>退出</button></div></div><div class="gm"><p class="mute small">載入中…</p></div>`;box.appendChild(d);
@@ -1048,7 +1050,7 @@ V.groups=async()=>{
     ${owner&&m.id!==fbUser.uid?`<button class="sm" data-kick="${esc(m.id)}" style="margin-top:10px">移出讀書會</button>`:''}</div>`).join('')}</div>`;
    d.querySelectorAll('[data-kick]').forEach(b=>b.onclick=async()=>{if(!await ask('<h3>移出這位成員？</h3><p>移出後對方無法再用邀請碼加回來。</p>',[['取消'],['移出並封鎖','red']]))return;const bt=FB.db.batch();bt.set(FB.db.doc('groups/'+g.id+'/bans/'+b.dataset.kick),{at:FB.TS()});bt.delete(FB.db.doc('groups/'+g.id+'/members/'+b.dataset.kick));await bt.commit().catch(e=>toast(e.message));V.groups()});
    if(owner){const x=document.createElement('button');x.className='sm';x.textContent='解散讀書會';x.style.marginTop='12px';d.appendChild(x);x.onclick=async()=>{if(await ask('<h3>解散「'+esc(g.name)+'」？</h3><p>所有成員的進度摘要都會刪除，無法復原。</p>',[['取消'],['解散','red']])!==1)return;try{for(const sub of ['members','bans']){const xs=await FB.db.collection('groups/'+g.id+'/'+sub).get();for(const y of xs.docs)await y.ref.delete()}await FB.db.doc('groups/'+g.id).delete()}catch(e){toast(e.message)}S.groups=S.groups.filter(y=>y.id!==g.id);save('groups');V.groups()}}}
-  catch(e){d.querySelector('.gm').innerHTML='<p class="mark small">讀不到成員：'+esc(e.message)+'</p>'}}
+  catch(e){d.querySelector('.gm').innerHTML='<p class="mark small">'+(e.code==='permission-denied'?'你已經不在這個讀書會了（可能被房主移出）。可以按「退出」把它從清單移除。':'讀不到成員：'+esc(e.message))+'</p>'}}
 };
 
 /* ---------- 單題區塊（每日一題、錯題本練習用） ---------- */
