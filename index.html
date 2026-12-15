@@ -348,6 +348,28 @@ main>.wrap>.seg{margin-top:4px}
 .bk-note{margin-top:36px;padding-top:22px;border-top:1px dashed var(--line);font-size:16px;line-height:1.6}
 .note-it textarea{width:100%}
 
+/* 課本：目錄可收起；預設收起，讓右欄筆記一直在旁邊 */
+.bk-tocbtn{display:inline-flex!important}
+.bk{grid-template-columns:250px minmax(0,1fr) 300px}
+.bk.toc-off{grid-template-columns:minmax(0,1fr) 300px}.bk.toc-off .bk-toc{display:none}
+.bk-rail{grid-column:auto!important;position:sticky!important;top:120px;max-width:none!important;margin:0!important;max-height:calc(100vh - 140px);overflow:auto}
+@media(max-width:1359px){.bk,.bk.toc-off{grid-template-columns:minmax(0,1fr) 290px}.bk-toc{display:none!important}}
+@media(max-width:1099px){.bk,.bk.toc-off{grid-template-columns:minmax(0,1fr)}.bk-rail{position:static!important;max-height:none;max-width:760px!important;margin:0 auto!important;width:100%}}
+.bk:not(.toc-off) .bk-stage{grid-template-columns:40px minmax(0,1fr) 40px;gap:12px}
+/* 讀書音樂 */
+#music{position:fixed;right:152px;bottom:16px;z-index:15}
+.mubtn{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
+.mubtn.playing{background:var(--c);color:#fff;border-color:transparent;animation:mupulse 2.4s ease-in-out infinite}
+@keyframes mupulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 22%,transparent)}}
+.mupanel{position:absolute;right:-136px;bottom:58px;width:min(340px,92vw);background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.45)}
+.mupanel .chips button{min-height:36px;font-size:14px}
+#ytmini{position:fixed;left:16px;bottom:16px;z-index:16;width:300px;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 16px 40px -16px rgba(0,0,0,.6)}
+#ytmini .ytbar{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 4px 12px;background:#111;color:#fff}#ytmini .ytbar .sm{min-height:30px;padding:2px 10px;background:#222;color:#fff;border-color:#333}
+#ytmini iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+@media(max-width:760px){#music{bottom:82px;right:144px}#ytmini{bottom:82px;width:220px}.mupanel{right:-128px}}
+@media(prefers-reduced-motion:reduce){.mubtn.playing{animation:none}}
+.bk-page mark{background:linear-gradient(transparent 58%,rgba(255,213,74,.6) 58%);color:inherit;padding:0 .05em}
+
 /* ===== 共用規則（所有風格） ===== */
 
 :root[data-skin] body{font-family:var(--font-body);font-size:var(--fs,16px);line-height:var(--lh,1.65)}
@@ -1396,7 +1418,7 @@ V.privacy=()=>legalPage('隱私權政策',`
 <h2>四、利用期間、地區、對象與方式</h2><ul>
 <li><b>期間</b>：帳號存在期間。你刪除帳號時，本站會立即刪除上表資料；雲端服務商的備份依其政策可能於短期內自動清除。</li>
 <li><b>地區</b>：資料存放在 Google Cloud（Firebase）資料中心，本站設定為台灣區域。網站本身由 GitHub Pages 託管。</li>
-<li><b>對象</b>：你本人；上表「誰看得到」所列的好友與讀書會成員；以及為了提供服務而處理資料的服務商：Google（Firebase Authentication、Cloud Firestore、Firebase 程式庫）與 GitHub（網站託管，會留有包含 IP 位址的存取紀錄）。</li>
+<li><b>對象</b>：你本人；上表「誰看得到」所列的好友與讀書會成員；以及為了提供服務而處理資料的服務商：Google（Firebase Authentication、Cloud Firestore、Firebase 程式庫）與 GitHub（網站託管，會留有包含 IP 位址的存取紀錄）。只有在你自己選擇播放 YouTube 音樂時，才會載入 YouTube（Google）的播放器，該部分適用 YouTube 的隱私權政策；內建輕音樂則完全在你的瀏覽器裡合成，不連線到任何外部服務。</li>
 <li><b>方式</b>：以電腦自動處理，不做人工審閱，不做自動化評分或分析你的個人特徵。</li></ul>
 <h2>五、你的權利</h2><p>依《個人資料保護法》第 3 條，你可以：</p><ul>
 <li>查詢、閱覽：登入後在「紀錄」頁就能看到你的全部資料。</li>
@@ -1476,6 +1498,71 @@ function dataCard(){return `<div class="card" style="margin-top:24px"><h2>我的
  <div class="row"><button class="sm" id="d-exp">匯出我的資料</button><button class="sm" id="d-clr">清除這台裝置的資料</button>${fbUser||db?'<button class="sm red" id="d-del">刪除帳號與所有資料</button>':''}</div></div>`}
 function bindDataCard(){$('#d-exp')&&($('#d-exp').onclick=exportData);$('#d-clr')&&($('#d-clr').onclick=clearLocal);$('#d-del')&&($('#d-del').onclick=deleteAccount)}
 
+/* ---------- 讀書音樂：內建即時合成的輕音樂＋YouTube ---------- */
+const MU={ctx:null,master:null,rev:null,on:{},vol:(()=>{const v=parseFloat(loadL('texam-vol'));return isNaN(v)?0.5:v})(),last:loadL('texam-mu')||['piano'],auto:!!loadL('texam-muauto')};
+function mctx(){if(!MU.ctx){MU.ctx=new AudioContext();MU.master=MU.ctx.createGain();MU.master.gain.value=MU.vol;const cp=MU.ctx.createDynamicsCompressor();MU.master.connect(cp).connect(MU.ctx.destination);
+ const c=MU.ctx,len=c.sampleRate*3,b=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+ MU.rev=c.createConvolver();MU.rev.buffer=b;const wg=c.createGain();wg.gain.value=.55;MU.rev.connect(wg).connect(MU.master)}
+ if(MU.ctx.state==='suspended')MU.ctx.resume();return MU.ctx}
+function noiseBuf(type,sec){const c=MU.ctx,len=Math.floor(c.sampleRate*(sec||4)),b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);let l=0,b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+ for(let i=0;i<len;i++){const w=Math.random()*2-1;if(type==='white')d[i]=w*.4;else if(type==='pink'){b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.1;b6=w*.115926}else{l=(l+.02*w)/1.02;d[i]=l*3.2}}return b}
+function loopNoise(type,gain,chain){const c=MU.ctx,s=c.createBufferSource();s.buffer=noiseBuf(type);s.loop=true;const g=c.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(gain,c.currentTime+1.5);let n=s;(chain||[]).forEach(f=>{n.connect(f);n=f});n.connect(g).connect(MU.master);s.start();return ()=>{g.gain.linearRampToValueAtTime(0,c.currentTime+.8);setTimeout(()=>{try{s.stop()}catch(e){}},900)}}
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+function tone(f,t,dur,vel,wet,type){const c=MU.ctx,o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();o.type=type||'sine';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*2.001;
+ const g2=c.createGain();g2.gain.value=.18;lp.type='lowpass';lp.frequency.value=2400;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vel,t+.012);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ o.connect(g);o2.connect(g2).connect(g);g.connect(lp);lp.connect(MU.master);if(wet){const w=c.createGain();w.gain.value=wet;lp.connect(w).connect(MU.rev)}o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05)}
+const TR={
+ piano:{name:'鋼琴氛圍',start(){const chords=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,64]],scale=[72,74,76,79,81,84];let ci=0,stop=false;
+  const chord=()=>{if(stop)return;const t=MU.ctx.currentTime+.05;chords[ci].forEach((m,i)=>tone(mtof(m-12),t+i*.06,4.5,.05,.6));ci=(ci+1)%chords.length;setTimeout(chord,8000)};
+  const note=()=>{if(stop)return;const ch=chords[(ci+3)%4];const pool=scale.filter(m=>ch.some(x=>(m-x)%12===0)||Math.random()<.35);const m=pool[Math.floor(Math.random()*pool.length)]||72;tone(mtof(m),MU.ctx.currentTime+.02,3.2,.07,.7);setTimeout(note,1100+Math.random()*1900)};
+  chord();setTimeout(note,900);return ()=>{stop=true}}},
+ lofi:{name:'Lo-fi 節拍',start(){const c=MU.ctx,bpm=72,spb=60/bpm,prog=[[62,65,69,72],[55,59,62,65],[60,64,67,71],[57,61,64,67]];let next=c.currentTime+.1,step=0,stop=false;
+  const crack=loopNoise('brown',.05,[(()=>{const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=800;return f})()]);
+  const hit=(t,kind)=>{if(kind==='kick'){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(42,t+.18);g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(MU.master);o.start(t);o.stop(t+.4)}
+   else{const s=c.createBufferSource();s.buffer=noiseBuf('white',.25);const f=c.createBiquadFilter(),g=c.createGain();f.type=kind==='hat'?'highpass':'bandpass';f.frequency.value=kind==='hat'?7000:1800;g.gain.setValueAtTime(kind==='hat'?.06:.22,t);g.gain.exponentialRampToValueAtTime(.001,t+(kind==='hat'?.05:.18));s.connect(f).connect(g).connect(MU.master);s.start(t);s.stop(t+.25)}};
+  const tick=()=>{if(stop)return;while(next<c.currentTime+.2){const e=step%8,bar=Math.floor(step/8)%4;const sw=e%2?spb*.08:0;
+    if(e===0||e===5)hit(next,'kick');if(e===2||e===6)hit(next,'snare');hit(next+sw,'hat');
+    if(e===0)prog[bar].forEach((m,i)=>tone(mtof(m),next+i*.02,spb*3.6,.045,.35,'triangle'));
+    next+=spb/2;step++}setTimeout(tick,25)};tick();return ()=>{stop=true;crack()}}},
+ rain:{name:'雨聲',start(){const c=MU.ctx,hp=c.createBiquadFilter(),lp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=500;lp.type='lowpass';lp.frequency.value=7000;const st=loopNoise('pink',.55,[hp,lp]);let stop=false;
+  const drop=()=>{if(stop)return;const s=c.createBufferSource();s.buffer=noiseBuf('white',.05);const f=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime;f.type='bandpass';f.frequency.value=1800+Math.random()*3500;f.Q.value=6;g.gain.setValueAtTime(.12*Math.random(),t);g.gain.exponentialRampToValueAtTime(.001,t+.04);s.connect(f).connect(g).connect(MU.master);s.start(t);s.stop(t+.06);setTimeout(drop,20+Math.random()*90)};drop();return ()=>{stop=true;st()}}},
+ stream:{name:'溪流',start(){const c=MU.ctx,bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=700;bp.Q.value=.6;const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=.13;lg.gain.value=350;lfo.connect(lg).connect(bp.frequency);lfo.start();const st=loopNoise('brown',.9,[bp]);return ()=>{st();setTimeout(()=>lfo.stop(),900)}}},
+ white:{name:'白噪音',start(){return loopNoise('white',.25)}},
+ pink:{name:'粉紅噪音',start(){return loopNoise('pink',.6)}},
+ brown:{name:'棕噪音',start(){return loopNoise('brown',.6)}}};
+function muToggle(k,force){mctx();const on=!!MU.on[k];const want=force==null?!on:force;if(want&&!on)MU.on[k]=TR[k].start();if(!want&&on){MU.on[k]();delete MU.on[k]}
+ MU.last=Object.keys(MU.on).length?Object.keys(MU.on):MU.last;try{localStorage.setItem('texam-mu',JSON.stringify(MU.last))}catch(e){}muPaint()}
+function muStopAll(){Object.keys(MU.on).forEach(k=>muToggle(k,false))}
+function muAuto(){if(MU.auto&&!Object.keys(MU.on).length&&!MU.yt)MU.last.forEach(k=>TR[k]&&muToggle(k,true))}
+function ytParse(u){try{const x=new URL(u.trim());let v=x.searchParams.get('v'),list=x.searchParams.get('list');if(x.hostname.endsWith('youtu.be'))v=x.pathname.slice(1);if(/\/(live|embed|shorts)\//.test(x.pathname))v=x.pathname.split('/')[2];
+ if(!/youtube\.com$|youtu\.be$/.test(x.hostname.replace(/^www\.|^music\.|^m\./,'')))return null;v=v&&/^[\w-]{6,20}$/.test(v)?v:null;list=list&&/^[\w-]{6,80}$/.test(list)?list:null;if(!v&&!list)return null;
+ return 'https://www.youtube-nocookie.com/embed/'+(v||'videoseries')+'?autoplay=1&rel=0'+(list?'&list='+list:'')}catch(e){return null}}
+function ytPlay(url){const src=ytParse(url);if(!src){toast('看不懂這個連結，請貼 YouTube 或 YouTube Music 的影片或播放清單網址');return}
+ let d=$('#ytmini');if(!d){d=document.createElement('div');d.id='ytmini';document.body.appendChild(d)}
+ d.innerHTML=`<div class="ytbar"><span class="small">YouTube</span><button class="sm" data-ytx aria-label="關閉 YouTube 播放器">×</button></div><iframe src="${esc(src)}" title="YouTube 音樂播放器" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+ d.querySelector('[data-ytx]').onclick=()=>{d.remove();MU.yt=null;muPaint()};MU.yt=url;try{localStorage.setItem('texam-yt',JSON.stringify(url))}catch(e){}muPaint()}
+function muPaint(){const p=$('#mupanel');const n=Object.keys(MU.on).length+(MU.yt?1:0);const b=$('#mubtn');if(b){b.classList.toggle('playing',n>0);b.setAttribute('aria-label',n?'讀書音樂（播放中）':'讀書音樂')}
+ if(!p||p.hidden)return;p.querySelectorAll('[data-tr]').forEach(x=>{const on=!!MU.on[x.dataset.tr];x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
+function musicInit(){const isArt=!!(window.claude&&window.claude.use);const w=document.createElement('div');w.id='music';
+ w.innerHTML=`<button class="mubtn" id="mubtn" aria-label="讀書音樂" aria-expanded="false" aria-controls="mupanel"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+ <div class="mupanel" id="mupanel" hidden><div class="row" style="justify-content:space-between"><b class="hand" style="font-size:18px">讀書音樂</b><button class="sm" data-mx>收起</button></div>
+ <div class="small mute" style="margin:6px 0 8px">內建輕音樂（網站即時合成，可以同時開好幾種）</div>
+ <div class="chips">${Object.entries(TR).map(([k,t])=>`<button data-tr="${k}" aria-pressed="false">${t.name}</button>`).join('')}</div>
+ <label class="row small" style="margin-top:12px">音量 <input type="range" min="0" max="1" step=".05" value="${MU.vol}" id="muvol" style="flex:1;min-height:auto" aria-label="音量"></label>
+ <label class="agree" style="margin-top:6px"><input type="checkbox" id="muauto" ${MU.auto?'checked':''}> <span>番茄鐘開始專注時，自動播放上次選的音樂</span></label>
+ <div class="row" style="margin-top:8px"><button class="sm" data-mstop>全部停止</button></div>
+ <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+ <div class="small mute" style="margin-bottom:6px">YouTube／YouTube Music</div>
+ ${isArt?'<p class="small mute">這個版本因為安全限制不能嵌入 YouTube，請到 GitHub 分享版使用。</p>':`<div class="row"><input id="ytu" placeholder="貼上 YouTube 或 YouTube Music 連結" style="flex:1 1 180px" value="${esc(loadL('texam-yt')||'')}" aria-label="YouTube 連結"><button class="pri sm" data-yt>播放</button></div>
+ <div class="row small" style="margin-top:8px">試試：<button class="sm" data-ytp="https://www.youtube.com/watch?v=jfKfPfyJRdk">Lofi Girl 直播</button></div>
+ <p class="small mute" style="margin-top:8px">播放時會載入 YouTube（Google）的播放器，並在角落顯示小視窗；內容由 YouTube 提供。</p>`}</div>`;
+ document.body.appendChild(w);const p=$('#mupanel'),b=$('#mubtn');
+ b.onclick=()=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));muPaint()};w.querySelector('[data-mx]').onclick=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
+ w.querySelectorAll('[data-tr]').forEach(x=>x.onclick=()=>muToggle(x.dataset.tr));w.querySelector('[data-mstop]').onclick=muStopAll;
+ $('#muvol').oninput=e=>{MU.vol=+e.target.value;if(MU.master)MU.master.gain.value=MU.vol;try{localStorage.setItem('texam-vol',String(MU.vol))}catch(e){}};
+ $('#muauto').onchange=e=>{MU.auto=e.target.checked;try{localStorage.setItem('texam-muauto',JSON.stringify(MU.auto))}catch(e){}};
+ if(!isArt){w.querySelector('[data-yt]').onclick=()=>ytPlay($('#ytu').value);w.querySelector('[data-ytp]').onclick=e=>{$('#ytu').value=e.target.dataset.ytp;ytPlay(e.target.dataset.ytp)}}}
+
 /* ---------- 番茄鐘（每一頁右下角） ---------- */
 const PK='texam-pomo';const PO=Object.assign({w:25,b:5,mode:'w',left:25*60,end:0,day:'',cnt:0,open:0},loadL(PK)||{});
 const pSave=()=>{try{localStorage.setItem(PK,JSON.stringify(PO))}catch(e){}};
@@ -1498,7 +1585,7 @@ function pomoInit(){const el=document.createElement('div');el.id='pomo';
  document.body.appendChild(el);
  el.querySelectorAll('.pt').forEach(()=>{});
  el.querySelector('[data-po]').onclick=()=>{PO.open=1;pSave();pomoPaint()};el.querySelector('[data-px]').onclick=()=>{PO.open=0;pSave();pomoPaint()};
- el.querySelector('[data-pg]').onclick=()=>{try{actx=actx||new AudioContext()}catch(e){}if(PO.end){PO.left=pLeft();PO.end=0}else PO.end=Date.now()+PO.left*1000;pSave();pomoPaint()};
+ el.querySelector('[data-pg]').onclick=()=>{try{actx=actx||new AudioContext()}catch(e){}if(PO.end){PO.left=pLeft();PO.end=0}else{PO.end=Date.now()+PO.left*1000;if(PO.mode==='w')muAuto()}pSave();pomoPaint()};
  el.querySelector('[data-pr]').onclick=()=>{PO.end=0;PO.mode='w';PO.left=PO.w*60;pSave();pomoPaint()};
  el.querySelector('[data-ps]').onclick=()=>{PO.end=0;PO.mode=PO.mode==='w'?'b':'w';PO.left=(PO.mode==='w'?PO.w:PO.b)*60;pSave();pomoPaint()};
  el.querySelector('[data-pw]').onchange=e=>{PO.w=Math.max(5,Math.min(90,+e.target.value||25));if(!PO.end&&PO.mode==='w')PO.left=PO.w*60;pSave();pomoPaint()};
@@ -1627,9 +1714,9 @@ V.book=sid=>{
   ${(b.h||[]).length?`<div class="small mute" style="margin-top:14px">我畫的線</div><div class="hls">${b.h.map((h,i)=>`<div><span class="hlx h-${esc(h.c)}">${esc(h.t)}</span><button class="sm" data-rmh="${i}" aria-label="刪除這段畫線">×</button></div>`).join('')}</div>`:'<p class="small mute" style="margin-top:14px">選取書頁上的文字就能畫線。</p>'}`;
  const qsec=`<div class="sec"><h2 style="margin:0">這一節的題目（${qs.length}）</h2>${qs.filter(q=>q.type==='mc'&&q.ans!=null).length?`<button class="pri sm" id="b-drill">練這節的選擇題</button>`:''}</div><div class="list" id="b-qs"></div>${mine.length?`<h3 style="margin-top:22px">我標到這節的題目</h3><div class="list" id="b-mine"></div>`:''}`;
  const root=$('#bookroot');const inplace=!!(root&&root.dataset.subj===subj);
- if(!inplace){$('#app').innerHTML=head+`<main style="--c:${col(subj)};padding-top:22px"><div class="wrap"><div class="bk" id="bookroot" data-subj="${esc(subj)}">
+ if(!inplace){$('#app').innerHTML=head+`<main style="--c:${col(subj)};padding-top:22px"><div class="wrap"><div class="bk ${S.settings.tocOpen?'':'toc-off'}" id="bookroot" data-subj="${esc(subj)}">
   <aside class="bk-toc toc" id="toc" aria-label="目錄">${tocHTML(bk,sid)}</aside>
-  <div class="bk-main"><div class="bk-bar"><button class="sm bk-tocbtn" id="b-toc">☰ 目錄</button><button class="sm" id="b-rc" title="把關鍵詞遮起來，點一下才顯示"></button><button class="sm" id="b-fm" aria-label="字變小">A−</button><button class="sm" id="b-fp" aria-label="字變大">A＋</button><button class="sm" id="b-np"></button><span class="bk-pos" id="bpos" aria-live="polite"></span></div>
+  <div class="bk-main"><div class="bk-bar"><button class="sm bk-tocbtn" id="b-toc" aria-controls="toc">☰ 目錄</button><button class="sm" id="b-rc" title="把關鍵詞遮起來，點一下才顯示"></button><button class="sm" id="b-fm" aria-label="字變小">A−</button><button class="sm" id="b-fp" aria-label="字變大">A＋</button><button class="sm" id="b-np"></button><span class="bk-pos" id="bpos" aria-live="polite"></span></div>
    <div class="bk-stage"><button class="pg prev" id="pgp" aria-label="上一頁">‹</button><article class="bk-page" id="spread"></article><button class="pg next" id="pgn" aria-label="下一頁">›</button></div>
    <section class="card bk-qsec" id="bqs"></section></div>
   <aside class="bk-rail card" id="brail" aria-label="本節工具"></aside></div></div></main>
@@ -1663,7 +1750,7 @@ function bookStatic(){const sp=$('#spread');
   const h=e.target.closest('.hlx');if(h&&!String(getSelection()))hlMenu(V.book.sid,+h.dataset.h,h)});
  let tx=0,ty=0;sp.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});sp.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(d)>70&&Math.abs(d)>Math.abs(dy)*1.5&&!String(getSelection()))V.book.flip(d<0?1:-1)});
  sp.addEventListener('mouseup',()=>setTimeout(()=>hlPick(V.book.sid),0));sp.addEventListener('touchend',()=>setTimeout(()=>hlPick(V.book.sid),250));
- const dr=$('#drawer');$('#b-toc').onclick=()=>{dr.hidden=false;const on=dr.querySelector('a.on');on&&on.scrollIntoView({block:'center'})};$('#b-dx').onclick=()=>dr.hidden=true;dr.onclick=e=>{if(e.target===dr||e.target.closest('a'))dr.hidden=true};
+ const dr=$('#drawer');$('#b-toc').onclick=()=>{if(innerWidth>=1360){S.settings.tocOpen=!S.settings.tocOpen;save('settings');$('#bookroot').classList.toggle('toc-off',!S.settings.tocOpen);$('#b-toc').setAttribute('aria-expanded',String(!!S.settings.tocOpen));return}dr.hidden=false;const on=dr.querySelector('a.on');on&&on.scrollIntoView({block:'center'})};$('#b-dx').onclick=()=>dr.hidden=true;dr.onclick=e=>{if(e.target===dr||e.target.closest('a'))dr.hidden=true};
  $('#b-rc').onclick=()=>{S.settings.recall=!S.settings.recall;save('settings');V.book(V.book.sid)};
  $('#b-np').onclick=()=>{S.settings.notePos=S.settings.notePos==='end'?'side':'end';save('settings');V.book(V.book.sid);toast(S.settings.notePos==='end'?'筆記改放在書頁最後面':'筆記改放在右側')};
  $('#b-fm').onclick=()=>{S.settings.bfs=Math.max(14,(S.settings.bfs||17)-1);save('settings');sp.style.setProperty('--bfs',S.settings.bfs+'px')};
@@ -1997,7 +2084,7 @@ V.stats=()=>{const at=S.atts.slice().reverse();const last=S.atts.filter(a=>a.m).
  <h2 style="margin-top:24px">歷次作答</h2><div class="scroll"><table><thead><tr><th>日期</th><th>範圍</th><th>得分</th><th>用時</th></tr></thead><tbody>${at.map(a=>`<tr><td>${esc(a.day)}</td><td><a href="#result-${esc(a.id)}">${esc(a.label)}</a></td><td>${a.m?Math.round(a.c/a.m*100)+'分':'問答'}</td><td>${fmt(a.dur)}</td></tr>`).join('')||'<tr><td colspan="4" class="mute">還沒有紀錄</td></tr>'}</tbody></table></div></div>
  <div class="card"><h2>教檢歷屆</h2><div class="bars">${subjBars('past','教檢')}</div><h2 style="margin-top:20px">教甄歷屆</h2><div class="bars">${subjBars('past','教甄')}</div><h2 style="margin-top:20px">自編模擬題</h2><div class="bars">${subjBars('self','教檢')}${subjBars('self','教甄')}</div></div></div></div></main>`};
 
-$('#skipb').onclick=()=>{const m=$('#app main')||$('#app');m.setAttribute('tabindex','-1');m.focus()};document.body.insertAdjacentHTML('beforeend','<div id="live" class="sr" aria-live="polite"></div>');$('#acct').onclick=acctMenu;$('#skin').onclick=skinDlg;pomoInit();fbInit();
+$('#skipb').onclick=()=>{const m=$('#app main')||$('#app');m.setAttribute('tabindex','-1');m.focus()};document.body.insertAdjacentHTML('beforeend','<div id="live" class="sr" aria-live="polite"></div>');$('#acct').onclick=acctMenu;$('#skin').onclick=skinDlg;pomoInit();musicInit();fbInit();
 route();
 }
 </script>
