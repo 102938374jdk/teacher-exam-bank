@@ -292,11 +292,67 @@ main>.wrap>.seg{margin-top:4px}
 .ordiv{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;margin:10px 0}.ordiv::before,.ordiv::after{content:"";flex:1;height:1px;background:var(--line)}
 .rcbox{font:700 22px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.06em;text-align:center;padding:16px;border:2px dashed var(--line);border-radius:12px;margin:12px 0;user-select:all;word-break:break-all;background:var(--bg)}
 
+/* ===== 課本：三欄閱讀版面＋書頁＋心智圖 ===== */
+.bk{display:grid;grid-template-columns:250px minmax(0,1fr) 280px;gap:28px;align-items:start}
+@media(max-width:1279px){.bk{grid-template-columns:240px minmax(0,1fr)}.bk-rail{grid-column:2}}
+@media(max-width:959px){.bk{grid-template-columns:minmax(0,1fr)}.bk-toc{display:none!important}.bk-rail{grid-column:auto}}
+.bk-toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+.bk-tocbtn{display:none!important}@media(max-width:959px){.bk-tocbtn{display:inline-flex!important}}
+.bk-rail{position:sticky;top:76px;padding:18px}@media(max-width:1279px){.bk-rail{position:static;max-width:760px;width:100%;margin:0 auto}}
+.bk-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:760px;margin:0 auto 14px}.bk-hint{margin-left:auto}
+.bk-stage{position:relative;max-width:760px;margin:0 auto}
+.bk-page{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:6px 14px 14px 6px;padding:clamp(24px,5vw,54px) clamp(20px,5vw,58px) 60px;font-size:var(--bfs,17px);line-height:1.85;scroll-margin-top:84px;box-shadow:0 1px 2px rgba(0,0,0,.05),5px 5px 0 -1px var(--paper),5px 5px 0 0 var(--line),10px 10px 0 -1px var(--paper),10px 10px 0 0 var(--line),0 22px 44px -26px rgba(40,30,10,.35)}
+.bk-eyebrow{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;color:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,white));border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:24px}.bk-eyebrow span{color:var(--mute);font-weight:400}
+.bk-title{font-size:clamp(28px,3.4vw,38px);line-height:1.2;margin:0 0 12px;text-wrap:balance}.bk-title:focus{outline:none}
+.bk-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px}.tag.bad{background:var(--redbg);color:var(--red)}.tag.ok{background:var(--okbg);color:var(--ok)}
+.bk-lead{font-family:"Noto Serif TC",serif;font-size:1.1em;line-height:1.9;margin:0 0 8px;padding-left:18px;border-left:3px solid var(--c)}
+.bk-h{font-size:.82em;font-weight:700;letter-spacing:.12em;color:var(--mute);margin:34px 0 14px;display:flex;align-items:center;gap:12px;font-family:var(--font-body)}.bk-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.bk-points{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.bk-points li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start}
+.bk-points .n{width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,var(--paper));color:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,white));font-weight:700;font-size:14px;line-height:28px;text-align:center;margin-top:.3em}
+.bk-table{border:1px solid var(--line);border-radius:12px}.bk-table table{font-size:.9em;border-collapse:collapse;width:100%;border:0}.bk-table th{background:color-mix(in srgb,var(--c) 10%,var(--paper));color:var(--ink);text-align:left;font-weight:700}
+.bk-table th,.bk-table td{padding:10px 14px;border:0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.65}.bk-table tr:last-child td{border-bottom:0}.bk-table tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--line) 22%,transparent)}
+.bk-tip{margin:30px 0 0;padding:16px 20px;border-radius:12px;background:light-dark(#fff7e0,#2c2614);border:1px solid color-mix(in srgb,var(--amber) 40%,transparent)}.bk-tip b{display:block;color:var(--amber);font-size:.85em;letter-spacing:.08em;margin-bottom:4px}
+.bk-keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:26px}.bk-keys span{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.bk-pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:42px}
+.bk-pager a{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.4;font-size:15px}.bk-pager a.nx{text-align:right;grid-column:2}.bk-pager a:hover{border-color:var(--c)}.bk-pager small{color:var(--mute);font-size:12px}
+.bk-pno{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute);font-family:var(--font-display)}
+.bk-stage .pg{position:absolute;top:220px;width:44px;height:64px;border-radius:12px;font-size:28px;padding:0;background:var(--paper);box-shadow:var(--sh);z-index:2}.bk-stage .pg.prev{left:-62px}.bk-stage .pg.next{right:-62px}.bk-stage .pg:disabled{opacity:.25}
+@media(max-width:1000px){.bk-stage .pg{display:none}}
+.bk-page.out-nx{transform:translateX(-26px);opacity:0;transition:transform .15s ease-in,opacity .15s ease-in}.bk-page.out-pv{transform:translateX(26px);opacity:0;transition:transform .15s ease-in,opacity .15s ease-in}
+.bk-page.in-nx{animation:pinr .28s ease-out}.bk-page.in-pv{animation:pinl .28s ease-out}
+@keyframes pinr{from{transform:translateX(28px);opacity:0}}@keyframes pinl{from{transform:translateX(-28px);opacity:0}}
+.bk-page .ribbon{right:46px;top:-1px}
+.bk-qsec{max-width:760px;margin:32px auto 0}
+.bk-home{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:20px}.bk-home .list{gap:8px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.chcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px}.chcard p{margin:2px 0 8px}
+.chcard a{display:flex;justify-content:space-between;gap:8px;padding:6px 0;color:var(--ink);text-decoration:none;font-size:15px;border-top:1px dashed var(--line)}.chcard a:hover{color:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,white))}.chcard em{font-style:normal;font-size:12px;color:var(--mute)}
+.mm-wrap{overflow:auto;margin:6px -6px 0;padding:0 6px}
+.mm{display:block;width:100%;height:auto;min-width:880px;font-family:var(--font-body)}
+.mm-l0{fill:none;stroke:var(--c);stroke-width:2.5;opacity:.5}.mm-l1{fill:none;stroke:var(--line);stroke-width:1.5}
+.mm-root circle{fill:var(--c)}.mm-root text{fill:#fff;font-weight:700;font-size:17px;font-family:var(--font-display)}
+.mm-c rect{fill:color-mix(in srgb,var(--c) 14%,var(--paper));stroke:var(--c);stroke-width:1.5}.mm-c text{fill:var(--ink);font-weight:700;font-size:14px}
+.mm-s rect{fill:var(--paper);stroke:var(--line);stroke-width:1.2}.mm-s text{fill:var(--ink);font-size:13px}.mm-s .mm-f{fill:var(--mute);font-size:11px}
+.mm-s:hover rect,.mm-s:focus rect{stroke:var(--c);stroke-width:2.2}.mm-s:focus{outline:none}
+.mm-s.read rect{fill:var(--okbg);stroke:color-mix(in srgb,var(--ok) 55%,transparent)}.mm-s.weak rect{fill:var(--redbg);stroke:color-mix(in srgb,var(--red) 55%,transparent)}
+.mm-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px}.lg{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line);background:var(--paper);vertical-align:-2px;margin-right:6px}.lg.read{background:var(--okbg)}.lg.weak{background:var(--redbg)}
+.band .btn{background:var(--paper)}
+
+/* 課本：固定的工具列與翻頁箭頭、筆記放最後 */
+.bk-bar{position:sticky;top:60px;z-index:5;max-width:none;margin:0 0 12px;padding:8px 0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px)}
+.bk-pos{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%}
+.bk-stage{display:grid;grid-template-columns:44px minmax(0,760px) 44px;gap:18px;justify-content:center;max-width:none}
+.bk-stage .pg{position:sticky;top:calc(50vh - 32px);left:auto!important;right:auto!important;align-self:start;margin-top:140px}
+@media(max-width:1000px){.bk-stage{grid-template-columns:minmax(0,1fr)}.bk-stage .pg{display:none}.bk-pos{max-width:100%;flex-basis:100%;margin-left:0}}
+.bk-note{margin-top:36px;padding-top:22px;border-top:1px dashed var(--line);font-size:16px;line-height:1.6}
+.note-it textarea{width:100%}
+
 /* ===== 共用規則（所有風格） ===== */
 
 :root[data-skin] body{font-family:var(--font-body);font-size:var(--fs,16px);line-height:var(--lh,1.65)}
 :root[data-skin] :is(.brand,.scard .hd b,.tct,.exp b,.tipbox b,.pnum,.stamp){font-family:var(--font-display)}
-:root[data-skin] .qt,:root[data-skin] .bpage .lead,:root[data-skin] .leaf .lead{font-family:var(--font-q,"Noto Serif TC",serif)}
+:root[data-skin] .qt,:root[data-skin] .bk-lead,:root[data-skin] .bk-lead{font-family:var(--font-q,"Noto Serif TC",serif)}
 :root[data-skin] .paper .yr,:root[data-skin] .big,:root[data-skin] .clock,:root[data-skin] .ring span,:root[data-skin] .nums button,:root[data-skin] .pbtn{font-family:var(--font-num,inherit)}
 :root[data-skin] .top{background:var(--navy)}
 :root[data-skin] .brand{color:var(--tbrand,#fff)}
@@ -321,7 +377,7 @@ main>.wrap>.seg{margin-top:4px}
 :root[data-skin] .dlg{background:var(--dlg,rgba(10,12,25,.55))}
 :root[data-skin] .tabbar a.on{color:var(--tbon,var(--c))}
 :root[data-skin] .tabbar{background:var(--tbbg,var(--paper))}
-:root[data-skin] :is(.bpage mark,.qt mark,.leaf mark){background:linear-gradient(transparent 55%,var(--mk,rgba(255,213,74,.7)) 55%);color:inherit;padding:0 .1em}
+:root[data-skin] :is(.bk-page mark,.qt mark,.bk-page mark){background:linear-gradient(transparent 55%,var(--mk,rgba(255,213,74,.7)) 55%);color:inherit;padding:0 .1em}
 :root[data-skin] .recall mark.shown{background:linear-gradient(transparent 55%,var(--mk,rgba(255,213,74,.7)) 55%)!important}
 :root[data-skin] .hlx.h-y{background:var(--hy,rgba(255,213,74,.6))}:root[data-skin] .hlx.h-g{background:var(--hg,rgba(110,210,140,.5))}:root[data-skin] .hlx.h-p{background:var(--hp2,rgba(255,140,180,.5))}:root[data-skin] .hlx.h-b{background:var(--hb,rgba(120,170,255,.5))}
 
@@ -382,9 +438,9 @@ main>.wrap>.seg{margin-top:4px}
 :root[data-skin="cyber"] .band::before{height:3px;background:linear-gradient(90deg,var(--c),#ff2bd6);box-shadow:0 0 14px var(--c)}
 :root[data-skin="cyber"] .tabbar{border-top:1px solid #ff2bd6;box-shadow:0 -8px 24px -8px rgba(255,43,214,.45)}
 :root[data-skin="cyber"] .tabbar a.on{text-shadow:0 0 8px rgba(0,240,255,.7)}
-:root[data-skin="cyber"] .spread{box-shadow:0 0 0 1px var(--line),0 0 30px -10px rgba(255,43,214,.5)}
-:root[data-skin="cyber"] .leaf.L{box-shadow:inset -22px 0 30px -26px #000}:root[data-skin="cyber"] .leaf.R{box-shadow:inset 22px 0 30px -26px #000}
-:root[data-skin="cyber"] .bpage{background-image:none;box-shadow:inset 0 0 24px -12px rgba(0,240,255,.4)}
+:root[data-skin="cyber"] .bk-page{box-shadow:0 0 0 1px var(--line),0 0 30px -10px rgba(255,43,214,.5)}
+:root[data-skin="cyber"] .bk-page{box-shadow:inset -22px 0 30px -26px #000}:root[data-skin="cyber"] .bk-page{box-shadow:inset 22px 0 30px -26px #000}
+:root[data-skin="cyber"] .bk-page{background-image:none;box-shadow:inset 0 0 24px -12px rgba(0,240,255,.4)}
 :root[data-skin="cyber"] .btab th{text-shadow:none}
 :root[data-skin="cyber"] .pbtn{border-color:#ff2bd6;box-shadow:0 0 16px -4px rgba(255,43,214,.6)}
 :root[data-skin="cyber"] .toast{background:#e6f3ff;box-shadow:0 0 20px rgba(0,240,255,.5)}
@@ -424,13 +480,13 @@ main>.wrap>.seg{margin-top:4px}
 :root[data-skin="pixel"] .clock{font-size:15px;font-weight:400}
 :root[data-skin="pixel"] .paper .yr{font-size:26px;font-weight:400;line-height:1.3}
 :root[data-skin="pixel"] .paper .yr small{font-size:14px;font-family:"DotGothic16",sans-serif}
-:root[data-skin="pixel"] :is(.card,.item,.paper,.scard,.bpage,.toc,.tool,.stats3>div,.dq,.mem,.srow,.dlg>div,.ppanel,.fr,.spread){border:3px solid #000;box-shadow:inset 0 0 0 2px #fff,4px 4px 0 #000}
+:root[data-skin="pixel"] :is(.card,.item,.paper,.scard,.bk-page,.toc,.tool,.stats3>div,.dq,.mem,.srow,.dlg>div,.ppanel,.fr,.bk-page){border:3px solid #000;box-shadow:inset 0 0 0 2px #fff,4px 4px 0 #000}
 :root[data-skin="pixel"] :is(.hero .stats3>div){border:3px solid #000;box-shadow:3px 3px 0 #000;background:#4d51b8}
 :root[data-skin="pixel"] .item.bad{box-shadow:inset 0 0 0 2px #fff,inset 8px 0 0 var(--red),4px 4px 0 #000}
 :root[data-skin="pixel"] .item.good{box-shadow:inset 0 0 0 2px #fff,inset 8px 0 0 var(--ok),4px 4px 0 #000}
 :root[data-skin="pixel"] .tool{box-shadow:inset 0 0 0 2px #fff,3px 3px 0 #000}
-:root[data-skin="pixel"] .spread{box-shadow:4px 4px 0 #000}
-:root[data-skin="pixel"] .leaf.L{box-shadow:inset -6px 0 0 rgba(0,0,0,.12)}:root[data-skin="pixel"] .leaf.R{box-shadow:inset 6px 0 0 rgba(0,0,0,.12)}
+:root[data-skin="pixel"] .bk-page{box-shadow:4px 4px 0 #000}
+:root[data-skin="pixel"] .bk-page{box-shadow:inset -6px 0 0 rgba(0,0,0,.12)}:root[data-skin="pixel"] .bk-page{box-shadow:inset 6px 0 0 rgba(0,0,0,.12)}
 :root[data-skin="pixel"] :is(button,input,select,textarea,.btn,.opt){border:3px solid #000}
 :root[data-skin="pixel"] :is(button,.btn){box-shadow:3px 3px 0 #000;transition:none}
 :root[data-skin="pixel"] button:disabled{box-shadow:none}
@@ -509,8 +565,8 @@ main>.wrap>.seg{margin-top:4px}
 :root[data-skin="sweet"] .hero::after{display:block;inset:auto 0 -1px 0;height:22px;border-radius:0;background:radial-gradient(circle at 20px 0,transparent 0 19px,var(--bg) 20px) 0 0/40px 22px repeat-x}
 :root[data-skin="sweet"] .hero h1::after{content:" \2661";color:#ffc2da}
 :root[data-skin="sweet"] .hero .pill .big{font-weight:900}
-:root[data-skin="sweet"] :is(.card,.item,.paper,.scard,.bpage,.toc,.tool,.dq,.mem,.fr,.srow,.stats3>div){border:3px solid #fff;outline:1.5px solid var(--line);outline-offset:-0px;box-shadow:var(--sh)}
-:root[data-skin="sweet"] :is(.card,.item,.paper,.scard,.bpage,.toc,.tool,.dq,.mem,.fr,.srow,.stats3>div){outline:0;border:3px solid #ffe0ec}
+:root[data-skin="sweet"] :is(.card,.item,.paper,.scard,.bk-page,.toc,.tool,.dq,.mem,.fr,.srow,.stats3>div){border:3px solid #fff;outline:1.5px solid var(--line);outline-offset:-0px;box-shadow:var(--sh)}
+:root[data-skin="sweet"] :is(.card,.item,.paper,.scard,.bk-page,.toc,.tool,.dq,.mem,.fr,.srow,.stats3>div){outline:0;border:3px solid #ffe0ec}
 :root[data-skin="sweet"] .hero .stats3>div{border-color:rgba(255,255,255,.3);box-shadow:none}
 :root[data-skin="sweet"] .dlg>div{border-radius:30px;border:3px solid #ffe0ec}
 :root[data-skin="sweet"] .item.bad{box-shadow:inset 6px 0 0 var(--red),var(--sh)}
@@ -549,8 +605,8 @@ main>.wrap>.seg{margin-top:4px}
 :root[data-skin="sweet"] .tabbar a.on{background:#ffe6ef;color:#a42d6c}
 :root[data-skin="sweet"] .pbtn{border-radius:99px}
 :root[data-skin="sweet"] .ppanel{border-radius:26px;border:3px solid #ffe0ec}
-:root[data-skin="sweet"] .spread{border-radius:26px;box-shadow:var(--sh)}
-:root[data-skin="sweet"] .leaf.L{border-radius:26px 0 0 26px}:root[data-skin="sweet"] .leaf.R{border-radius:0 26px 26px 0}
+:root[data-skin="sweet"] .bk-page{border-radius:26px;box-shadow:var(--sh)}
+:root[data-skin="sweet"] .bk-page{border-radius:26px 0 0 26px}:root[data-skin="sweet"] .bk-page{border-radius:0 26px 26px 0}
 :root[data-skin="sweet"] .pg{border-radius:99px}
 :root[data-skin="sweet"] .btab{border-radius:18px;overflow:hidden}
 :root[data-skin="sweet"] .nums button{border-radius:50%}
@@ -562,7 +618,7 @@ main>.wrap>.seg{margin-top:4px}
 :root[data-skin="sweet"] .scard:hover,:root[data-skin="sweet"] .paper:hover{transform:translateY(-4px) scale(1.01)}
 :root[data-skin="sweet"] .opt:hover{transform:translateY(-1px)}
 }
-@media(max-width:900px){:root[data-skin="sweet"] .leaf.L,:root[data-skin="sweet"] .leaf.R{border-radius:22px}}
+@media(max-width:900px){:root[data-skin="sweet"] .bk-page,:root[data-skin="sweet"] .bk-page{border-radius:22px}}
 
 /* ===== 森林手帳 (forest) ===== */
 :root[data-skin="forest"],:root[data-skin="forest"][data-theme]{color-scheme:light;--bg:#e9dfc8;--paper:#fcf8ec;--ink:#2d281d;--mute:#665b44;--line:#d8cba8;--navy:#35573d;--navy2:#46694d;--red:#a53d2b;--redbg:#f9e3db;--ok:#2e6b3a;--okbg:#dcecd3;--okf:#2e6b3a;--redf:#a53d2b;--bluef:#3d6b4a;--hl:#f2c14e;--amber:#855410;--blue:#2f5d8a;--blue2:#e1ebe0;--c:#3d6b4a;--r:10px;--r-md:8px;--r-sm:8px;--sh:0 1px 0 rgba(90,70,30,.08),0 8px 16px -12px rgba(90,70,30,.4);--font-body:"Noto Sans TC",system-ui,sans-serif;--font-display:"LXGW WenKai TC","Noto Sans TC",sans-serif;--font-num:"LXGW WenKai TC","Noto Sans TC",sans-serif;--a-back:#4f7a58;--a-back2:#d9c9a0;--a-sheet:#fffaf0;--a-ink:#2f4a36;--a-mute:#c8b98f;--a-red:#c2553d;--a-yel:#e3b341;--dk:100%;--tipbg:#fbefc7;--expbg:#fbf0e4;--dlg:rgba(40,30,10,.55);--tn:#e6efdc;--tnh:#fff;--tnb:#f6efd9;--tnc:#2c4a33;--hp:#e3ecd6;--hm:#f2c14e;--hbtnc:#2c4a33;--mk:rgba(242,193,78,.75)}
@@ -604,19 +660,19 @@ main>.wrap>.seg{margin-top:4px}
 :root[data-skin="forest"] .band::before{width:64px;height:38px;margin:0 0 22px max(20px,calc((100% - 1240px)/2 + 20px));border-radius:0 0 10px 10px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 3px,transparent 3px 6px),var(--c);box-shadow:0 3px 5px rgba(60,40,10,.25)}
 :root[data-skin="forest"] .band h1{font-weight:700}
 :root[data-skin="forest"] .band h1::after{content:"";display:block;width:120px;height:9px;margin-top:6px;border-radius:5px;background:var(--hl);opacity:.6;transform:rotate(-1deg)}
-:root[data-skin="forest"] .bpage,:root[data-skin="forest"] .leaf{background-color:#fdf9ee;background-image:linear-gradient(rgba(90,120,80,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(90,120,80,.13) 1px,transparent 1px);background-size:26px 26px}
-:root[data-skin="forest"] .bpage{border-color:#cdbd93}
-:root[data-skin="forest"] .spread{background:#fdf9ee;border-radius:6px;box-shadow:0 18px 30px -20px rgba(60,40,10,.5),0 0 0 1px #cdbd93}
-:root[data-skin="forest"] .leaf.L{border-radius:6px 0 0 6px;box-shadow:inset -18px 0 24px -20px rgba(80,55,20,.5)}
-:root[data-skin="forest"] .leaf.R{border-radius:0 6px 6px 0;box-shadow:inset 18px 0 24px -20px rgba(80,55,20,.5)}
-:root[data-skin="forest"] .leaf .stitle{font-family:"LXGW WenKai TC",sans-serif}
+:root[data-skin="forest"] .bk-page,:root[data-skin="forest"] .bk-page{background-color:#fdf9ee;background-image:linear-gradient(rgba(90,120,80,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(90,120,80,.13) 1px,transparent 1px);background-size:26px 26px}
+:root[data-skin="forest"] .bk-page{border-color:#cdbd93}
+:root[data-skin="forest"] .bk-page{background:#fdf9ee;border-radius:6px;box-shadow:0 18px 30px -20px rgba(60,40,10,.5),0 0 0 1px #cdbd93}
+:root[data-skin="forest"] .bk-page{border-radius:6px 0 0 6px;box-shadow:inset -18px 0 24px -20px rgba(80,55,20,.5)}
+:root[data-skin="forest"] .bk-page{border-radius:0 6px 6px 0;box-shadow:inset 18px 0 24px -20px rgba(80,55,20,.5)}
+:root[data-skin="forest"] .bk-page .bk-title{font-family:"LXGW WenKai TC",sans-serif}
 :root[data-skin="forest"] .toc{background:#fcf8ec}
 :root[data-skin="forest"] .stamp{border-width:3px;border-style:double;font-weight:700}
 :root[data-skin="forest"] .bar{height:10px;background:#e7dcc0}
 :root[data-skin="forest"] .tabbar{border-top:2px dashed #cdbd93;background:#fcf8ec}
 :root[data-skin="forest"] .tabbar a.on{background:#e6efd9;color:#2c4a33}
 :root[data-skin="forest"] .ppanel{border:1.5px solid #cdbd93}
-@media(max-width:900px){:root[data-skin="forest"] .leaf.L,:root[data-skin="forest"] .leaf.R{border-radius:6px}}
+@media(max-width:900px){:root[data-skin="forest"] .bk-page,:root[data-skin="forest"] .bk-page{border-radius:6px}}
 @media (prefers-reduced-motion:no-preference){:root[data-skin="forest"] .scard:hover,:root[data-skin="forest"] .paper:hover{transform:translateY(-2px) rotate(-.3deg)}}
 
 /* ===== 深夜護眼 (night) ===== */
@@ -632,13 +688,13 @@ main>.wrap>.seg{margin-top:4px}
 :root[data-skin="night"] .qt{line-height:2.05;font-size:19px}
 :where(:root[data-skin="night"]) .opt{line-height:1.8}
 :root[data-skin="night"] .exp,:root[data-skin="night"] .tipbox,:root[data-skin="night"] .ai-out{line-height:1.9}
-:root[data-skin="night"] .pts2{line-height:2}
+:root[data-skin="night"] .bk-points{line-height:2}
 :root[data-skin="night"] .top{background:#1c1611;box-shadow:none;border-bottom:1px solid var(--line)}
 :root[data-skin="night"] .top a.nv.on{font-weight:700;box-shadow:inset 0 -2px 0 #e0a458}
 :root[data-skin="night"] .hero{background:radial-gradient(1px 1px at 12% 22%,#f4e6c8,transparent),radial-gradient(1px 1px at 28% 68%,#e9dcc6,transparent),radial-gradient(1.5px 1.5px at 46% 34%,#f4e6c8,transparent),radial-gradient(1px 1px at 63% 78%,#e9dcc6,transparent),radial-gradient(1px 1px at 81% 18%,#f4e6c8,transparent),radial-gradient(1.5px 1.5px at 92% 58%,#e9dcc6,transparent),radial-gradient(1px 1px at 7% 84%,#e9dcc6,transparent),radial-gradient(1px 1px at 38% 10%,#e9dcc6,transparent),radial-gradient(1px 1px at 72% 45%,#f4e6c8,transparent),linear-gradient(180deg,#110e0b,#1c1611);background-size:340px 240px,340px 240px,340px 240px,340px 240px,340px 240px,340px 240px,340px 240px,340px 240px,340px 240px,100% 100%}
 :root[data-skin="night"] .hero::after{background:var(--bg)}
 :root[data-skin="night"] .hero .pill .big{font-family:"Noto Serif TC",serif}
-:root[data-skin="night"] :is(.card,.item,.paper,.scard,.bpage,.toc,.tool,.dq,.mem,.fr,.srow,.stats3>div,.dlg>div,.ppanel,.spread){border:1px solid var(--line);box-shadow:none}
+:root[data-skin="night"] :is(.card,.item,.paper,.scard,.bk-page,.toc,.tool,.dq,.mem,.fr,.srow,.stats3>div,.dlg>div,.ppanel,.bk-page){border:1px solid var(--line);box-shadow:none}
 :root[data-skin="night"] .item.bad{box-shadow:inset 4px 0 0 var(--red)}
 :root[data-skin="night"] .item.good{box-shadow:inset 4px 0 0 var(--ok)}
 :root[data-skin="night"] .scard:hover{box-shadow:none;border-color:var(--c)}
@@ -663,9 +719,9 @@ main>.wrap>.seg{margin-top:4px}
 :root[data-skin="night"] .seg a.on{background:#2d251b;box-shadow:none;color:#f2e7d2}
 :root[data-skin="night"] .stamp{border-width:2px;transform:rotate(-8deg)}
 :root[data-skin="night"] .bar{background:#32291f}
-:root[data-skin="night"] .spread{box-shadow:none}
-:root[data-skin="night"] .leaf.L{box-shadow:inset -20px 0 26px -24px #000}:root[data-skin="night"] .leaf.R{box-shadow:inset 20px 0 26px -24px #000}
-:root[data-skin="night"] .bpage{background-image:none}
+:root[data-skin="night"] .bk-page{box-shadow:none}
+:root[data-skin="night"] .bk-page{box-shadow:inset -20px 0 26px -24px #000}:root[data-skin="night"] .bk-page{box-shadow:inset 20px 0 26px -24px #000}
+:root[data-skin="night"] .bk-page{background-image:none}
 :root[data-skin="night"] .pbtn,:root[data-skin="night"] .ppanel,:root[data-skin="night"] .toast,:root[data-skin="night"] .hlbar,:root[data-skin="night"] .pg,:root[data-skin="night"] .dq{box-shadow:none}
 :root[data-skin="night"] .toast{background:#ebdfca;color:#201a14}
 :root[data-skin="night"] .tabbar{border-top:1px solid var(--line)}
@@ -699,7 +755,7 @@ main>.wrap>.seg{margin-top:4px}
 :root[data-skin="retro"] .hero .stats3>div,:root[data-skin="retro"] .hero .pill{background:transparent;border-color:#15130f}
 :root[data-skin="retro"] .hero .pill .big{font-weight:900}
 :root[data-skin="retro"] .big{font-weight:900}
-:root[data-skin="retro"] :is(.card,.item,.paper,.scard,.bpage,.toc,.tool,.dq,.mem,.fr,.srow,.stats3>div,.dlg>div,.ppanel,.spread){border:1px solid #15130f;box-shadow:none;border-radius:0}
+:root[data-skin="retro"] :is(.card,.item,.paper,.scard,.bk-page,.toc,.tool,.dq,.mem,.fr,.srow,.stats3>div,.dlg>div,.ppanel,.bk-page){border:1px solid #15130f;box-shadow:none;border-radius:0}
 :root[data-skin="retro"] .hero .stats3>div{box-shadow:none}
 :root[data-skin="retro"] .item.bad{box-shadow:inset 5px 0 0 var(--red)}
 :root[data-skin="retro"] .item.good{box-shadow:inset 5px 0 0 var(--ok)}
@@ -736,11 +792,11 @@ main>.wrap>.seg{margin-top:4px}
 :root[data-skin="retro"] .tipbox{border:1px solid #15130f;border-left:5px solid var(--amber);border-radius:0}
 :root[data-skin="retro"] .exp{border-left:5px solid var(--red);border-radius:0;border-top:1px solid #15130f;border-bottom:1px solid #15130f}
 :root[data-skin="retro"] .ai-out{border-radius:0}
-:root[data-skin="retro"] .bpage .lead::first-letter,:root[data-skin="retro"] .leaf .lead::first-letter{float:left;font-family:"Noto Serif TC",serif;font-weight:900;font-size:3.4em;line-height:.88;padding:.06em .1em 0 0;color:var(--red)}
-:root[data-skin="retro"] .bpage,:root[data-skin="retro"] .leaf{background-image:none}
-:root[data-skin="retro"] .spread{background:var(--paper)}
-:root[data-skin="retro"] .leaf.L{border-right:1px solid #15130f;border-radius:0;box-shadow:none}:root[data-skin="retro"] .leaf.R{border-radius:0;box-shadow:none}
-:root[data-skin="retro"] .leaf{overflow:auto}
+:root[data-skin="retro"] .bk-lead::first-letter,:root[data-skin="retro"] .bk-lead::first-letter{float:left;font-family:"Noto Serif TC",serif;font-weight:900;font-size:3.4em;line-height:.88;padding:.06em .1em 0 0;color:var(--red)}
+:root[data-skin="retro"] .bk-page,:root[data-skin="retro"] .bk-page{background-image:none}
+:root[data-skin="retro"] .bk-page{background:var(--paper)}
+:root[data-skin="retro"] .bk-page{border-right:1px solid #15130f;border-radius:0;box-shadow:none}:root[data-skin="retro"] .bk-page{border-radius:0;box-shadow:none}
+:root[data-skin="retro"] .bk-page{overflow:auto}
 :root[data-skin="retro"] .ribbon{background:var(--red)}
 :root[data-skin="retro"] .btab{border-radius:0;border-color:#15130f}
 :root[data-skin="retro"] .btab td,:root[data-skin="retro"] .btab th{border-color:#8c8265}
@@ -753,7 +809,7 @@ main>.wrap>.seg{margin-top:4px}
 :root[data-skin="retro"] .toast{border-radius:0}
 :root[data-skin="retro"] .foot{border-top:3px double #15130f}
 @media(max-width:760px){:root[data-skin="retro"] .brand{font-size:24px;letter-spacing:.15em;padding:8px 0;width:auto!important}:root[data-skin="retro"] .top .wrap{justify-content:center}:root[data-skin="retro"] .ibtn{top:9px;right:14px}:root[data-skin="retro"] .hgrid>div:first-child{border-right:0;padding-right:0}}
-@media(max-width:900px){:root[data-skin="retro"] .hgrid>div:first-child{border-right:0;padding-right:0}:root[data-skin="retro"] .leaf.L{border-right:0}}
+@media(max-width:900px){:root[data-skin="retro"] .hgrid>div:first-child{border-right:0;padding-right:0}:root[data-skin="retro"] .bk-page{border-right:0}}
 
 /* ===== 玻璃透感 (glass) ===== */
 :root[data-skin="glass"],:root[data-skin="glass"][data-theme]{color-scheme:light;--bg:#f1edff;--paper:#fdfcff;--ink:#1e1b3a;--mute:#504c72;--line:#d6cff0;--navy:#3a2f8f;--navy2:#4a3ea8;--red:#c02a49;--redbg:#ffe3ea;--ok:#10704f;--okbg:#d9f6ea;--okf:#10704f;--redf:#c02a49;--bluef:#5b3fd6;--hl:#ffb84d;--amber:#8a5200;--blue:#4b33c4;--blue2:#e8e2ff;--c:#5b3fd6;--r:22px;--r-md:18px;--r-sm:14px;--sh:0 10px 30px -14px rgba(60,40,140,.35);--font-body:"Noto Sans TC",system-ui,sans-serif;--font-display:"Noto Sans TC",system-ui,sans-serif;--font-num:"Noto Sans TC",system-ui,sans-serif;--a-back:#7a4be0;--a-back2:#e3dcff;--a-sheet:#ffffff;--a-ink:#2d2478;--a-mute:#cfc6f0;--a-red:#e5427d;--a-yel:#ffc94d;--dk:100%;--tipbg:#fff3d1;--expbg:#fff1f4;--dlg:rgba(40,30,100,.45);--tn:#2e2a5e;--tnh:#1e1b3a;--tnhb:rgba(255,255,255,.6);--tnb:#fff;--tnc:#3b2bb0;--tbrand:#1e1b3a;--tic:#1e1b3a;--tibd:rgba(30,27,58,.25);--hp:#ece8ff;--hm:#ffd9a0;--mk:rgba(255,184,77,.6);--tbbg:rgba(255,255,255,.78)}
@@ -766,7 +822,7 @@ main>.wrap>.seg{margin-top:4px}
 :root[data-skin="glass"] .hero::after{display:none}
 :root[data-skin="glass"] .hero .stats3>div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);box-shadow:none}
 :root[data-skin="glass"] .hero .pill{border-left-color:rgba(255,255,255,.3)}
-:root[data-skin="glass"] :is(.card,.paper,.scard,.tool,.toc,.stats3>div,.dq,.mem,.spread,.bpage){background:rgba(255,255,255,.56);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.9);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.95)}
+:root[data-skin="glass"] :is(.card,.paper,.scard,.tool,.toc,.stats3>div,.dq,.mem,.bk-page,.bk-page){background:rgba(255,255,255,.56);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.9);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.95)}
 :root[data-skin="glass"] .hero .stats3>div{GLASS}
 :root[data-skin="glass"] :is(.item,.srow,.fr){background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 20px -14px rgba(60,40,140,.4)}
 :root[data-skin="glass"] .item.bad{box-shadow:inset 5px 0 0 var(--red),0 8px 20px -14px rgba(60,40,140,.4)}
@@ -794,8 +850,8 @@ main>.wrap>.seg{margin-top:4px}
 :root[data-skin="glass"] .opt.wrong{background:#ffe3ea;border-color:var(--red)}
 :root[data-skin="glass"] .seg{background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.9)}
 :root[data-skin="glass"] .seg a.on{background:#fff}
-:root[data-skin="glass"] .leaf{background:transparent}
-:root[data-skin="glass"] .leaf.L{box-shadow:inset -22px 0 30px -28px rgba(60,40,140,.4)}:root[data-skin="glass"] .leaf.R{box-shadow:inset 22px 0 30px -28px rgba(60,40,140,.4)}
+:root[data-skin="glass"] .bk-page{background:transparent}
+:root[data-skin="glass"] .bk-page{box-shadow:inset -22px 0 30px -28px rgba(60,40,140,.4)}:root[data-skin="glass"] .bk-page{box-shadow:inset 22px 0 30px -28px rgba(60,40,140,.4)}
 :root[data-skin="glass"] .bar{background:rgba(120,100,200,.16)}
 :root[data-skin="glass"] .pg{background:rgba(255,255,255,.85)}
 :root[data-skin="glass"] .exp{background:rgba(255,241,244,.85);border-radius:0 16px 16px 0}
@@ -822,7 +878,7 @@ main>.wrap>.seg{margin-top:4px}
 :root[data-skin="lofi"] .hero h1{text-shadow:0 2px 18px rgba(30,5,50,.5)}
 :root[data-skin="lofi"] .hero button.ghost{background:rgba(31,18,48,.35)}
 :root[data-skin="lofi"] .hero button.light{color:#2a1030}
-:root[data-skin="lofi"] :is(.card,.item,.paper,.scard,.bpage,.toc,.tool,.dq,.mem,.fr,.srow,.stats3>div,.ppanel){border:1px solid #46294f;box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.05);background-image:repeating-radial-gradient(circle at 31% 52%,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+:root[data-skin="lofi"] :is(.card,.item,.paper,.scard,.bk-page,.toc,.tool,.dq,.mem,.fr,.srow,.stats3>div,.ppanel){border:1px solid #46294f;box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.05);background-image:repeating-radial-gradient(circle at 31% 52%,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
 :root[data-skin="lofi"] .hero .stats3>div{background:rgba(31,18,48,.35);box-shadow:none}
 :root[data-skin="lofi"] .item.bad{box-shadow:inset 5px 0 0 var(--red),var(--sh)}
 :root[data-skin="lofi"] .item.good{box-shadow:inset 5px 0 0 var(--ok),var(--sh)}
@@ -847,9 +903,9 @@ main>.wrap>.seg{margin-top:4px}
 :root[data-skin="lofi"] .stamp{border-width:3px}
 :root[data-skin="lofi"] .tabbar{border-top:1px solid #46294f;background:rgba(31,18,48,.96)}
 :root[data-skin="lofi"] .tabbar a.on{background:rgba(255,154,123,.14)}
-:root[data-skin="lofi"] .spread{box-shadow:var(--sh),0 0 0 1px #46294f}
-:root[data-skin="lofi"] .leaf.L{box-shadow:inset -22px 0 30px -26px #000}:root[data-skin="lofi"] .leaf.R{box-shadow:inset 22px 0 30px -26px #000}
-:root[data-skin="lofi"] .bpage{background-image:repeating-radial-gradient(circle at 31% 52%,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+:root[data-skin="lofi"] .bk-page{box-shadow:var(--sh),0 0 0 1px #46294f}
+:root[data-skin="lofi"] .bk-page{box-shadow:inset -22px 0 30px -26px #000}:root[data-skin="lofi"] .bk-page{box-shadow:inset 22px 0 30px -26px #000}
+:root[data-skin="lofi"] .bk-page{background-image:repeating-radial-gradient(circle at 31% 52%,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
 :root[data-skin="lofi"] .toast{background:#f6e9f0;color:#271834}
 :root[data-skin="lofi"] .recall mark{background:#46294f!important}
 
@@ -879,7 +935,7 @@ main>.wrap>.seg{margin-top:4px}
 :root[data-skin="zen"] .hero .stats3>div{background:transparent;border-color:#d9d1be}
 :root[data-skin="zen"] .hero button.ghost:hover{background:#1d1b18;color:#faf7ee}
 :root[data-skin="zen"] .art{filter:drop-shadow(0 18px 18px rgba(80,50,20,.18))}
-:root[data-skin="zen"] :is(.card,.item,.paper,.scard,.bpage,.toc,.tool,.dq,.mem,.fr,.srow,.stats3>div,.ppanel,.spread){border:1px solid #d9d1be;box-shadow:none;border-radius:2px}
+:root[data-skin="zen"] :is(.card,.item,.paper,.scard,.bk-page,.toc,.tool,.dq,.mem,.fr,.srow,.stats3>div,.ppanel,.bk-page){border:1px solid #d9d1be;box-shadow:none;border-radius:2px}
 :root[data-skin="zen"] .item.bad{box-shadow:inset 3px 0 0 var(--red)}
 :root[data-skin="zen"] .item.good{box-shadow:inset 3px 0 0 var(--ok)}
 :root[data-skin="zen"] .scard:hover,:root[data-skin="zen"] .paper:hover{border-color:#1d1b18;box-shadow:none;transform:none}
@@ -910,11 +966,11 @@ main>.wrap>.seg{margin-top:4px}
 :root[data-skin="zen"] .exp{border-left:3px solid var(--red);border-radius:2px}
 :root[data-skin="zen"] .ai-out{border-radius:2px}
 :root[data-skin="zen"] .tag,:root[data-skin="zen"] .cx{border-radius:2px}
-:root[data-skin="zen"] .bpage,:root[data-skin="zen"] .leaf{background-image:repeating-linear-gradient(88deg,rgba(130,105,60,.035) 0 1px,transparent 1px 6px),linear-gradient(180deg,#f9f3e3,#f4ecd7)}
-:root[data-skin="zen"] .spread{background:#f6efdd}
-:root[data-skin="zen"] .leaf.L{box-shadow:inset -14px 0 22px -20px rgba(80,55,20,.45)}:root[data-skin="zen"] .leaf.R{box-shadow:inset 14px 0 22px -20px rgba(80,55,20,.45)}
-:root[data-skin="zen"] .leaf .stitle,:root[data-skin="zen"] .bpage h2{font-family:"Noto Serif TC",serif}
-:root[data-skin="zen"] .leaf .stitle::before{content:"";display:inline-block;width:4px;height:.9em;margin-right:.45em;vertical-align:-.1em;background:#c4361b}
+:root[data-skin="zen"] .bk-page,:root[data-skin="zen"] .bk-page{background-image:repeating-linear-gradient(88deg,rgba(130,105,60,.035) 0 1px,transparent 1px 6px),linear-gradient(180deg,#f9f3e3,#f4ecd7)}
+:root[data-skin="zen"] .bk-page{background:#f6efdd}
+:root[data-skin="zen"] .bk-page{box-shadow:inset -14px 0 22px -20px rgba(80,55,20,.45)}:root[data-skin="zen"] .bk-page{box-shadow:inset 14px 0 22px -20px rgba(80,55,20,.45)}
+:root[data-skin="zen"] .bk-page .bk-title,:root[data-skin="zen"] .bk-page h2{font-family:"Noto Serif TC",serif}
+:root[data-skin="zen"] .bk-page .bk-title::before{content:"";display:inline-block;width:4px;height:.9em;margin-right:.45em;vertical-align:-.1em;background:#c4361b}
 :root[data-skin="zen"] .toc a.on{border-radius:1px}
 :root[data-skin="zen"] .tabbar{border-top:1px solid #d9d1be}
 :root[data-skin="zen"] .tabbar a{border-radius:0}
@@ -946,7 +1002,7 @@ main>.wrap>.seg{margin-top:4px}
 :root[data-skin="minimal"] .hero .stats3>div{background:transparent;border-color:#e4e4e4}
 :root[data-skin="minimal"] .hero .pill{border-left-color:#e4e4e4}
 :root[data-skin="minimal"] .hero button.ghost:hover{background:#f4f4f4}
-:root[data-skin="minimal"] :is(.card,.item,.paper,.scard,.bpage,.toc,.tool,.dq,.mem,.fr,.srow,.stats3>div,.ppanel,.spread){border:1px solid #e4e4e4;box-shadow:none}
+:root[data-skin="minimal"] :is(.card,.item,.paper,.scard,.bk-page,.toc,.tool,.dq,.mem,.fr,.srow,.stats3>div,.ppanel,.bk-page){border:1px solid #e4e4e4;box-shadow:none}
 :root[data-skin="minimal"] .item.bad{box-shadow:inset 3px 0 0 var(--red)}
 :root[data-skin="minimal"] .item.good{box-shadow:inset 3px 0 0 var(--ok)}
 :root[data-skin="minimal"] .scard:hover,:root[data-skin="minimal"] .paper:hover{border-color:#111;box-shadow:none;transform:none}
@@ -979,17 +1035,17 @@ main>.wrap>.seg{margin-top:4px}
 :root[data-skin="minimal"] .bar span{border-radius:0}
 :root[data-skin="minimal"] .tipbox{border:1px solid #e4e4e4;border-left:3px solid var(--amber);border-radius:6px}
 :root[data-skin="minimal"] .exp{border-left:3px solid var(--red)}
-:root[data-skin="minimal"] .bpage,:root[data-skin="minimal"] .leaf{background-image:none}
-:root[data-skin="minimal"] .leaf.L{box-shadow:none;border-right:1px solid #e4e4e4}:root[data-skin="minimal"] .leaf.R{box-shadow:none}
-:root[data-skin="minimal"] .spread{box-shadow:none}
+:root[data-skin="minimal"] .bk-page,:root[data-skin="minimal"] .bk-page{background-image:none}
+:root[data-skin="minimal"] .bk-page{box-shadow:none;border-right:1px solid #e4e4e4}:root[data-skin="minimal"] .bk-page{box-shadow:none}
+:root[data-skin="minimal"] .bk-page{box-shadow:none}
 :root[data-skin="minimal"] .tabbar{border-top:1px solid #e4e4e4}
 :root[data-skin="minimal"] .tabbar a.on{color:#111}
 :root[data-skin="minimal"] .dlg>div{border:1px solid #e4e4e4;box-shadow:0 20px 40px -20px rgba(0,0,0,.3)}
 :root[data-skin="minimal"] .pbtn,:root[data-skin="minimal"] .toast{box-shadow:none;border:1px solid #d4d4d4}
 :root[data-skin="minimal"] .pg{box-shadow:none}
 :root[data-skin="minimal"] .foot{border-top:1px solid #e4e4e4}
-:root[data-skin="minimal"] :is(.bpage mark,.qt mark){background:linear-gradient(transparent 60%,rgba(255,216,77,.7) 60%)}
-@media(max-width:900px){:root[data-skin="minimal"] .leaf.L{border-right:0}}
+:root[data-skin="minimal"] :is(.bk-page mark,.qt mark){background:linear-gradient(transparent 60%,rgba(255,216,77,.7) 60%)}
+@media(max-width:900px){:root[data-skin="minimal"] .bk-page{border-right:0}}
 
 /* SKINS=[{"id":"cyber","name":"賽博龐克","sw":["#07060f","#ff2bd6","#00f0ff"]},{"id":"pixel","name":"像素風","sw":["#3b3fa0","#ffd400","#d4e6b5"]},{"id":"sweet","name":"可愛甜美","sw":["#ffd3e2","#fffaf4","#b6e8d4"]},{"id":"forest","name":"森林手帳","sw":["#35573d","#ebe1cb","#d9b44a"]},{"id":"night","name":"深夜護眼","sw":["#17130f","#e0a458","#e9dcc6"]},{"id":"retro","name":"復古報紙","sw":["#ebe3cd","#15130f","#b3261a"]},{"id":"glass","name":"玻璃透感","sw":["#ffc2dc","#b7c9ff","#5b3fd6"]},{"id":"lofi","name":"咖啡廳夜讀","sw":["#1b1025","#ff8fa3","#ffb36b"]},{"id":"zen","name":"和風","sw":["#f3eee2","#1d1b18","#c4361b"]},{"id":"minimal","name":"極簡專注","sw":["#ffffff","#111111","#0b57d0"]}] */
 
@@ -1199,10 +1255,10 @@ function ask(html,btns){return new Promise(r=>{const {box,close}=openDlg(html+bt
 /* ---------- 路由 ---------- */
 const V={};let E=null,tick=null;
 try{E=JSON.parse(localStorage.getItem(CK))}catch(e){}
-const NAVG={home:'home',book:'book',jj:'past',jz:'past',self:'prac',wrong:'prac',start:'prac',bank:'prac',stats:'me',groups:'me'};
-const SEG={past:[['jj','教檢'],['jz','教甄']],prac:[['wrong','錯題本'],['self','自編題'],['start','自訂組卷'],['bank','題庫搜尋']],me:[['stats','作答紀錄'],['groups','好友・讀書會']]};
+const NAVG={home:'home',book:'book',jj:'past',jz:'past',self:'prac',wrong:'prac',start:'prac',bank:'prac',stats:'me',groups:'me',notes:'me'};
+const SEG={past:[['jj','教檢'],['jz','教甄']],prac:[['wrong','錯題本'],['self','自編題'],['start','自訂組卷'],['bank','題庫搜尋']],me:[['stats','作答紀錄'],['notes','筆記專區'],['groups','好友・讀書會']]};
 const navOn=v=>$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===NAVG[v]));
-const VT={home:'首頁',jj:'教檢歷屆',jz:'教甄歷屆',self:'自編練習',wrong:'錯題本',stats:'作答紀錄',groups:'好友・讀書會',book:'課本',exam:'作答中',result:'成績與解析',bank:'題庫',start:'自訂組卷',privacy:'隱私權政策',terms:'服務條款',about:'關於本站'};
+const VT={home:'首頁',jj:'教檢歷屆',jz:'教甄歷屆',self:'自編練習',wrong:'錯題本',stats:'作答紀錄',groups:'好友・讀書會',notes:'筆記專區',book:'課本',exam:'作答中',result:'成績與解析',bank:'題庫',start:'自訂組卷',privacy:'隱私權政策',terms:'服務條款',about:'關於本站'};
 let firstRoute=true;
 function afterRoute(v){const t=(VT[v]||'')+(v==='book'&&location.hash.length>6&&typeof SEC!=='undefined'&&SEC.has(location.hash.slice(6))?'：'+SEC.get(location.hash.slice(6)).s.title:'');document.title=(t?t+'｜':'')+'教檢・教甄題庫';
  $$('[data-nav]').forEach(a=>{if(a.classList.contains('on'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const sg=SEG[NAVG[v]];if(sg&&sg.some(([k])=>k===v)){const host=$('#app .band .wrap')||$('#app main .wrap');if(host&&!host.querySelector('.seg'))host.insertAdjacentHTML('afterbegin','<nav class="seg" aria-label="分頁">'+sg.map(([k,t])=>`<a href="#${k}" class="${k===v?'on':''}" ${k===v?'aria-current="page"':''}>${t}</a>`).join('')+'</nav>')}
@@ -1210,7 +1266,7 @@ function afterRoute(v){const t=(VT[v]||'')+(v==='book'&&location.hash.length>6&&
  if(v==='stats'){const w=$('#app main .wrap');if(w&&!$('#d-exp')){w.insertAdjacentHTML('beforeend',dataCard());bindDataCard()}}
  if(!firstRoute&&v!=='exam'){const h=$('#app h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}firstRoute=false;
  const fs=$('#foot-store');if(fs)fs.textContent=fbUser?'你已登入，作答紀錄會同步到你的帳號（Google Firebase）。':db?'作答紀錄存在你的 claude.ai 空間。':'不登入時，作答紀錄只存在你這台裝置的瀏覽器。'}
-function route(){const h=(location.hash||'#home').slice(1);if(E&&!E.done&&E.run&&h!=='exam')pauseE();if(fbUser&&Date.now()-presLast>15000)setTimeout(()=>presence(true),0);const hb=$('#hlbar');hb&&hb.remove();if(h.startsWith('book')){navOn('book');clearInterval(tick);V.book(h.slice(5));window.scrollTo(0,0);afterRoute('book');return}if(h.startsWith('result-')){navOn('');clearInterval(tick);showResult(h.slice(7));window.scrollTo(0,0);afterRoute('result');return}const v=V[h]?h:'home';
+function route(){const h=(location.hash||'#home').slice(1);if(E&&!E.done&&E.run&&h!=='exam')pauseE();if(fbUser&&Date.now()-presLast>15000)setTimeout(()=>presence(true),0);const hb=$('#hlbar');hb&&hb.remove();if(h.startsWith('book')){navOn('book');clearInterval(tick);const keep=V.book(h.slice(5));if(!keep)window.scrollTo(0,0);afterRoute('book');return}if(h.startsWith('result-')){navOn('');clearInterval(tick);showResult(h.slice(7));window.scrollTo(0,0);afterRoute('result');return}const v=V[h]?h:'home';
  navOn(v);
  clearInterval(tick);V[v]();window.scrollTo(0,0);afterRoute(v)}
 addEventListener('hashchange',route);
@@ -1334,7 +1390,7 @@ V.privacy=()=>legalPage('隱私權政策',`
 <tr><td>作答紀錄、錯題、收藏、筆記、畫線、書籤、設定、自訂題目</td><td>你使用本站時產生</td><td>只有你。上傳前會在你的瀏覽器用只有你持有的金鑰加密（端對端加密），網站維護者與 Google 都無法讀取內容</td></tr>
 <tr><td>進度摘要（累積題數、正確率、本週題數、錯題數、各科進度、最近作答時間）</td><td>由你的作答紀錄自動計算</td><td>你加入的讀書會成員</td></tr>
 <tr><td>上線狀態、正在做的事（讀課本／寫題目）、今天寫的題數、最後上線時間</td><td>使用本站時自動更新</td><td>你的好友</td></tr>
-<tr><td>好友名單、好友邀請、讀書會名單</td><td>你使用好友與讀書會功能時</td><td>你與相關的好友、讀書會成員</td></tr>
+<tr><td>你選擇分享的筆記（標題、內容、暱稱、分享時間）</td><td>你按下「分享」時</td><td><b>所有人</b>（公開、不加密）。可以隨時在筆記專區取消分享；刪除帳號時會一併刪除</td></tr><tr><td>好友名單、好友邀請、讀書會名單</td><td>你使用好友與讀書會功能時</td><td>你與相關的好友、讀書會成員</td></tr>
 </tbody></table></div>
 <p>請不要在筆記、暱稱或讀書會名稱中填寫身分證字號、電話、地址等個人資料，或他人的個人資料。</p>
 <h2>四、利用期間、地區、對象與方式</h2><ul>
@@ -1393,7 +1449,7 @@ async function exportData(){const txt=dataJSON();let ok=false;
 async function clearLocal(){const i=await ask('<h3>清除這台裝置的資料</h3><p>會清除這台裝置瀏覽器裡的作答紀錄、筆記、設定與作答到一半的考卷。'+(fbUser?'你帳號裡的雲端資料不受影響，下次登入會再同步回來。':'沒有登入的話，清除後無法復原。')+'</p>',[['取消'],['清除','red']]);
  if(i!==1)return;['texam-cur','texam-skin','texam-pomo',LK,LK0].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()}
 async function deleteAccount(){if(!fbUser&&!db)return;
- const r=await form('<h3>刪除帳號與所有資料</h3><p>會<b>永久刪除</b>：作答紀錄、錯題、收藏、筆記、畫線、書籤、設定、好友關係與邀請、讀書會成員資料、你建立的讀書會'+(fbUser?'，以及登入帳號本身':'')+'。刪除後無法復原。</p><p class="small">建議先「匯出我的資料」備份。</p><label class="small">請輸入「刪除」兩個字確認<input id="f-del" style="width:100%;margin-top:6px" autocomplete="off"></label>',[['取消'],['永久刪除','red']]);
+ const r=await form('<h3>刪除帳號與所有資料</h3><p>會<b>永久刪除</b>：作答紀錄、錯題、收藏、筆記、畫線、書籤、設定、好友關係與邀請、讀書會成員資料、你建立的讀書會、你分享到網站的筆記'+(fbUser?'，以及登入帳號本身':'')+'。刪除後無法復原。</p><p class="small">建議先「匯出我的資料」備份。</p><label class="small">請輸入「刪除」兩個字確認<input id="f-del" style="width:100%;margin-top:6px" autocomplete="off"></label>',[['取消'],['永久刪除','red']]);
  if(r.i!==1)return;if((r['f-del']||'').trim()!=='刪除'){toast('沒有輸入「刪除」，已取消');return}
  deleting=true;clearTimeout(st);dirty.clear();note('刪除中…');
  try{
@@ -1406,6 +1462,7 @@ async function deleteAccount(){if(!fbUser&&!db)return;
    const fl=await d.collection('friends/'+me+'/list').get();for(const x of fl.docs){await d.doc('friends/'+x.id+'/list/'+me).delete().catch(()=>{});await x.ref.delete()}
    const rq=await d.collection('friendReqs/'+me+'/from').get();for(const x of rq.docs)await x.ref.delete();
    for(const to of (S.settings.sent||[]))await d.doc('friendReqs/'+to+'/from/'+me).delete().catch(()=>{});
+   const shd=await d.collection('shared').where('uid','==',me).get().catch(()=>null);if(shd)for(const x of shd.docs)await x.ref.delete().catch(()=>{});
    if(S.fcode)await d.doc('codes/'+S.fcode).delete().catch(()=>{});
    await d.doc('presence/'+me).delete().catch(()=>{});
    await d.doc('users/'+me).delete();
@@ -1508,86 +1565,115 @@ const HCOL=[['y','黃'],['g','綠'],['p','粉'],['b','藍'],['u','底線']];
 function wrapText(blk,s,e,cls,i){const w=document.createTreeWalker(blk,NodeFilter.SHOW_TEXT);let pos=0,n;const segs=[];
  while(n=w.nextNode()){const len=n.data.length;const a=Math.max(s,pos),b=Math.min(e,pos+len);if(a<b)segs.push([n,a-pos,b-pos]);pos+=len}
  segs.forEach(([n,a,b])=>{let t=n;if(a>0)t=t.splitText(a);if(b-a<t.data.length)t.splitText(b-a);const sp=document.createElement('span');sp.className=cls;sp.dataset.h=i;t.parentNode.insertBefore(sp,t);sp.appendChild(t)})}
-function tocHTML(bk,sid){return bk.chapters.map(c=>`<div class="tch"><div class="tct">${esc(c.title)}</div>${c.sections.map(s=>{const b=S.bnotes[s.id]||{};return `<a href="#book-${s.id}" class="${s.id===sid?'on':''}"><span>${b.r?'<b class="okc">✓</b> ':''}${b.bm?'<b class="mark">▼</b> ':''}${esc(s.title)}</span>${s.freq?`<em>${s.freq}</em>`:''}</a>`}).join('')}</div>`).join('')}
+function tocHTML(bk,sid){return bk.chapters.map(c=>`<div class="tch"><div class="tct">${esc(c.title)}</div>${c.sections.map(s=>{const b=S.bnotes[s.id]||{};return `<a href="#book-${s.id}" class="${s.id===sid?'on':''}" ${s.id===sid?'aria-current="page"':''}><span>${b.r?'<b class="okc" aria-label="已讀">✓</b> ':''}${b.bm?'<b class="mark" aria-label="書籤">▼</b> ':''}${esc(s.title)}</span>${s.freq?`<em title="歷屆考過 ${s.freq} 題">${s.freq}</em>`:''}</a>`}).join('')}</div>`).join('')}
+/* 心智圖：中央科目 → 左右章節 → 各節重點，點節點就翻到那一節 */
+function mindmap(bk){const chs=bk.chapters.map((c,i)=>({c,i,n:c.sections.length}));const L=[],R=[];let nl=0,nr=0;
+ chs.forEach(x=>{if(nr<=nl){R.push(x);nr+=x.n}else{L.push(x);nl+=x.n}});
+ const RH=30,GAP=22,W=1300,cx=W/2;const side=(arr,dir)=>{let y=0;const out=[];arr.forEach(x=>{const h=x.n*RH;out.push({...x,y0:y,cy:y+h/2,dir});y+=h+GAP});return {out,h:y-GAP}};
+ const l=side(L,-1),r=side(R,1),H=Math.max(l.h,r.h,200)+40;const offL=(H-l.h)/2,offR=(H-r.h)/2;const cy=H/2;
+ const short=t=>t.replace(/^第[一二三四五六七八九十]+章\s*/,'');const cut=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
+ let paths='',nodes='';
+ for(const {out,off} of [{out:l.out,off:offL},{out:r.out,off:offR}])for(const x of out){const d=x.dir,chx=cx+d*250,chy=x.cy+off;
+  paths+=`<path class="mm-l0" d="M${cx} ${cy} C${cx+d*120} ${cy},${chx-d*120} ${chy},${chx} ${chy}"/>`;
+  x.c.sections.forEach((s,k)=>{const sy=x.y0+off+k*RH+RH/2,sx=cx+d*420;const b=S.bnotes[s.id]||{};const a=secAcc(s.id);
+   const cls=b.r?'read':(a&&a.n>=3&&a.r<60?'weak':'');
+   paths+=`<path class="mm-l1" d="M${chx+d*96} ${chy} C${chx+d*150} ${chy},${sx-d*60} ${sy},${sx} ${sy}"/>`;
+   const rx=d>0?sx:sx-210;
+   nodes+=`<a href="#book-${s.id}" class="mm-s ${cls}" aria-label="${esc(s.title)}${s.freq?'，歷屆考過 '+s.freq+' 題':''}"><rect x="${rx}" y="${sy-12}" width="210" height="24" rx="12"/><text x="${rx+12}" y="${sy+5}">${esc(cut(s.title,12))}</text>${s.freq?`<text class="mm-f" x="${rx+198}" y="${sy+5}" text-anchor="end">${s.freq}</text>`:''}</a>`});
+  nodes+=`<g class="mm-c"><rect x="${chx-96}" y="${chy-17}" width="192" height="34" rx="17"/><text x="${chx}" y="${chy+5}" text-anchor="middle">${esc(cut(short(x.c.title),10))}</text></g>`}
+ nodes+=`<g class="mm-root"><circle cx="${cx}" cy="${cy}" r="64"/><text x="${cx}" y="${cy-4}" text-anchor="middle">${esc(bk.subj.slice(0,5))}</text><text x="${cx}" y="${cy+20}" text-anchor="middle">${esc(bk.subj.slice(5,11))}</text></g>`;
+ return `<div class="mm-wrap"><svg class="mm" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(bk.subj)}心智圖">${paths}${nodes}</svg></div>
+ <div class="mm-legend small mute"><span><i class="lg read"></i>已讀</span><span><i class="lg weak"></i>正確率低於 60%</span><span><i class="lg"></i>還沒讀</span><span>數字＝歷屆考過題數・點任一節就翻到那一頁</span></div>`}
 V.book=sid=>{
- if(!BOOK.length){$('#app').innerHTML='<main><div class="wrap"><div class="card"><h1>課本</h1><p>課本內容整理中。</p></div></div></main>';return}
+ if(!BOOK.length){$('#app').innerHTML='<main><div class="wrap"><div class="card"><h1>課本</h1><p>課本內容整理中。</p></div></div></main>';return false}
  if(typeof sid!=='string'||!SEC.has(sid))sid=null;
  const subj=sid?SEC.get(sid).b.subj:(V.book.s&&BOOK.find(b=>b.subj===V.book.s)?V.book.s:BOOK[0].subj);V.book.s=subj;const bk=BOOK.find(b=>b.subj===subj);
  const secs=bk.chapters.flatMap(c=>c.sections);const nRead=secs.filter(s=>BN(s.id).r).length,nAll=secs.length;
  const last=S.settings.lastBook&&SEC.has(S.settings.lastBook)?S.settings.lastBook:null;
  if(sid&&S.settings.lastBook!==sid){S.settings.lastBook=sid;save('settings')}
- const fs=S.settings.bfs||17,rc=!!S.settings.recall;
- const band=`<section class="band bband" style="--c:${col(subj)}"><div class="wrap"><div class="row" style="justify-content:space-between"><div><div class="small" style="opacity:.85">課本・教檢四科重點整理</div><h1 style="margin:4px 0 0;font-size:clamp(28px,4vw,40px)">${sid?esc(subj):'先讀重點，再寫題目'}</h1></div>
- <div class="row">${last&&last!==sid?`<a class="btn ghostbtn" href="#book-${last}">繼續上次：${esc(SEC.get(last).s.title)}</a>`:''}</div></div>
- <div class="row" style="margin-top:14px"><input id="bsrch" placeholder="搜尋課本：例如 皮亞傑、信度、修辭…" style="flex:1 1 260px;background:#fff;color:#1c1f2a;border-color:transparent"></div><div id="bres"></div>${subjTabs(BOOK.map(b=>b.subj),subj,'bs')}</div></section>`;
+ const head=`<section class="band bband" style="--c:${col(subj)}"><div class="wrap"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="small">課本・教檢四科重點整理・已讀 ${nRead} / ${nAll} 節</div><h1 style="margin:4px 0 0;font-size:clamp(26px,3.6vw,36px)">${esc(subj)}</h1></div>
+ <div class="row">${sid?`<a class="btn" href="#book">心智圖與章節</a>`:''}${last&&last!==sid?`<a class="btn" href="#book-${last}">繼續上次：${esc(SEC.get(last).s.title)}</a>`:''}</div></div>
+ <div class="row" style="margin-top:14px"><input id="bsrch" placeholder="搜尋課本：例如 皮亞傑、信度、修辭…" style="flex:1 1 260px" aria-label="搜尋課本"></div><div id="bres"></div>${subjTabs(BOOK.map(b=>b.subj),subj,'bs')}</div></section>`;
  if(!sid){const weak=[];secs.forEach(s=>{const a=secAcc(s.id);if(a&&a.n>=3&&a.r<70)weak.push([s,a])});weak.sort((x,y)=>x[1].r-y[1].r);
-  const hot=secs.slice().sort((a,b)=>(b.freq||0)-(a.freq||0)).slice(0,6);const bms=SORD.filter(id=>(S.bnotes[id]||{}).bm);
-  const hls=SORD.flatMap(id=>((S.bnotes[id]||{}).h||[]).map(h=>[id,h])).slice(-8).reverse();
-  $('#app').innerHTML=band+`<main style="--c:${col(subj)};padding-top:24px"><div class="wrap book"><aside class="toc">${tocHTML(bk,null)}</aside><article class="bpage">
-  <h2>${esc(subj)}</h2><p class="lead">${bk.chapters.length} 章、${nAll} 節，數字是這一節在歷屆考過的題數。已讀 ${nRead} / ${nAll} 節。</p>
-  <div class="bar" style="margin:4px 0 18px"><span style="width:${Math.round(nRead/nAll*100)}%"></span></div>
-  <div class="row" style="margin-bottom:22px"><a class="btn pribtn" href="#book-${(last&&SEC.get(last).b.subj===subj)?last:secs[0].id}">${last&&SEC.get(last).b.subj===subj?'翻到上次讀的地方':'從第一頁開始讀'}</a></div>
-  ${bms.length?`<h3>我的書籤</h3><div class="list" style="margin-bottom:22px">${bms.map(id=>`<a class="srow" href="#book-${id}"><span>▼ ${esc(SEC.get(id).s.title)}</span><span class="small mute">${esc(SEC.get(id).b.subj)}</span></a>`).join('')}</div>`:''}
-  ${hls.length?`<h3>最近畫的線</h3><div class="list" style="margin-bottom:22px">${hls.map(([id,h])=>`<a class="srow" href="#book-${id}"><span><span class="hlx h-${esc(h.c)}">${esc(h.t)}</span></span><span class="small mute">${esc(SEC.get(id).s.title)}</span></a>`).join('')}</div>`:''}
-  ${weak.length?`<h3>你最弱的觀念</h3><div class="list" style="margin-bottom:22px">${weak.slice(0,5).map(([s,a])=>`<a class="srow" href="#book-${s.id}"><span>${esc(s.title)}</span><span class="mark">${a.r}%</span></a>`).join('')}</div>`:''}
-  <h3>最常考的觀念</h3><div class="list" style="margin-bottom:22px">${hot.map(s=>`<a class="srow" href="#book-${s.id}"><span>${esc(s.title)}</span><span class="small mute">考過 ${s.freq||0} 題</span></a>`).join('')}</div>
-  <h3>章節</h3><div class="list">${bk.chapters.map(c=>`<a class="srow" href="#book-${c.sections[0].id}"><span><b>${esc(c.title)}</b><br><span class="small mute">${esc(c.intro||'')}</span></span><span class="small mute">${c.sections.length} 節</span></a>`).join('')}</div></article></div></main>`;
-  bookCommon();return}
+  const hot=secs.slice().sort((a,b)=>(b.freq||0)-(a.freq||0)).slice(0,6);const bms=SORD.filter(id=>(S.bnotes[id]||{}).bm&&SEC.get(id).b.subj===subj);
+  const box=(t,list)=>list?`<div class="card"><h3>${t}</h3><div class="list">${list}</div></div>`:'';
+  $('#app').innerHTML=head+`<main style="--c:${col(subj)}"><div class="wrap">
+  <div class="card mmcard"><div class="sec"><h2 style="margin:0">心智圖</h2><a class="btn pribtn" href="#book-${last&&SEC.get(last).b.subj===subj?last:secs[0].id}">${last&&SEC.get(last).b.subj===subj?'翻到上次讀的地方':'從第一頁開始讀'}</a></div>${mindmap(bk)}</div>
+  <div class="bk-home">
+   ${box('最常考的觀念',hot.map(s=>`<a class="srow" href="#book-${s.id}"><span>${esc(s.title)}</span><span class="small mute">考過 ${s.freq||0} 題</span></a>`).join(''))}
+   ${weak.length?box('你最弱的觀念',weak.slice(0,6).map(([s,a])=>`<a class="srow" href="#book-${s.id}"><span>${esc(s.title)}</span><span class="mark">${a.r}%</span></a>`).join('')):''}
+   ${bms.length?box('我的書籤',bms.map(id=>`<a class="srow" href="#book-${id}"><span>▼ ${esc(SEC.get(id).s.title)}</span></a>`).join('')):''}
+  </div>
+  <div class="card" style="margin-top:20px"><h2>章節</h2><div class="chgrid">${bk.chapters.map(c=>`<div class="chcard"><div class="tct">${esc(c.title)}</div><p class="small mute">${esc(c.intro||'')}</p>${c.sections.map(s=>`<a href="#book-${s.id}">${(S.bnotes[s.id]||{}).r?'<b class="okc">✓</b> ':''}${esc(s.title)}${s.freq?`<em>${s.freq}</em>`:''}</a>`).join('')}</div>`).join('')}</div></div>
+  </div></main>`;bookCommon();return false}
  const {s,c}=SEC.get(sid);const gi=SORD.indexOf(sid);const pv=SORD[gi-1],nx=SORD[gi+1];const b=BN(sid);const qs=secQs(sid).sort((x,y)=>(y.year||0)-(x.year||0));const a=secAcc(sid);
  const mine=Object.entries(S.prog).filter(([id,p])=>(p.cx||[]).includes(sid)&&QM.has(id)).map(([id])=>QM.get(id));
- const li=secs.findIndex(x=>x.id===sid);
- $('#app').innerHTML=band+`<main style="--c:${col(subj)};padding-top:22px"><div class="wrap">
- <div class="btools"><button class="sm" id="b-toc">☰ 目錄</button><button class="sm ${rc?'pri':''}" id="b-rc" title="把關鍵詞遮起來，點一下才顯示">${rc?'背誦模式：開':'背誦模式'}</button><button class="sm" id="b-fm" aria-label="字變小">A−</button><button class="sm" id="b-fp" aria-label="字變大">A＋</button><span class="small mute">選取文字就能畫線・← → 翻頁</span></div>
- <div class="spread ${rc?'recall':''}" id="spread" style="--bfs:${fs}px">
- <div class="leaf L"><div class="lhead">${esc(c.title)}</div><h2 class="stitle">${esc(s.title)}</h2>
-  <div class="row small" style="margin-bottom:12px">${s.freq?`<span class="tag">歷屆考過 ${s.freq} 題</span>`:''}${a?`<span class="tag" style="${a.r<60?'background:var(--redbg);color:var(--red)':''}">你的正確率 ${a.r}%</span>`:''}</div>
-  ${s.lead?`<p class="lead" data-bk="lead">${hl(s.lead)}</p>`:''}
-  <ol class="pts2">${(s.points||[]).map((t,i)=>`<li data-bk="p${i}">${hl(t)}</li>`).join('')}</ol>
-  <div class="pnum">${li*2+1}</div></div>
- <div class="leaf R">
-  ${s.table?`<div class="scroll"><table class="btab">${s.table.caption?`<caption>${esc(s.table.caption)}</caption>`:''}<thead><tr>${s.table.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.table.rows.map(r=>`<tr>${r.map(x=>`<td>${hl(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}
-  ${s.tip?`<div class="tipbox"><b>口訣／易混淆</b><div data-bk="tip">${hl(s.tip)}</div></div>`:''}
-  ${(s.keys||[]).length?`<div class="small mute" style="margin-top:14px">關鍵詞</div><div class="keys">${s.keys.map(k=>`<span>${esc(k)}</span>`).join('')}</div>`:''}
-  <div class="row" style="margin:16px 0"><button class="sm ${b.r?'pri':''}" id="b-r">${b.r?'✓ 已讀':'標成已讀'}</button><button class="sm star ${b.bm?'on':''}" id="b-bm">${b.bm?'▼ 已夾書籤':'夾書籤'}</button></div>
-  <div class="small mute">我的筆記</div><textarea id="b-note" placeholder="寫下自己的整理、口訣、例子…" style="min-height:110px">${esc(b.n||'')}</textarea>
-  ${(b.h||[]).length?`<div class="small mute" style="margin-top:14px">我畫的線</div><div class="hls">${b.h.map((h,i)=>`<div><span class="hlx h-${esc(h.c)}">${esc(h.t)}</span><button class="sm" data-rmh="${i}" aria-label="刪除這段畫線">×</button></div>`).join('')}</div>`:''}
-  <div class="pnum">${li*2+2}</div></div>
- ${b.bm?'<div class="ribbon" aria-hidden="true"></div>':''}
- ${pv?`<button class="pg prev" id="pgp" aria-label="上一頁：${esc(SEC.get(pv).s.title)}">‹</button>`:''}${nx?`<button class="pg next" id="pgn" aria-label="下一頁：${esc(SEC.get(nx).s.title)}">›</button>`:''}
- </div>
- <div class="row" style="justify-content:space-between;margin:12px 0 26px"><span class="small mute">${esc(bk.subj)}・第 ${li+1} / ${secs.length} 節</span><div class="row">${pv?`<a class="btn" href="#book-${pv}">← ${esc(SEC.get(pv).s.title)}</a>`:''}${nx?`<a class="btn" href="#book-${nx}">${esc(SEC.get(nx).s.title)} →</a>`:''}</div></div>
- <div class="card"><div class="sec"><h2 style="margin:0">這一節的題目（${qs.length}）</h2>${qs.filter(q=>q.type==='mc'&&q.ans!=null).length?`<button class="pri sm" id="b-drill">練這節的選擇題</button>`:''}</div><div class="list" id="b-qs"></div>
- ${mine.length?`<h3 style="margin-top:22px">我標到這節的題目</h3><div class="list" id="b-mine"></div>`:''}</div>
- </div></main><div class="drawer" id="drawer" hidden><div class="dpanel"><div class="row" style="justify-content:space-between;margin-bottom:8px"><b>${esc(subj)}・目錄</b><button class="sm" id="b-dx">關閉</button></div><div class="toc">${tocHTML(bk,sid)}</div></div></div>`;
- bookCommon();
- const sp=$('#spread');
+ const li=secs.findIndex(x=>x.id===sid);const fs=S.settings.bfs||17,rc=!!S.settings.recall;
+ const noteHTML=`<label class="small mute" for="b-note" style="display:block;margin:0 0 6px">我的筆記</label><textarea id="b-note" placeholder="寫下自己的整理、口訣、例子…" style="min-height:120px">${esc(b.n||'')}</textarea>
+  <div class="row" style="margin-top:8px"><button class="sm" id="b-share">${b.sh?'更新分享':'分享這則筆記'}</button><a class="btn sm" href="#notes">筆記專區</a></div>`;
+ const page=`<div class="bk-eyebrow">${esc(c.title)}<span>第 ${li+1} / ${secs.length} 節</span></div>
+  <h1 class="bk-title" tabindex="-1">${esc(s.title)}</h1>
+  <div class="bk-meta">${s.freq?`<span class="tag">歷屆考過 ${s.freq} 題</span>`:''}${a?`<span class="tag ${a.r<60?'bad':''}">你的正確率 ${a.r}%</span>`:''}${b.r?'<span class="tag ok">已讀</span>':''}</div>
+  ${s.lead?`<p class="bk-lead" data-bk="lead">${hl(s.lead)}</p>`:''}
+  <h2 class="bk-h">重點</h2><ol class="bk-points">${(s.points||[]).map((t,i)=>`<li><span class="n" aria-hidden="true">${i+1}</span><div data-bk="p${i}">${hl(t)}</div></li>`).join('')}</ol>
+  ${s.table?`<h2 class="bk-h">${esc(s.table.caption||'比較表')}</h2><div class="bk-table scroll"><table><thead><tr>${s.table.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.table.rows.map(r=>`<tr>${r.map(x=>`<td>${hl(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}
+  ${s.tip?`<aside class="bk-tip"><b>口訣／易混淆</b><div data-bk="tip">${hl(s.tip)}</div></aside>`:''}
+  ${(s.keys||[]).length?`<div class="bk-keys" aria-label="關鍵詞">${s.keys.map(k=>`<span>${esc(k)}</span>`).join('')}</div>`:''}
+  ${S.settings.notePos==='end'?'<section class="bk-note">'+noteHTML+'</section>':''}
+  <nav class="bk-pager" aria-label="翻頁">${pv?`<a href="#book-${pv}" data-flip="-1"><small>← 上一頁</small>${esc(SEC.get(pv).s.title)}</a>`:'<span></span>'}${nx?`<a href="#book-${nx}" data-flip="1" class="nx"><small>下一頁 →</small>${esc(SEC.get(nx).s.title)}</a>`:''}</nav>
+  <div class="bk-pno">${li+1}</div>${b.bm?'<div class="ribbon" aria-hidden="true"></div>':''}`;
+ const rail=`<div class="row"><button class="sm ${b.r?'pri':''}" id="b-r">${b.r?'✓ 已讀':'標成已讀'}</button><button class="sm star ${b.bm?'on':''}" id="b-bm">${b.bm?'▼ 已夾書籤':'夾書籤'}</button></div>
+  ${S.settings.notePos==='end'?'<p class="small mute" style="margin:14px 0 0">筆記在書頁最後面。</p>':'<div style="margin-top:14px">'+noteHTML+'</div>'}
+  ${(b.h||[]).length?`<div class="small mute" style="margin-top:14px">我畫的線</div><div class="hls">${b.h.map((h,i)=>`<div><span class="hlx h-${esc(h.c)}">${esc(h.t)}</span><button class="sm" data-rmh="${i}" aria-label="刪除這段畫線">×</button></div>`).join('')}</div>`:'<p class="small mute" style="margin-top:14px">選取書頁上的文字就能畫線。</p>'}`;
+ const qsec=`<div class="sec"><h2 style="margin:0">這一節的題目（${qs.length}）</h2>${qs.filter(q=>q.type==='mc'&&q.ans!=null).length?`<button class="pri sm" id="b-drill">練這節的選擇題</button>`:''}</div><div class="list" id="b-qs"></div>${mine.length?`<h3 style="margin-top:22px">我標到這節的題目</h3><div class="list" id="b-mine"></div>`:''}`;
+ const root=$('#bookroot');const inplace=!!(root&&root.dataset.subj===subj);
+ if(!inplace){$('#app').innerHTML=head+`<main style="--c:${col(subj)};padding-top:22px"><div class="wrap"><div class="bk" id="bookroot" data-subj="${esc(subj)}">
+  <aside class="bk-toc toc" id="toc" aria-label="目錄">${tocHTML(bk,sid)}</aside>
+  <div class="bk-main"><div class="bk-bar"><button class="sm bk-tocbtn" id="b-toc">☰ 目錄</button><button class="sm" id="b-rc" title="把關鍵詞遮起來，點一下才顯示"></button><button class="sm" id="b-fm" aria-label="字變小">A−</button><button class="sm" id="b-fp" aria-label="字變大">A＋</button><button class="sm" id="b-np"></button><span class="bk-pos" id="bpos" aria-live="polite"></span></div>
+   <div class="bk-stage"><button class="pg prev" id="pgp" aria-label="上一頁">‹</button><article class="bk-page" id="spread"></article><button class="pg next" id="pgn" aria-label="下一頁">›</button></div>
+   <section class="card bk-qsec" id="bqs"></section></div>
+  <aside class="bk-rail card" id="brail" aria-label="本節工具"></aside></div></div></main>
+  <div class="drawer" id="drawer" hidden><div class="dpanel"><div class="row" style="justify-content:space-between;margin-bottom:8px"><b>${esc(subj)}・目錄</b><button class="sm" id="b-dx">關閉</button></div><div class="toc" id="dtoc"></div></div></div>`;bookCommon();bookStatic()}
+ else{$('#toc').innerHTML=tocHTML(bk,sid)}
+ const sp=$('#spread');sp.style.setProperty('--bfs',fs+'px');sp.classList.toggle('recall',rc);sp.innerHTML=page;$('#brail').innerHTML=rail;$('#bqs').innerHTML=qsec;$('#dtoc').innerHTML=tocHTML(bk,sid);
+ $('#b-rc').textContent=rc?'背誦模式：開':'背誦模式';$('#b-rc').classList.toggle('pri',rc);
+ $('#bpos').textContent='第 '+(li+1)+' / '+secs.length+' 節・'+s.title;$('#b-np').textContent=S.settings.notePos==='end'?'筆記：放在最後':'筆記：放在旁邊';
+ $('#b-share').onclick=()=>shareNote({type:'book',sid,title:s.title,subj,text:b.n||'',hl:[],sh:b.sh||''});
+ $('#pgp').disabled=!pv;$('#pgn').disabled=!nx;V.book.sid=sid;V.book.pv=pv;V.book.nx=nx;
  (b.h||[]).forEach((h,i)=>{const blk=sp.querySelector('[data-bk="'+h.b+'"]');if(blk)wrapText(blk,h.s,h.e,'hlx h-'+h.c,i)});
- if(V.book.dir){sp.classList.add('in-'+V.book.dir);V.book.dir=''}
- const flip=(to,dir)=>{if(!to)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){location.hash='book-'+to;return}
-  const t=document.createElement('div');t.className='turn '+dir;sp.appendChild(t);V.book.dir=dir;setTimeout(()=>{location.hash='book-'+to},380)};
- V.book.flip=k=>k>0?flip(nx,'nx'):flip(pv,'pv');
- $('#pgp')&&($('#pgp').onclick=()=>flip(pv,'pv'));$('#pgn')&&($('#pgn').onclick=()=>flip(nx,'nx'));
- let tx=0;sp.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});sp.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70&&!String(getSelection()))d<0?flip(nx,'nx'):flip(pv,'pv')});
- const dr=$('#drawer');$('#b-toc').onclick=()=>{dr.hidden=false;const on=dr.querySelector('a.on');on&&on.scrollIntoView({block:'center'})};$('#b-dx').onclick=()=>dr.hidden=true;dr.onclick=e=>{if(e.target===dr)dr.hidden=true};
- $('#b-rc').onclick=()=>{S.settings.recall=!rc;save('settings');V.book(sid)};
- $('#b-fm').onclick=()=>{S.settings.bfs=Math.max(14,fs-1);save('settings');sp.style.setProperty('--bfs',S.settings.bfs+'px')};
- $('#b-fp').onclick=()=>{S.settings.bfs=Math.min(24,(S.settings.bfs||17)+1);save('settings');sp.style.setProperty('--bfs',S.settings.bfs+'px')};
- sp.addEventListener('click',e=>{const m=e.target.closest('.recall mark');if(m){m.classList.toggle('shown');return}
-  const h=e.target.closest('.leaf .hlx');if(h&&!String(getSelection())){hlMenu(sid,+h.dataset.h,h)}});
+ const on=$('#toc a.on');if(on){const t=$('#toc');const r=on.offsetTop-t.clientHeight/2;t.scrollTo({top:Math.max(0,r)})}
+ if(V.book.dir){const d=V.book.dir;V.book.dir='';sp.classList.remove('in-nx','in-pv');void sp.offsetWidth;sp.classList.add('in-'+d);
+  requestAnimationFrame(()=>{const top=sp.getBoundingClientRect().top;if(top<70)window.scrollTo({top:Math.max(0,scrollY+top-120),behavior:'instant'})})}
  $('#b-r').onclick=()=>{b.r=b.r?0:1;save('bnotes');V.book(sid)};$('#b-bm').onclick=()=>{b.bm=b.bm?0:1;save('bnotes');V.book(sid)};
  $('#b-note').oninput=e=>{b.n=e.target.value;save('bnotes')};
  $$('[data-rmh]').forEach(x=>x.onclick=()=>{b.h.splice(+x.dataset.rmh,1);save('bnotes');V.book(sid)});
- sp.addEventListener('mouseup',()=>setTimeout(()=>hlPick(sid),0));sp.addEventListener('touchend',()=>setTimeout(()=>hlPick(sid),250));
  const ql=(box,list)=>list.forEach(q=>{const d=document.createElement('details');d.className='item';const p=S.prog[q.id];
   d.innerHTML=`<summary><span class="tag">${q.src==='past'?esc(yname(q))+(q.org?' '+esc(q.org):'')+' 第 '+esc(q.no)+' 題':'模擬題'}</span><span>${esc(q.q.replace(/^【題組】/,'').slice(0,54))}…</span><span class="small mute" style="margin-left:auto;flex:none">${p&&p.n?(p.c+'/'+p.n):''}</span></summary><div></div>`;
   box.appendChild(d);let built=0;d.ontoggle=()=>{if(d.open&&!built){built=1;qBlock(d.querySelector('div'),q,{noMeta:true})}}});
  ql($('#b-qs'),qs.slice(0,40));if($('#b-mine'))ql($('#b-mine'),mine);
  $('#b-drill')&&($('#b-drill').onclick=()=>{const ids=qs.filter(q=>q.type==='mc'&&q.ans!=null).map(q=>q.id);startIds(ids,'practice','課本｜'+s.title)});
-};
-function bookCommon(){$$('[data-bs]').forEach(x=>x.onclick=()=>{V.book.s=x.dataset.bs;location.hash='book'});
+ return inplace};
+/* 只在建立骨架時綁一次的事件 */
+function bookStatic(){const sp=$('#spread');
+ const flip=(to,dir)=>{if(!to)return;V.book.dir=dir;sp.classList.remove('in-nx','in-pv');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){sp.classList.add('out-'+dir);setTimeout(()=>{sp.classList.remove('out-'+dir);location.hash='book-'+to},150)}else location.hash='book-'+to};
+ V.book.flip=k=>k>0?flip(V.book.nx,'nx'):flip(V.book.pv,'pv');
+ $('#pgp').onclick=()=>V.book.flip(-1);$('#pgn').onclick=()=>V.book.flip(1);
+ sp.addEventListener('click',e=>{const f=e.target.closest('[data-flip]');if(f){e.preventDefault();V.book.flip(+f.dataset.flip);return}
+  const m=e.target.closest('.recall mark');if(m){m.classList.toggle('shown');return}
+  const h=e.target.closest('.hlx');if(h&&!String(getSelection()))hlMenu(V.book.sid,+h.dataset.h,h)});
+ let tx=0,ty=0;sp.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});sp.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(d)>70&&Math.abs(d)>Math.abs(dy)*1.5&&!String(getSelection()))V.book.flip(d<0?1:-1)});
+ sp.addEventListener('mouseup',()=>setTimeout(()=>hlPick(V.book.sid),0));sp.addEventListener('touchend',()=>setTimeout(()=>hlPick(V.book.sid),250));
+ const dr=$('#drawer');$('#b-toc').onclick=()=>{dr.hidden=false;const on=dr.querySelector('a.on');on&&on.scrollIntoView({block:'center'})};$('#b-dx').onclick=()=>dr.hidden=true;dr.onclick=e=>{if(e.target===dr||e.target.closest('a'))dr.hidden=true};
+ $('#b-rc').onclick=()=>{S.settings.recall=!S.settings.recall;save('settings');V.book(V.book.sid)};
+ $('#b-np').onclick=()=>{S.settings.notePos=S.settings.notePos==='end'?'side':'end';save('settings');V.book(V.book.sid);toast(S.settings.notePos==='end'?'筆記改放在書頁最後面':'筆記改放在右側')};
+ $('#b-fm').onclick=()=>{S.settings.bfs=Math.max(14,(S.settings.bfs||17)-1);save('settings');sp.style.setProperty('--bfs',S.settings.bfs+'px')};
+ $('#b-fp').onclick=()=>{S.settings.bfs=Math.min(24,(S.settings.bfs||17)+1);save('settings');sp.style.setProperty('--bfs',S.settings.bfs+'px')};
+ $('#toc').addEventListener('click',e=>{const a=e.target.closest('a[href^="#book-"]');if(!a)return;const to=a.getAttribute('href').slice(6);const i=SORD.indexOf(to),j=SORD.indexOf(V.book.sid);V.book.dir=i>=j?'nx':'pv'})}
+function bookCommon(){$$('[data-bs]').forEach(x=>x.onclick=()=>{V.book.s=x.dataset.bs;go('book')});
  const sr=$('#bsrch');sr.oninput=()=>{const t=sr.value.trim();const box=$('#bres');if(!t){box.innerHTML='';return}
   const hits=[...SEC.values()].filter(({s})=>(s.title+(s.lead||'')+(s.points||[]).join('')+(s.keys||[]).join('')+(s.tip||'')).includes(t)).slice(0,12);
   box.innerHTML=`<div class="sres">${hits.map(({s,b})=>`<a href="#book-${s.id}"><span class="tag">${esc(b.subj.slice(0,4))}</span>${esc(s.title)}</a>`).join('')||'<span class="small">找不到</span>'}</div>`}}
+
 function hlPick(sid){const sel=getSelection();const bar=$('#hlbar');if(!sel||sel.isCollapsed||!sel.rangeCount){bar&&bar.remove();return}
  const r=sel.getRangeAt(0);const b1=(r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement).closest('[data-bk]'),b2=(r.endContainer.nodeType===1?r.endContainer:r.endContainer.parentElement).closest('[data-bk]');
  if(!b1||b1!==b2){bar&&bar.remove();return}const pre=document.createRange();pre.selectNodeContents(b1);pre.setEnd(r.startContainer,r.startOffset);
@@ -1602,6 +1688,42 @@ async function hlMenu(sid,i,el){const b=BN(sid);const h=b.h&&b.h[i];if(!h)return
  if(k===1){b.n=(b.n?b.n+'\n':'')+'「'+h.t+'」';save('bnotes');V.book(sid)}if(k===2){b.h.splice(i,1);save('bnotes');V.book(sid)}}
 addEventListener('keydown',e=>{if(!location.hash.startsWith('#book-')||$('#dlg').innerHTML||/TEXTAREA|INPUT/.test(e.target.tagName))return;if(e.key==='ArrowRight'&&V.book.flip){V.book.flip(1);e.preventDefault()}if(e.key==='ArrowLeft'&&V.book.flip){V.book.flip(-1);e.preventDefault()}if(e.key==='Escape'){const d=$('#drawer');if(d)d.hidden=true}});
 document.addEventListener('mousedown',e=>{const b=$('#hlbar');if(b&&!b.contains(e.target))b.remove()});
+
+/* ---------- 筆記專區：我的筆記＋大家分享的筆記 ---------- */
+function allMyNotes(){const out=[];
+ for(const [sid,b] of Object.entries(S.bnotes||{})){if(!SEC.has(sid))continue;const {s,b:bk}=SEC.get(sid);if((b.n||'').trim()||(b.h||[]).length)out.push({k:'b:'+sid,type:'book',sid,title:s.title,subj:bk.subj,text:b.n||'',hl:b.h||[],sh:b.sh||''})}
+ for(const [id,p] of Object.entries(S.prog||{})){if(!(p.note||'').trim()||!QM.has(id))continue;const q=QM.get(id);out.push({k:'q:'+id,type:'q',qid:id,title:q.src==='past'?pname(q)+' 第 '+q.no+' 題':'模擬題・'+(q.topic||''),subj:q.subj,text:p.note,hl:[],sh:p.sh||''})}
+ return out}
+async function shareNote(n){if(!FB||!fbUser){const i=await ask('<h3>分享筆記需要登入</h3><p>登入後就能把筆記分享到網站上，讓其他人看到。</p>',[['取消'],['登入','pri']]);if(i===1)doLogin();return}
+ if(await ask('<h3>分享這則筆記？</h3><p>分享後，<b>所有人都看得到</b>這則筆記的內容和你的暱稱「'+esc(myName||'同學')+'」。分享出去的內容<b>不會加密</b>；你可以隨時取消分享。</p><p class="small mute">請不要在分享的筆記裡寫個人資料或他人的資料。</p>',[['取消'],['分享','pri']])!==1)return;
+ const body=(n.text||'').trim().slice(0,5000);if(!body){toast('筆記是空的，先寫點內容再分享');return}
+ const doc={uid:fbUser.uid,name:(myName||'同學').slice(0,20),title:n.title.slice(0,60),body,subj:n.subj.slice(0,20),ref:(n.sid||n.qid||'').slice(0,40),at:FB.TS()};
+ try{let id=n.sh;if(id)await FB.db.doc('shared/'+id).set(doc);else{const r=await FB.db.collection('shared').add(doc);id=r.id}
+  if(n.type==='book'){BN(n.sid).sh=id}else{P(n.qid).sh=id}save(n.type==='book'?'bnotes':'prog');toast('已分享到「大家分享的筆記」');V.notes()}catch(e){toast('分享失敗：'+e.message)}}
+async function unshareNote(n){if(await ask('<h3>取消分享？</h3><p>其他人將看不到這則筆記。</p>',[['保留'],['取消分享','red']])!==1)return;
+ try{await FB.db.doc('shared/'+n.sh).delete()}catch(e){}if(n.type==='book')delete BN(n.sid).sh;else delete P(n.qid).sh;save(n.type==='book'?'bnotes':'prog');V.notes()}
+V.notes=async()=>{const tab=V.notes.tab||'mine';
+ $('#app').innerHTML=`<main><div class="wrap"><h1>筆記專區</h1><p class="mute">課本每一節的筆記、畫線，和題目下寫的筆記都集中在這裡。可以搜尋、編輯，也能分享到網站上給大家看。</p>
+ <div class="chips" style="margin:14px 0 18px"><button data-nt="mine" class="${tab==='mine'?'on':''}">我的筆記</button><button data-nt="pub" class="${tab==='pub'?'on':''}">大家分享的</button></div><div id="nbox"></div></div></main>`;
+ $$('[data-nt]').forEach(b=>b.onclick=()=>{V.notes.tab=b.dataset.nt;V.notes()});
+ const box=$('#nbox');
+ if(tab==='mine'){const all=allMyNotes();
+  box.innerHTML=`<div class="row" style="margin-bottom:14px"><input id="nq" placeholder="搜尋我的筆記…" style="flex:1 1 240px" aria-label="搜尋我的筆記"><button class="sm" id="ncp">全部複製</button></div><div class="list" id="nl"></div>`;
+  const draw=()=>{const t=$('#nq').value.trim();const list=all.filter(n=>!t||(n.title+n.text+n.hl.map(h=>h.t).join('')).includes(t));
+   $('#nl').innerHTML=list.map((n,i)=>`<article class="item note-it"><div class="row" style="justify-content:space-between"><div><span class="tag">${esc(n.subj)}</span><a href="${n.type==='book'?'#book-'+n.sid:'#'}" data-open="${i}"><b>${esc(n.title)}</b></a></div><div class="row">${n.sh?'<span class="tag ok">已分享</span>':''}<button class="sm" data-sh="${i}">${n.sh?'更新分享':'分享'}</button>${n.sh?`<button class="sm" data-un="${i}">取消分享</button>`:''}</div></div>
+    ${n.text?`<textarea data-ed="${i}" aria-label="編輯筆記" style="min-height:80px;margin-top:10px">${esc(n.text)}</textarea>`:''}
+    ${n.hl.length?`<div class="hls" style="margin-top:8px">${n.hl.map(h=>`<div><span class="hlx h-${esc(h.c)}">${esc(h.t)}</span></div>`).join('')}</div>`:''}</article>`).join('')||'<div class="card"><p>還沒有筆記。到課本或題目下方寫筆記、畫線，就會出現在這裡。</p></div>';
+   $$('[data-ed]').forEach(x=>x.oninput=()=>{const n=list[+x.dataset.ed];n.text=x.value;if(n.type==='book'){BN(n.sid).n=x.value;save('bnotes')}else{P(n.qid).note=x.value;save('prog')}});
+   $$('[data-sh]').forEach(x=>x.onclick=()=>shareNote(list[+x.dataset.sh]));$$('[data-un]').forEach(x=>x.onclick=()=>unshareNote(list[+x.dataset.un]));
+   $$('[data-open]').forEach(x=>x.onclick=e=>{const n=list[+x.dataset.open];if(n.type==='q'){e.preventDefault();const q=QM.get(n.qid);const d=document.createElement('div');d.className='card';d.style.marginTop='10px';x.closest('article').appendChild(d);qBlock(d,q,{noMeta:true})}})};
+  $('#nq').oninput=draw;draw();
+  $('#ncp').onclick=()=>navigator.clipboard.writeText(all.map(n=>`【${n.subj}】${n.title}\n${n.text}${n.hl.length?'\n畫線：'+n.hl.map(h=>h.t).join('／'):''}`).join('\n\n')).then(()=>toast('已複製全部筆記'),()=>toast('複製失敗'));
+ }else{
+  if(!FB){box.innerHTML='<div class="card"><p>分享筆記的功能在 GitHub 分享版（需要登入）。</p></div>';return}
+  box.innerHTML=`<div class="row" style="margin-bottom:14px"><select id="nsub" aria-label="科目"><option value="">全部科目</option>${JJS.map(s=>`<option>${esc(s)}</option>`).join('')}</select><span class="small mute">分享的筆記由使用者自行撰寫，內容不代表本站立場，僅供參考。</span></div><div class="list" id="pl"><p class="mute">載入中…</p></div>`;
+  const load=async()=>{try{let q=FB.db.collection('shared').orderBy('at','desc').limit(60);const sub=$('#nsub').value;const ds=(await q.get()).docs.map(d=>({id:d.id,...d.data()})).filter(x=>!sub||x.subj===sub);
+   $('#pl').innerHTML=ds.map(x=>`<article class="item"><div class="row" style="justify-content:space-between"><div><span class="tag">${esc(x.subj||'')}</span>${x.ref&&SEC.has(x.ref)?`<a href="#book-${esc(x.ref)}"><b>${esc(x.title)}</b></a>`:`<b>${esc(x.title)}</b>`}</div><span class="small mute">${esc(x.name||'同學')}・${ago(x.at)}</span></div><p style="white-space:pre-wrap;margin:10px 0 0">${esc(x.body)}</p>${fbUser&&x.uid===fbUser.uid?'<p class="small mute">（這是你分享的）</p>':''}</article>`).join('')||'<div class="card"><p>還沒有人分享筆記，成為第一個吧！</p></div>'}catch(e){$('#pl').innerHTML='<p class="mark small">讀取失敗：'+esc(e.message)+'</p>'}};
+  $('#nsub').onchange=load;load()}};
 
 /* 題目下方：相關觀念＋把題目標到觀念 */
 function cxBlock(el,q){const p=P(q.id);const draw=()=>{const ids=cxOf(q);
