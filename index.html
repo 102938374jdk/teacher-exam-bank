@@ -370,6 +370,10 @@ main>.wrap>.seg{margin-top:4px}
 @media(prefers-reduced-motion:reduce){.mubtn.playing{animation:none}}
 .bk-page mark{background:linear-gradient(transparent 58%,rgba(255,213,74,.6) 58%);color:inherit;padding:0 .05em}
 .rref{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.rref .small{flex:1 1 200px}
+.mupanel{max-height:calc(100vh - 110px);overflow:auto;overscroll-behavior:contain}
+.muyt{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.muyt summary{min-height:36px;color:var(--mute)}
+@media(max-width:760px){.mupanel{max-height:calc(100vh - 190px)}}
+#fsbtn .fs-out{display:none}#fsbtn[aria-pressed="true"] .fs-in{display:none}#fsbtn[aria-pressed="true"] .fs-out{display:inline}
 
 /* ===== 共用規則（所有風格） ===== */
 
@@ -1077,7 +1081,7 @@ main>.wrap>.seg{margin-top:4px}
 <body class="noai">
 <button class="skip" id="skipb">跳到主要內容</button>
 <nav class="top" aria-label="主選單"><div class="wrap"><a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="3" width="20" height="26" rx="3" fill="#fff"/><path d="M9 10h10M9 15h10M9 20h6" stroke="#16224d" stroke-width="2.2" stroke-linecap="round"/><path d="M17 22l3 3 7-9" fill="none" stroke="#e2483d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>教檢・教甄題庫</a>
-<nav class="navl" aria-label="主要頁面"><a class="nv" href="#home" data-nav="home">首頁</a><a class="nv" href="#book" data-nav="book">課本</a><a class="nv" href="#jj" data-nav="past">歷屆試題</a><a class="nv" href="#wrong" data-nav="prac">練習</a><a class="nv" href="#stats" data-nav="me">我的</a></nav><button class="ibtn" id="skin" aria-label="切換網站風格" title="網站風格"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.3-1-2 0-3h2.5A5.5 5.5 0 0 0 22 10.5C22 6.4 17.5 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button><button class="sm acct light" id="acct">登入</button>
+<nav class="navl" aria-label="主要頁面"><a class="nv" href="#home" data-nav="home">首頁</a><a class="nv" href="#book" data-nav="book">課本</a><a class="nv" href="#jj" data-nav="past">歷屆試題</a><a class="nv" href="#wrong" data-nav="prac">練習</a><a class="nv" href="#stats" data-nav="me">我的</a></nav><button class="ibtn" id="fsbtn" aria-label="全螢幕" aria-pressed="false" title="全螢幕" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><button class="ibtn" id="skin" aria-label="切換網站風格" title="網站風格"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.3-1-2 0-3h2.5A5.5 5.5 0 0 0 22 10.5C22 6.4 17.5 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button><button class="sm acct light" id="acct">登入</button>
 <span class="sync" id="sync" role="status">本機儲存</span></div></nav>
 <div id="app" tabindex="-1"><main><div class="wrap"><p>載入中…</p></div></main></div>
 <nav class="tabbar" aria-label="主要頁面（手機）"><a href="#home" data-nav="home"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a><a href="#book" data-nav="book"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7h6"/></svg><span>課本</span></a><a href="#jj" data-nav="past"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><span>歷屆試題</span></a><a href="#wrong" data-nav="prac"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg><span>練習</span></a><a href="#stats" data-nav="me"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>我的</span></a></nav>
@@ -1552,11 +1556,10 @@ function musicInit(){const isArt=!!(window.claude&&window.claude.use);const w=do
  <label class="row small" style="margin-top:12px">音量 <input type="range" min="0" max="1" step=".05" value="${MU.vol}" id="muvol" style="flex:1;min-height:auto" aria-label="音量"></label>
  <label class="agree" style="margin-top:6px"><input type="checkbox" id="muauto" ${MU.auto?'checked':''}> <span>番茄鐘開始專注時，自動播放上次選的音樂</span></label>
  <div class="row" style="margin-top:8px"><button class="sm" data-mstop>全部停止</button></div>
- <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
- <div class="small mute" style="margin-bottom:6px">YouTube／YouTube Music</div>
+ <details class="muyt"><summary class="small">YouTube／YouTube Music</summary>
  ${isArt?'<p class="small mute">這個版本因為安全限制不能嵌入 YouTube，請到 GitHub 分享版使用。</p>':`<div class="row"><input id="ytu" placeholder="貼上 YouTube 或 YouTube Music 連結" style="flex:1 1 180px" value="${esc(loadL('texam-yt')||'')}" aria-label="YouTube 連結"><button class="pri sm" data-yt>播放</button></div>
  <div class="row small" style="margin-top:8px">試試：<button class="sm" data-ytp="https://www.youtube.com/watch?v=jfKfPfyJRdk">Lofi Girl 直播</button></div>
- <p class="small mute" style="margin-top:8px">播放時會載入 YouTube（Google）的播放器，並在角落顯示小視窗；內容由 YouTube 提供。</p>`}</div>`;
+ <p class="small mute" style="margin-top:8px">播放時會載入 YouTube（Google）的播放器，並在角落顯示小視窗；內容由 YouTube 提供。</p>`}</details></div>`;
  document.body.appendChild(w);const p=$('#mupanel'),b=$('#mubtn');
  b.onclick=()=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));muPaint()};w.querySelector('[data-mx]').onclick=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
  w.querySelectorAll('[data-tr]').forEach(x=>x.onclick=()=>muToggle(x.dataset.tr));w.querySelector('[data-mstop]').onclick=muStopAll;
@@ -1603,6 +1606,12 @@ V.inbox=async()=>{$('#app').innerHTML='<main><div class="wrap"><h1>回報收件�
   $$('[data-del]').forEach(b=>b.onclick=async()=>{if(await ask('<h3>刪除這則回報？</h3><p>刪除後無法復原。</p>',[['取消'],['刪除','red']])!==1)return;await FB.db.doc('feedback/'+b.dataset.del).delete();V.inbox()})}
  catch(e){box.innerHTML='<p class="mark">讀取失敗：'+esc(e.message)+'</p>'}};
 
+/* ---------- 全螢幕 ---------- */
+function fsInit(){const b=$('#fsbtn');if(!b)return;const el=document.documentElement;const ok=document.fullscreenEnabled||document.webkitFullscreenEnabled;if(!ok)return;b.hidden=false;
+ const cur=()=>document.fullscreenElement||document.webkitFullscreenElement;
+ const sync=()=>{const on=!!cur();b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'離開全螢幕':'全螢幕');b.title=on?'離開全螢幕（Esc）':'全螢幕';document.body.classList.toggle('isfs',on)};
+ b.onclick=async()=>{try{if(cur())await (document.exitFullscreen||document.webkitExitFullscreen).call(document);else await (el.requestFullscreen||el.webkitRequestFullscreen).call(el)}catch(e){toast('這個瀏覽器不允許全螢幕')}};
+ document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);sync()}
 /* ---------- 番茄鐘（每一頁右下角） ---------- */
 const PK='texam-pomo';const PO=Object.assign({w:25,b:5,mode:'w',left:25*60,end:0,day:'',cnt:0,open:0},loadL(PK)||{});
 const pSave=()=>{try{localStorage.setItem(PK,JSON.stringify(PO))}catch(e){}};
@@ -2124,7 +2133,7 @@ V.stats=()=>{const at=S.atts.slice().reverse();const last=S.atts.filter(a=>a.m).
  <h2 style="margin-top:24px">歷次作答</h2><div class="scroll"><table><thead><tr><th>日期</th><th>範圍</th><th>得分</th><th>用時</th></tr></thead><tbody>${at.map(a=>`<tr><td>${esc(a.day)}</td><td><a href="#result-${esc(a.id)}">${esc(a.label)}</a></td><td>${a.m?Math.round(a.c/a.m*100)+'分':'問答'}</td><td>${fmt(a.dur)}</td></tr>`).join('')||'<tr><td colspan="4" class="mute">還沒有紀錄</td></tr>'}</tbody></table></div></div>
  <div class="card"><h2>教檢歷屆</h2><div class="bars">${subjBars('past','教檢')}</div><h2 style="margin-top:20px">教甄歷屆</h2><div class="bars">${subjBars('past','教甄')}</div><h2 style="margin-top:20px">自編模擬題</h2><div class="bars">${subjBars('self','教檢')}${subjBars('self','教甄')}</div></div></div></div></main>`};
 
-$('#skipb').onclick=()=>{const m=$('#app main')||$('#app');m.setAttribute('tabindex','-1');m.focus()};document.body.insertAdjacentHTML('beforeend','<div id="live" class="sr" aria-live="polite"></div>');$('#acct').onclick=acctMenu;$('#skin').onclick=skinDlg;pomoInit();musicInit();fbInit();
+$('#skipb').onclick=()=>{const m=$('#app main')||$('#app');m.setAttribute('tabindex','-1');m.focus()};document.body.insertAdjacentHTML('beforeend','<div id="live" class="sr" aria-live="polite"></div>');$('#acct').onclick=acctMenu;$('#skin').onclick=skinDlg;pomoInit();musicInit();fsInit();fbInit();
 route();
 }
 </script>
