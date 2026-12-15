@@ -248,6 +248,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .agree{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px}.agree input{min-height:auto;width:20px;height:20px;margin-top:2px;flex:none}
 .flinks{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}.flinks a{color:var(--mute)}
 .legal{max-width:860px;line-height:1.85}.legal h2{font-size:21px;margin-top:28px}.legal td,.legal th{font-size:15px;vertical-align:top}
+.qfig{margin:4px 0 18px;display:grid;gap:10px}.qimg{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;display:block;width:100%;max-width:760px}.qimg:hover{transform:none;border-color:var(--c)}.qimg img{display:block;width:100%;height:auto}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* ===== 共用規則：任何主題下，科目色帶加深確保白字可讀；標題字型由 --hf 決定 ===== */
@@ -469,10 +470,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div id="app" tabindex="-1"><main><div class="wrap"><p>載入中…</p></div></main></div>
 <footer class="foot"><div class="wrap">歷屆試題來源：教育部教師資格考試（tqa.rcpet.edu.tw）、臺北市國民中學教師聯合甄選公告。依著作權法第 9 條，依法令舉行之考試試題不受著作權保護。解析、參考答案與課本為本站自編並使用 AI 協助撰寫，未逐題人工審校，僅供參考，請以官方公告為準。<span id="foot-store">不登入時，作答紀錄只存在你這台裝置的瀏覽器。</span><nav class="flinks" aria-label="網站資訊"><a href="#privacy">隱私權政策</a><a href="#terms">服務條款</a><a href="#about">關於本站</a><a href="https://github.com/steve28818183232-glitch/teacher-exam-bank/issues" target="_blank" rel="noopener">問題回報</a></nav></div></footer>
 <div id="dlg"></div>
-<script src="data.js?v=5535f941"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script>window.FB_CONFIG={"apiKey": "AIzaSyAZhjkwVemO-h-n4-wwdevlUFTMlxr1yxE", "authDomain": "teacher-exam-bank.firebaseapp.com", "projectId": "teacher-exam-bank", "storageBucket": "teacher-exam-bank.firebasestorage.app", "messagingSenderId": "335687954778", "appId": "1:335687954778:web:760e739292893e1754c363"}</script>
+<script src="data.js?v=6f10a609"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script>window.FB_CONFIG={"apiKey": "AIzaSyAZhjkwVemO-h-n4-wwdevlUFTMlxr1yxE", "authDomain": "teacher-exam-bank.firebaseapp.com", "projectId": "teacher-exam-bank", "storageBucket": "teacher-exam-bank.firebasestorage.app", "messagingSenderId": "335687954778", "appId": "1:335687954778:web:760e739292893e1754c363"}</script>
 <script id="qdata" type="application/json">[]</script>
 <script id="bookdata" type="application/json">[]</script>
 <script id="skindata" type="application/json">[{"id":"cyber","name":"賽博龐克","sw":["#07060f","#ff2bd6","#00f0ff"]},{"id":"pixel","name":"像素風","sw":["#dfe7bd","#3b2f8f","#ffd700"]},{"id":"sweet","name":"可愛甜美","sw":["#fff0f5","#d0558a","#bfe8d6"]},{"id":"forest","name":"森林手帳","sw":["#e7e3cf","#2f4a32","#5a3e25"]},{"id":"night","name":"深夜護眼","sw":["#17130f","#e6b36a","#efe3d0"]},{"id":"retro","name":"復古報紙","sw":["#e9e2d0","#111111","#b00020"]},{"id":"ocean","name":"海洋","sw":["#e6f2f7","#0b4a6b","#0a62a8"]},{"id":"lofi","name":"咖啡廳夜讀","sw":["#1e1a2b","#ff9ec0","#ffb86b"]}]</script>
+<script id="figdata" type="application/json">{}</script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1053,10 +1055,18 @@ V.groups=async()=>{
   catch(e){d.querySelector('.gm').innerHTML='<p class="mark small">'+(e.code==='permission-denied'?'你已經不在這個讀書會了（可能被房主移出）。可以按「退出」把它從清單移除。':'讀不到成員：'+esc(e.message))+'</p>'}}
 };
 
+/* ---------- 題目附圖 ---------- */
+const FIGS=JSON.parse(($('#figdata')||{}).textContent||'{}');
+const figSrc=p=>FIGS[p]||p;
+function figHTML(q){if(q.img&&q.img.length)return `<figure class="qfig">${q.img.map(p=>`<button class="qimg" data-zoom="${esc(p)}" aria-label="放大附圖"><img src="${esc(figSrc(p))}" alt="${esc(q.alt||'題目附圖')}" loading="lazy"></button>`).join('')}<figcaption class="small mute">原卷附圖（點圖可放大）</figcaption></figure>`;
+ return q.fig?'<p class="small mark">本題原卷有附圖或表格，網頁上無法完整呈現，請搭配原卷。</p>':''}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(!b)return;e.preventDefault();const img=b.querySelector('img');
+ const {box,close}=openDlg(`<h3>附圖</h3><img src="${esc(img.src)}" alt="${esc(img.alt)}" style="width:100%;height:auto;border-radius:8px;background:#fff"><p class="small mute">${esc(img.alt)}</p><div class="row" style="justify-content:flex-end"><button class="pri" data-x>關閉</button></div>`);
+ box.style.maxWidth='min(1000px,96vw)';box.querySelector('[data-x]').onclick=close;box.addEventListener('cancel',close);box.querySelector('[data-x]').focus()});
 /* ---------- 單題區塊（每日一題、錯題本練習用） ---------- */
 function qBlock(el,q,o={}){
  const p=S.prog[q.id]||{};
- el.innerHTML=`${o.noMeta?'':`<div class="small mute">${esc(q.topic||'')}</div>`}${q.fig?'<p class="small mark">本題原卷有附圖或表格，網頁上無法完整呈現，請搭配原卷。</p>':''}<p class="qt">${esc(q.q)}</p>
+ el.innerHTML=`${o.noMeta?'':`<div class="small mute">${esc(q.topic||'')}</div>`}<p class="qt">${esc(q.q)}</p>${figHTML(q)}
  ${q.type==='mc'?`<ol class="opts">${q.opts.map((t,i)=>`<li><button class="opt" data-i="${i}"><i>${L[i]}</i><span>${esc(t)}</span></button></li>`).join('')}</ol>`:
  `<textarea placeholder="在這裡寫下你的答案…"></textarea><div class="row" style="margin-top:10px"><button class="pri" data-show>看參考答案</button></div>`}
  <div class="res"></div>`;
@@ -1162,7 +1172,7 @@ V.exam=()=>{
 };
 function drawQ(){const q=QM.get(E.qids[E.cur]);const n=E.qids.length;const a=E.ans[E.cur];const shown=E.mode==='practice'&&a!=null&&q.type==='mc';const ok=shown?isOk(q,a):null;
  const qc=$('#qc');qc.closest('main').style.setProperty('--c',col(q.subj));
- qc.innerHTML=`<div class="row" style="justify-content:space-between"><b>第 ${E.cur+1} / ${n} 題</b><span><span class="tag">${esc(q.subj)}</span><span class="small mute">${q.src==='past'?esc(pname(q))+' 第 '+esc(q.no)+' 題':esc(q.topic||'')}</span></span></div>${q.fig?'<p class="small mark">本題原卷有附圖，網頁上無法完整呈現。</p>':''}
+ qc.innerHTML=`<div class="row" style="justify-content:space-between"><b>第 ${E.cur+1} / ${n} 題</b><span><span class="tag">${esc(q.subj)}</span><span class="small mute">${q.src==='past'?esc(pname(q))+' 第 '+esc(q.no)+' 題':esc(q.topic||'')}</span></span></div>${figHTML(q)}
  <p class="qt">${esc(q.q)}</p>
  ${q.type==='mc'?`<ol class="opts">${q.opts.map((t,i)=>`<li><button class="opt ${a===i?'sel':''} ${shown&&isR(q,i)?'right':''} ${shown&&a===i&&ok===false?'wrong':''}" data-i="${i}" aria-pressed="${a===i}"><i>${L[i]}</i><span>${esc(t)}</span></button></li>`).join('')}</ol>`:
  `<div class="small mute">問答題：寫完交卷後可看參考答案、自評與 AI 批改</div><textarea id="ta" placeholder="開始作答…">${esc(a||'')}</textarea>`}
@@ -1204,7 +1214,7 @@ function showResult(id){const a=S.atts.find(x=>x.id===id);if(!a){go('stats');ret
  qs.forEach((q,i)=>{if(!q)return;const mine=a.ans[i];const ok=q.type==='mc'&&!!isOk(q,mine);
   const d=document.createElement('div');d.className='item '+(q.type==='mc'?(ok?'good':'bad'):'');d.dataset.bad=q.type==='mc'&&!ok?1:'';d.dataset.flag=a.flag&&a.flag[i]?1:'';d.dataset.essay=q.type!=='mc'?1:'';
   d.innerHTML=`<div class="row" style="justify-content:space-between"><b>${esc(q.no||i+1)}. ${q.type==='mc'?(q.ans==null?'<span class="mute">無官方答案</span>':ok?'<span class="okc">○ 答對</span>':'<span class="mark">✕ '+(mine==null?'未作答':'答錯')+'</span>'):'問答題'}${a.flag&&a.flag[i]?' <span class="tag">不確定</span>':''}</b><span class="small mute">${a.qt&&a.qt[i]!=null?'用時 '+fmt(a.qt[i])+'・':''}${q.src==='past'?esc(pname(q))+' 第 '+esc(q.no)+' 題':esc(q.subj)}</span></div>
-  <p class="qt">${esc(q.q)}</p>${q.type==='mc'?`<ol class="opts">${q.opts.map((t,j)=>`<li><div class="opt ${isR(q,j)?'right':''} ${j===mine&&!ok?'wrong':''}" style="border:1px solid var(--line);border-radius:10px"><i>${L[j]}</i><span>${esc(t)}</span></div></li>`).join('')}</ol>`:''}`;
+  <p class="qt">${esc(q.q)}</p>${figHTML(q)}${q.type==='mc'?`<ol class="opts">${q.opts.map((t,j)=>`<li><div class="opt ${isR(q,j)?'right':''} ${j===mine&&!ok?'wrong':''}" style="border:1px solid var(--line);border-radius:10px"><i>${L[j]}</i><span>${esc(t)}</span></div></li>`).join('')}</ol>`:''}`;
   rl.appendChild(d);review(d,q,q.type==='mc'?(mine==null?null:mine):(mine||''),{showMine:true})});
  $$('#flt button').forEach(b=>b.onclick=()=>{$$('#flt button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;$$('#rl .item').forEach(it=>it.hidden=f!=='all'&&!it.dataset[f])});
  $('#redo').onclick=()=>{const ids=qs.filter((q,i)=>q&&q.type==='mc'&&isOk(q,a.ans[i])===false||q&&q.type==='mc'&&q.ans!=null&&a.ans[i]==null).map(q=>q.id);if(!ids.length){ask('<h3>全對！</h3><p>這回沒有答錯的選擇題。</p>',[['好','pri']]);return}
