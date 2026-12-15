@@ -369,6 +369,7 @@ main>.wrap>.seg{margin-top:4px}
 @media(max-width:760px){#music{bottom:82px;right:144px}#ytmini{bottom:82px;width:220px}.mupanel{right:-128px}}
 @media(prefers-reduced-motion:reduce){.mubtn.playing{animation:none}}
 .bk-page mark{background:linear-gradient(transparent 58%,rgba(255,213,74,.6) 58%);color:inherit;padding:0 .05em}
+.rref{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.rref .small{flex:1 1 200px}
 
 /* ===== 共用規則（所有風格） ===== */
 
@@ -1080,7 +1081,7 @@ main>.wrap>.seg{margin-top:4px}
 <span class="sync" id="sync" role="status">本機儲存</span></div></nav>
 <div id="app" tabindex="-1"><main><div class="wrap"><p>載入中…</p></div></main></div>
 <nav class="tabbar" aria-label="主要頁面（手機）"><a href="#home" data-nav="home"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a><a href="#book" data-nav="book"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7h6"/></svg><span>課本</span></a><a href="#jj" data-nav="past"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><span>歷屆試題</span></a><a href="#wrong" data-nav="prac"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg><span>練習</span></a><a href="#stats" data-nav="me"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>我的</span></a></nav>
-<footer class="foot"><div class="wrap">歷屆試題來源：教育部教師資格考試（tqa.rcpet.edu.tw）、臺北市國民中學教師聯合甄選公告。依著作權法第 9 條，依法令舉行之考試試題不受著作權保護。解析、參考答案與課本為本站自編並使用 AI 協助撰寫，未逐題人工審校，僅供參考，請以官方公告為準。<span id="foot-store">不登入時，作答紀錄只存在你這台裝置的瀏覽器。</span><nav class="flinks" aria-label="網站資訊"><a href="#privacy">隱私權政策</a><a href="#terms">服務條款</a><a href="#about">關於本站</a><a href="https://github.com/steve28818183232-glitch/teacher-exam-bank/issues" target="_blank" rel="noopener">問題回報</a></nav></div></footer>
+<footer class="foot"><div class="wrap">歷屆試題來源：教育部教師資格考試（tqa.rcpet.edu.tw）、臺北市國民中學教師聯合甄選公告。依著作權法第 9 條，依法令舉行之考試試題不受著作權保護。解析、參考答案與課本為本站自編並使用 AI 協助撰寫，未逐題人工審校，僅供參考，請以官方公告為準。<span id="foot-store">不登入時，作答紀錄只存在你這台裝置的瀏覽器。</span><nav class="flinks" aria-label="網站資訊"><a href="#privacy">隱私權政策</a><a href="#terms">服務條款</a><a href="#about">關於本站</a><a href="#report">問題回報</a></nav></div></footer>
 <div id="dlg"></div>
 <script src="data.js?v=35c46b0b"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script>window.FB_CONFIG={"apiKey": "AIzaSyAZhjkwVemO-h-n4-wwdevlUFTMlxr1yxE", "authDomain": "teacher-exam-bank.firebaseapp.com", "projectId": "teacher-exam-bank", "storageBucket": "teacher-exam-bank.firebasestorage.app", "messagingSenderId": "335687954778", "appId": "1:335687954778:web:760e739292893e1754c363"}</script>
 <script id="qdata" type="application/json">[]</script>
@@ -1163,7 +1164,7 @@ const TE=new TextEncoder(),TD=new TextDecoder();
 async function kek(secret,salt){const base=await crypto.subtle.importKey('raw',TE.encode(secret),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function wrapDK(raw,secret){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const k=await kek(secret,salt);return {s:b64e(salt),i:b64e(iv),c:b64e(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,raw)))}}
 async function unwrapDK(w,secret){const k=await kek(secret,b64d(w.s));return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(w.i)},k,b64d(w.c)))}
-let DK=null,DKRAW=null,pendingPw='';
+let DK=null,DKRAW=null,pendingPw='',IS_ADMIN=false;
 async function enc(obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},DK,TE.encode(JSON.stringify(obj)));return {i:b64e(iv),c:b64e(new Uint8Array(ct))}}
 async function dec(e){return JSON.parse(TD.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(e.i)},DK,b64d(e.c))))}
 const RCA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -1215,7 +1216,7 @@ async function fbLoad(){note('同步中…');const ref=FB.db.collection('users')
   if(hasData(anon)){mergeInto(base,anon);up=true;try{localStorage.removeItem(LK0)}catch(e){}}
   S=base;LK=LK0+'-'+fbUser.uid;saveLocal();rebuild();
   if(up)save('prog',...S.atts.map(a=>'att:'+a.id));
-  note('已同步・'+(myName||'已登入'));if(S.settings.skin!=null)applySkin(S.settings.skin);ensureCode(c);frStart();presStart();if(!myName)setTimeout(askName,300)}
+  note('已同步・'+(myName||'已登入'));if(S.settings.skin!=null)applySkin(S.settings.skin);ensureCode(c);frStart();presStart();FB.db.doc('admins/'+fbUser.uid).get().then(d=>{IS_ADMIN=d.exists},()=>{});if(!myName)setTimeout(askName,300)}
  catch(e){console.warn(e);note('同步失敗，先存本機')}}
 async function fbFlush(){if(!DK)return;const ref=FB.db.collection('users').doc(fbUser.uid);let doc=false;const atts=[];
  for(const k of [...dirty]){dirty.delete(k);if(k.startsWith('att:')){const a=S.atts.find(x=>x.id===k.slice(4));if(a)atts.push(a)}else doc=true}
@@ -1255,7 +1256,7 @@ async function doLogin(){if(!FB)return;let msg='';
    pendingPw=pw;
    if(r.i===2){const cr=await FB.auth.createUserWithEmailAndPassword(toMail(id),pw);if(!isUname(id)){try{await cr.user.sendEmailVerification()}catch(e){}toast('註冊成功，已寄一封驗證信到你的信箱')}else toast('註冊成功')}else await FB.auth.signInWithEmailAndPassword(toMail(id),pw);return}catch(e){pendingPw='';msg=AE[e.code]||e.message}}}
 async function acctMenu(){if(!FB)return;if(!fbUser)return doLogin();
- const i=await ask('<h3>'+esc(myName||'我的帳號')+'</h3><p class="small mute">'+esc(showId(fbUser)||'')+'・資料已加密</p>',[['關閉'],['改暱稱'],['好友・讀書會'],['我的資料'],['重新產生備援碼'],['登出']]);if(i===3){go('stats');setTimeout(()=>{const c=$('#d-exp');c&&c.scrollIntoView({block:'center'})},100)}
+ const i=await ask('<h3>'+esc(myName||'我的帳號')+'</h3><p class="small mute">'+esc(showId(fbUser)||'')+'・資料已加密</p>',[['關閉'],['改暱稱'],['好友・讀書會'],['我的資料'],['重新產生備援碼'],['登出']].concat(IS_ADMIN?[['回報收件匣']]:[]));if(i===6)go('inbox');if(i===3){go('stats');setTimeout(()=>{const c=$('#d-exp');c&&c.scrollIntoView({block:'center'})},100)}
  if(i===1)askName();if(i===2)go('groups');if(i===4)newRecovery();if(i===5){await pushStats(true);presence(false);frStop();clearInterval(presT);clearDK();await FB.auth.signOut()}}
 
 /* ---------- 紀錄作答 ---------- */
@@ -1280,7 +1281,7 @@ try{E=JSON.parse(localStorage.getItem(CK))}catch(e){}
 const NAVG={home:'home',book:'book',jj:'past',jz:'past',self:'prac',wrong:'prac',start:'prac',bank:'prac',stats:'me',groups:'me',notes:'me'};
 const SEG={past:[['jj','教檢'],['jz','教甄']],prac:[['wrong','錯題本'],['self','自編題'],['start','自訂組卷'],['bank','題庫搜尋']],me:[['stats','作答紀錄'],['notes','筆記專區'],['groups','好友・讀書會']]};
 const navOn=v=>$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===NAVG[v]));
-const VT={home:'首頁',jj:'教檢歷屆',jz:'教甄歷屆',self:'自編練習',wrong:'錯題本',stats:'作答紀錄',groups:'好友・讀書會',notes:'筆記專區',book:'課本',exam:'作答中',result:'成績與解析',bank:'題庫',start:'自訂組卷',privacy:'隱私權政策',terms:'服務條款',about:'關於本站'};
+const VT={home:'首頁',jj:'教檢歷屆',jz:'教甄歷屆',self:'自編練習',wrong:'錯題本',stats:'作答紀錄',groups:'好友・讀書會',notes:'筆記專區',report:'問題回報',inbox:'回報收件匣',book:'課本',exam:'作答中',result:'成績與解析',bank:'題庫',start:'自訂組卷',privacy:'隱私權政策',terms:'服務條款',about:'關於本站'};
 let firstRoute=true;
 function afterRoute(v){const t=(VT[v]||'')+(v==='book'&&location.hash.length>6&&typeof SEC!=='undefined'&&SEC.has(location.hash.slice(6))?'：'+SEC.get(location.hash.slice(6)).s.title:'');document.title=(t?t+'｜':'')+'教檢・教甄題庫';
  $$('[data-nav]').forEach(a=>{if(a.classList.contains('on'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const sg=SEG[NAVG[v]];if(sg&&sg.some(([k])=>k===v)){const host=$('#app .band .wrap')||$('#app main .wrap');if(host&&!host.querySelector('.seg'))host.insertAdjacentHTML('afterbegin','<nav class="seg" aria-label="分頁">'+sg.map(([k,t])=>`<a href="#${k}" class="${k===v?'on':''}" ${k===v?'aria-current="page"':''}>${t}</a>`).join('')+'</nav>')}
@@ -1401,7 +1402,7 @@ const LAW_DATE='2026 年 12 月 15 日';
 const legalPage=(title,body)=>{$('#app').innerHTML=`<section class="band" style="--c:#16224d"><div class="wrap"><h1 style="margin:0">${title}</h1><p style="margin-top:8px">最後更新：${LAW_DATE}</p></div></section><main><div class="wrap"><article class="card legal">${body}</article></div></main>`};
 V.privacy=()=>legalPage('隱私權政策',`
 <p>本政策說明「教檢・教甄題庫」（下稱本站）如何蒐集、處理與利用你的個人資料，並依《個人資料保護法》第 8 條告知下列事項。</p>
-<h2>一、蒐集者與聯絡方式</h2><p>本站由個人開發者（下稱維護者）免費維護，不是公司或政府機關。聯絡、行使權利或回報問題，請到 <a href="${ISSUE}" rel="noopener">GitHub Issues</a> 留言；請不要在公開留言中寫出你的 email、姓名等個人資料，維護者會在留言中與你約定後續聯絡方式。</p>
+<h2>一、蒐集者與聯絡方式</h2><p>本站由個人開發者（下稱維護者）免費維護，不是公司或政府機關。聯絡、行使權利或回報問題，請使用網站上的<a href="#report">問題回報頁</a>（類型選「帳號或個人資料相關」）；回報內容只有維護者看得到。</p>
 <h2>二、蒐集目的</h2><ul><li>提供帳號登入，讓你的練習紀錄在不同裝置之間同步。</li><li>提供好友、上線狀態與讀書會等互相督促的功能。</li><li>維護網站與帳號安全。</li></ul><p>本站<b>不做廣告、不做行銷、不販售或出租資料</b>，也沒有使用任何分析或追蹤工具（例如 Google Analytics、Meta Pixel）。</p>
 <h2>三、蒐集的資料</h2>
 <p><b>不登入也能使用本站</b>；不登入時，資料只存在你自己這台裝置的瀏覽器裡，本站與維護者都拿不到。登入後會蒐集：</p>
@@ -1412,7 +1413,7 @@ V.privacy=()=>legalPage('隱私權政策',`
 <tr><td>作答紀錄、錯題、收藏、筆記、畫線、書籤、設定、自訂題目</td><td>你使用本站時產生</td><td>只有你。上傳前會在你的瀏覽器用只有你持有的金鑰加密（端對端加密），網站維護者與 Google 都無法讀取內容</td></tr>
 <tr><td>進度摘要（累積題數、正確率、本週題數、錯題數、各科進度、最近作答時間）</td><td>由你的作答紀錄自動計算</td><td>你加入的讀書會成員</td></tr>
 <tr><td>上線狀態、正在做的事（讀課本／寫題目）、今天寫的題數、最後上線時間</td><td>使用本站時自動更新</td><td>你的好友</td></tr>
-<tr><td>你選擇分享的筆記（標題、內容、暱稱、分享時間）</td><td>你按下「分享」時</td><td><b>所有人</b>（公開、不加密）。可以隨時在筆記專區取消分享；刪除帳號時會一併刪除</td></tr><tr><td>好友名單、好友邀請、讀書會名單</td><td>你使用好友與讀書會功能時</td><td>你與相關的好友、讀書會成員</td></tr>
+<tr><td>問題回報的內容、相關題目、所在頁面，以及你選填的聯絡方式</td><td>你在問題回報頁送出時</td><td>只有維護者。用來處理問題與回覆你，處理完畢或至遲一年內刪除</td></tr><tr><td>你選擇分享的筆記（標題、內容、暱稱、分享時間）</td><td>你按下「分享」時</td><td><b>所有人</b>（公開、不加密）。可以隨時在筆記專區取消分享；刪除帳號時會一併刪除</td></tr><tr><td>好友名單、好友邀請、讀書會名單</td><td>你使用好友與讀書會功能時</td><td>你與相關的好友、讀書會成員</td></tr>
 </tbody></table></div>
 <p>請不要在筆記、暱稱或讀書會名稱中填寫身分證字號、電話、地址等個人資料，或他人的個人資料。</p>
 <h2>四、利用期間、地區、對象與方式</h2><ul>
@@ -1426,7 +1427,7 @@ V.privacy=()=>legalPage('隱私權政策',`
 <li>補充或更正：可以隨時修改暱稱、筆記與設定。</li>
 <li>停止蒐集、處理或利用：登出後本站就不再更新你的資料；也可以退出讀書會、刪除好友。</li>
 <li>刪除：「紀錄」頁的「刪除帳號與所有資料」可以永久刪除帳號與上表資料，刪除後無法復原。</li></ul>
-<p>以上功能無法使用時，可透過 GitHub Issues 請維護者協助，維護者會在確認是本人申請後處理。</p>
+<p>以上功能無法使用時，可透過<a href="#report">問題回報頁</a>請維護者協助，維護者會在確認是本人申請後處理。</p>
 <h2>六、不提供資料的影響</h2><p>你可以選擇不登入，仍能使用全部題目、課本、錯題本與筆記功能，只是紀錄只存在這台裝置，也無法使用好友與讀書會。</p>
 <h2>七、本機儲存與 Cookie</h2><p>本站<b>不使用追蹤用 Cookie</b>，只用瀏覽器的本機儲存保存網站運作必要的資料：</p><ul>
 <li><code>texam1</code>、<code>texam1-帳號識別碼</code>：作答紀錄、筆記、設定（登入後也會同步到雲端）。</li>
@@ -1445,7 +1446,7 @@ V.terms=()=>legalPage('服務條款',`
 <li>臺北市國中聯甄 113、114 年的答案為初試公告版本，可能與釋疑後的更正答案不同。</li>
 <li><b>題目解析、非選擇題參考答案、課本內容與自編模擬題，均為本站自行整理，並使用 AI 協助撰寫，未經逐題人工審校</b>，可能有錯誤或與最新法規不符。</li>
 <li>本站內容僅供備考練習參考，<b>不保證考試結果或錄取</b>。考試資格、題目、標準答案、法規內容，一律以教育部、各縣市政府與各甄選單位的正式公告為準。</li></ul>
-<p>發現錯誤時，歡迎在每一題下方按「回報這題有問題」，或到 <a href="${ISSUE}" rel="noopener">GitHub Issues</a> 告訴維護者。</p>
+<p>發現錯誤時，歡迎在每一題下方按「回報這題有問題」，或到<a href="#report">問題回報頁</a>告訴維護者。</p>
 <h2>三、適用對象</h2><p>本站為成年的師資生、實習教師與準教師設計。未成年人使用登入功能前，應取得法定代理人同意。</p>
 <h2>四、帳號與使用規範</h2><ul><li>可以用帳號名稱、email 或 Google 帳號登入，請妥善保管密碼。用帳號名稱註冊時沒有 email，忘記密碼無法重設；你的資料採端對端加密，遺失密碼與備援碼時無法還原。</li><li>暱稱、讀書會名稱不得含有冒充他人、歧視、騷擾、色情或其他違法內容。</li><li>不得以程式大量存取、干擾網站或資料庫運作，或嘗試讀取他人資料。</li><li>違反以上規範時，維護者可移除相關內容或停止該帳號的使用。</li></ul>
 <h2>五、你的資料</h2><p>你的資料如何蒐集與使用，請見 <a href="#privacy">隱私權政策</a>。你可以隨時匯出或刪除自己的資料。</p>
@@ -1458,7 +1459,7 @@ V.about=()=>legalPage('關於本站',`
 <h2>題目來源</h2><ul><li>教師資格考試（中等學校類科）106～115 年歷屆試題與公告答案：<a href="https://tqa.rcpet.edu.tw/TEA_Exam/TEA03.aspx" rel="noopener">教師資格考試網站</a>。107 年官方只公布樣題，未收錄。</li><li>臺北市國民中學教師聯合甄選 113～115 年試題與公告答案（教育專業、輔導專業）。</li><li>依《著作權法》第 9 條，依法令舉行之考試試題不受著作權保護。每一題都會標示年度與題號。</li></ul>
 <h2>解析、課本與 AI</h2><p>題目解析、非選擇題參考答案、四科課本與自編模擬題都是本站自行整理，並使用 AI（Anthropic Claude）協助撰寫，沒有逐題人工審校，可能有錯。請把它當作讀書輔助，一切以官方公告與正式教科書為準。看到錯誤請回報，維護者會修正。</p>
 <h2>字型與圖示</h2><ul><li>霞鶩文楷 TC（LXGW WenKai TC）、思源黑體／Noto Sans TC、Noto Serif TC，以及各風格使用的英文與像素字型，皆以 SIL Open Font License 1.1 授權。</li><li>圖示與插圖為本站自行繪製的 SVG。</li></ul>
-<h2>聯絡與回報</h2><p>錯題回報、功能建議或個人資料相關申請，請到 <a href="${ISSUE}" rel="noopener">GitHub Issues</a>。請不要在公開留言中寫出你的個人資料。</p>
+<h2>聯絡與回報</h2><p>錯題回報、功能建議或個人資料相關申請，請使用網站上的<a href="#report">問題回報頁</a>，回報只有維護者看得到。</p>
 <p><a href="#privacy">隱私權政策</a>・<a href="#terms">服務條款</a></p>`);
 
 /* ---------- 資料管理：匯出、清除、刪除帳號 ---------- */
@@ -1493,7 +1494,7 @@ async function deleteAccount(){if(!fbUser&&!db)return;
   }else{const col='data/users/'+uid;const xs=await db.collection(col).get();for(const x of xs.docs)await db.doc(col+'/'+x.id).delete()}
   ['texam-cur',LK,LK0].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   await ask('<h3>已全部刪除</h3><p>你的帳號與資料都已經刪除。謝謝你使用本站，祝考試順利。</p>',[['好','pri']]);location.hash='home';location.reload()}
- catch(e){deleting=false;ask('<h3>刪除沒有完成</h3><p>'+esc(e.message)+'</p><p>請再試一次；還是不行的話，請到 GitHub Issues 回報（不要寫出你的 email）。</p>',[['好','pri']])}}
+ catch(e){deleting=false;ask('<h3>刪除沒有完成</h3><p>'+esc(e.message)+'</p><p>請再試一次；還是不行的話，請到問題回報頁告訴維護者。</p>',[['好','pri']])}}
 function dataCard(){return `<div class="card" style="margin-top:24px"><h2>我的資料</h2><p class="small mute">${fbUser?'你已登入，資料存在你的帳號（Google Firebase），換裝置也能同步。':db?'資料存在你的 claude.ai 空間。':'你沒有登入，資料只存在這台裝置的瀏覽器。'}詳見 <a href="#privacy">隱私權政策</a>。</p>
  <div class="row"><button class="sm" id="d-exp">匯出我的資料</button><button class="sm" id="d-clr">清除這台裝置的資料</button>${fbUser||db?'<button class="sm red" id="d-del">刪除帳號與所有資料</button>':''}</div></div>`}
 function bindDataCard(){$('#d-exp')&&($('#d-exp').onclick=exportData);$('#d-clr')&&($('#d-clr').onclick=clearLocal);$('#d-del')&&($('#d-del').onclick=deleteAccount)}
@@ -1562,6 +1563,45 @@ function musicInit(){const isArt=!!(window.claude&&window.claude.use);const w=do
  $('#muvol').oninput=e=>{MU.vol=+e.target.value;if(MU.master)MU.master.gain.value=MU.vol;try{localStorage.setItem('texam-vol',String(MU.vol))}catch(e){}};
  $('#muauto').onchange=e=>{MU.auto=e.target.checked;try{localStorage.setItem('texam-muauto',JSON.stringify(MU.auto))}catch(e){}};
  if(!isArt){w.querySelector('[data-yt]').onclick=()=>ytPlay($('#ytu').value);w.querySelector('[data-ytp]').onclick=e=>{$('#ytu').value=e.target.dataset.ytp;ytPlay(e.target.dataset.ytp)}}}
+
+/* ---------- 問題回報（存到 Firebase，只有維護者看得到） ---------- */
+const RTYPES=[['q','題目或答案有錯','例如：第 12 題官方答案是 C，網站寫成 B；或題目文字少了一段。有出處（考卷頁數、公告）更好。'],['exp','解析或課本內容有錯','哪一句寫錯了？正確應該是什麼？如果有課本或法規出處請一起寫。'],['bug','網站壞掉或看不清楚','在哪個頁面、按了什麼之後發生？用電腦還是手機、哪個瀏覽器？'],['idea','功能建議','想要什麼功能？會用在什麼情境？'],['privacy','帳號或個人資料相關','例如想查詢、更正或刪除自己的資料，或帳號登入不了。請不要寫出密碼。'],['other','其他','想說什麼都可以。']];
+document.addEventListener('click',e=>{const b=e.target.closest('[data-report]');if(!b)return;e.preventDefault();V.report.ctx={ref:b.dataset.report||'',type:b.dataset.rtype||'q'};go('report')});
+V.report=()=>{const ctx=V.report.ctx||{};V.report.ctx=null;let type=ctx.type||'';const ref=ctx.ref||'';const q=ref&&QM.has(ref)?QM.get(ref):null;
+ $('#app').innerHTML=`<main><div class="wrap" style="max-width:760px"><h1>問題回報</h1><p class="mute">發現題目、答案、解析有錯，網站哪裡怪怪的，或有想要的功能，都可以在這裡告訴維護者。回報只有維護者看得到。</p>
+ <div class="card" id="rform">
+  <h3>1. 是什麼問題？</h3><div class="chips" role="radiogroup" aria-label="問題類型">${RTYPES.map(([k,t])=>`<button role="radio" aria-checked="${k===type}" data-rt="${k}" class="${k===type?'on':''}">${t}</button>`).join('')}</div>
+  ${q?`<h3 style="margin-top:20px">相關題目</h3><div class="rref" id="rref"><span class="tag">${esc(q.src==='past'?pname(q)+' 第 '+q.no+' 題':'模擬題・'+(q.topic||''))}</span><span class="small">${esc(q.q.replace(/^【題組】/,'').slice(0,70))}…</span><button class="sm" id="rrefx" aria-label="移除相關題目">×</button></div>`:''}
+  <h3 style="margin-top:20px"><label for="rmsg">2. 請描述問題</label></h3><textarea id="rmsg" maxlength="2000" placeholder="先選上面的問題類型，這裡會出現怎麼寫的提示。" style="min-height:150px"></textarea><div class="small mute" id="rcnt">0 / 2000</div>
+  <h3 style="margin-top:20px"><label for="rcon">3. 聯絡方式（選填）</label></h3><p class="small mute">想收到回覆再留，例如 email。不留也可以，維護者一樣會處理。</p><input id="rcon" maxlength="100" placeholder="email 或其他聯絡方式（選填）" style="width:100%" autocomplete="email">
+  <label class="agree" id="ragreew" hidden><input type="checkbox" id="ragree"> <span>我同意維護者使用這個聯絡方式回覆這則回報，處理完後刪除（<a href="#privacy" target="_blank" rel="noopener">隱私權政策</a>）。</span></label>
+  <p class="small mark" id="rerr" role="alert"></p>
+  <div class="row" style="justify-content:flex-end"><button class="pri" id="rsend">送出回報</button></div></div></div></main>`;
+ const msg=$('#rmsg'),con=$('#rcon');let r=ref;
+ const setType=k=>{type=k;$$('[data-rt]').forEach(x=>{x.classList.toggle('on',x.dataset.rt===k);x.setAttribute('aria-checked',String(x.dataset.rt===k))});const t=RTYPES.find(x=>x[0]===k);msg.placeholder=t?t[2]:'';};
+ $$('[data-rt]').forEach(x=>x.onclick=()=>{setType(x.dataset.rt);msg.focus()});if(type)setType(type);
+ msg.oninput=()=>$('#rcnt').textContent=msg.value.length+' / 2000';con.oninput=()=>$('#ragreew').hidden=!con.value.trim();
+ $('#rrefx')&&($('#rrefx').onclick=()=>{r='';$('#rref').remove()});
+ $('#rsend').onclick=async()=>{const err=$('#rerr');err.textContent='';
+  if(!type)return err.textContent='請先選問題類型';if(msg.value.trim().length<5)return err.textContent='請多寫一點說明（至少 5 個字）';
+  if(con.value.trim()&&!$('#ragree').checked)return err.textContent='留了聯絡方式的話，請勾選同意維護者用它回覆你';
+  const lastT=+(loadL('texam-rep')||0);if(Date.now()-lastT<60000)return err.textContent='剛剛已經送出一則了，請一分鐘後再送';
+  if(!FB){err.innerHTML='這個版本沒有連到回報系統。請直接把上面的內容告訴維護者。';return}
+  $('#rsend').disabled=true;
+  try{const d=await FB.db.collection('feedback').add({type,msg:msg.value.trim().slice(0,2000),ref:(r||'').slice(0,60),page:(location.hash||'').slice(0,60),contact:con.value.trim().slice(0,100),uid:fbUser?fbUser.uid:'',at:FB.TS(),done:false});
+   try{localStorage.setItem('texam-rep',String(Date.now()))}catch(e){}
+   $('#rform').innerHTML=`<h2>謝謝你的回報！</h2><p>已經送給維護者了，回報編號 <b>${esc(d.id.slice(0,8))}</b>。${con.value.trim()?'處理後會用你留的聯絡方式回覆。':'維護者會盡快處理。'}</p><div class="row"><button class="sm" onclick="history.back()">回到剛剛的頁面</button><a class="btn" href="#home">回首頁</a></div>`}
+  catch(e){$('#rsend').disabled=false;err.textContent='送出失敗：'+e.message+'。請稍後再試一次。'}}};
+/* 維護者收件匣（帳號在 Firestore admins 集合裡才看得到） */
+V.inbox=async()=>{$('#app').innerHTML='<main><div class="wrap"><h1>回報收件匣</h1><div id="ibox"><p class="mute">載入中…</p></div></div></main>';const box=$('#ibox');
+ if(!FB||!fbUser){box.innerHTML='<div class="card"><p>請先登入維護者帳號。</p></div>';return}
+ try{const ok=(await FB.db.doc('admins/'+fbUser.uid).get()).exists;if(!ok){box.innerHTML='<div class="card"><p>這個帳號不是維護者。</p></div>';return}
+  const ds=(await FB.db.collection('feedback').orderBy('at','desc').limit(200).get()).docs.map(d=>({id:d.id,...d.data()}));const TN=Object.fromEntries(RTYPES.map(x=>[x[0],x[1]]));
+  box.innerHTML=`<p class="small mute">共 ${ds.length} 則，未處理 ${ds.filter(x=>!x.done).length} 則</p><div class="list">${ds.map(x=>{const q=x.ref&&QM.has(x.ref)?QM.get(x.ref):null;return `<article class="item ${x.done?'':'bad'}"><div class="row" style="justify-content:space-between"><div><span class="tag">${esc(TN[x.type]||x.type)}</span><span class="small mute">${ago(x.at)}・編號 ${esc(x.id.slice(0,8))}${x.page?'・頁面 '+esc(x.page):''}</span></div><div class="row"><button class="sm" data-done="${esc(x.id)}">${x.done?'改回未處理':'標成已處理'}</button><button class="sm" data-del="${esc(x.id)}">刪除</button></div></div>
+   ${q?`<p class="small" style="margin:8px 0 0"><b>相關題目：</b>${esc(q.src==='past'?pname(q)+' 第 '+q.no+' 題':'模擬題')}（${esc(x.ref)}）</p>`:''}<p style="white-space:pre-wrap;margin:8px 0 0">${esc(x.msg)}</p>${x.contact?`<p class="small"><b>聯絡方式：</b>${esc(x.contact)}</p>`:''}</article>`}).join('')||'<div class="card"><p>目前沒有回報。</p></div>'}</div>`;
+  $$('[data-done]').forEach(b=>b.onclick=async()=>{const x=ds.find(y=>y.id===b.dataset.done);await FB.db.doc('feedback/'+x.id).update({done:!x.done});V.inbox()});
+  $$('[data-del]').forEach(b=>b.onclick=async()=>{if(await ask('<h3>刪除這則回報？</h3><p>刪除後無法復原。</p>',[['取消'],['刪除','red']])!==1)return;await FB.db.doc('feedback/'+b.dataset.del).delete();V.inbox()})}
+ catch(e){box.innerHTML='<p class="mark">讀取失敗：'+esc(e.message)+'</p>'}};
 
 /* ---------- 番茄鐘（每一頁右下角） ---------- */
 const PK='texam-pomo';const PO=Object.assign({w:25,b:5,mode:'w',left:25*60,end:0,day:'',cnt:0,open:0},loadL(PK)||{});
@@ -1888,7 +1928,7 @@ function review(el,q,mine,o={}){
  <div class="row ai" style="margin-top:8px"><button class="sm" data-grade>AI 批改我的答案</button></div>`}
  h+=`<div class="cxw"></div><div class="row" style="margin-top:12px"><button class="sm star ${p.star?'on':''}" data-star>${p.star?'★ 已收藏':'☆ 收藏'}</button>
  <button class="sm" data-note>${p.note?'編輯筆記':'寫筆記'}</button>
- <button class="sm ai" data-ex>${q.type==='mc'?'AI 再講一次':'AI 示範高分寫法'}</button><button class="sm ai" data-sim>出一題類似的</button><a class="sm btn" href="${ISSUE}/new?title=${encodeURIComponent('題目回報：'+q.id)}" target="_blank" rel="noopener">回報這題有問題</a></div>
+ <button class="sm ai" data-ex>${q.type==='mc'?'AI 再講一次':'AI 示範高分寫法'}</button><button class="sm ai" data-sim>出一題類似的</button><button class="sm" data-report="${esc(q.id)}" data-rtype="q">回報這題有問題</button></div>
  <div class="note" ${p.note?'':'hidden'}><textarea placeholder="記下口訣、易混淆處…" style="min-height:80px">${esc(p.note||'')}</textarea></div>
  <div class="ai-out"></div><div class="sim"></div>`;
  el.insertAdjacentHTML('beforeend',h);
