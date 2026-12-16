@@ -2164,7 +2164,7 @@ V.self=()=>{const groups=[];for(const src of ['self','mine'])for(const ex of [..
 };
 
 /* ---------- 政策頁 ---------- */
-const ISSUE='https://github.com/steve28818183232-glitch/teacher-exam-bank/issues';
+const ISSUE='https://github.com/102938374jdk/teacher-exam-bank/issues';
 const LAW_DATE='2026 年 12 月 15 日';
 const legalPage=(title,body)=>{$('#app').innerHTML=`<section class="band" style="--c:#16224d"><div class="wrap"><h1 style="margin:0">${title}</h1><p style="margin-top:8px">最後更新：${LAW_DATE}</p></div></section><main><div class="wrap"><article class="card legal">${body}</article></div></main>`};
 V.privacy=()=>legalPage('隱私權政策',`
@@ -2644,7 +2644,7 @@ function passResult(a){if(!a.bys)return '';const sc={};let any=0;
  return `<p class="ps-1 small">${any===1?`${esc(s)} ${v} 分：${v>=60?'達平均線':v>=50?'未滿 60，要靠其他科拉平均':'未滿 50，四科只能有一科這樣'}。`:'四科都寫完才能判定及格。'}<a href="#stats">看及格預估</a></p>`}
 
 /* ---------- 維修公告・新版本提示（讀網站根目錄的 status.json） ---------- */
-const BUILD='ab8192e3c6';
+const BUILD='ec59528d81';
 function maintInit(){if(!/^https?:/.test(location.protocol)||BUILD.startsWith('__'))return;
  let st=null,tk=null,timer=null,shown='';
  const bar=()=>$('#mtbar'),ov=()=>$('#mtov');
