@@ -449,7 +449,14 @@ body.sn-min .sn-brand{justify-content:center;padding:0}
 @media print{.sidenav,.top,.foot,#dock,.dktab,.vtools,.vlink,.vstarb,.seg{display:none!important}body{padding:0!important}.vwrap{border:0}.vtab thead th{position:static}.vtab tr{break-inside:avoid}}
 
 /* 每日計畫・複習 */
-.planwrap{margin:8px 0 32px}.plan .pday{font:900 44px/1.1 var(--font-display,inherit);font-variant-numeric:tabular-nums}.plan .pday small{font-size:16px}
+.planwrap{margin:8px 0 32px}
+.plan{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 32px;align-items:start}
+.pl-l{border-right:1px solid var(--line);padding-right:24px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.pl-r{max-width:640px}.pl-act{margin-top:14px;gap:8px}
+.plan.pl-empty{grid-template-columns:minmax(0,1fr) minmax(0,320px);align-items:center}.plan.pl-empty h2{margin-top:0}
+.plset summary{cursor:pointer;font-size:13px;color:var(--mute);min-height:32px;display:flex;align-items:center}
+.pldates{display:flex;flex-direction:column;gap:8px;margin-top:6px}.pldates input{display:block;width:100%;margin-top:2px}
+@media(max-width:760px){.plan,.plan.pl-empty{grid-template-columns:minmax(0,1fr)}.pl-l{border-right:0;padding-right:0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 16px}}.plan .pday{font:900 44px/1.1 var(--font-display,inherit);font-variant-numeric:tabular-nums}.plan .pday small{font-size:16px}
 .pgoal{margin:10px 0}.pgoal .bar{margin-top:6px}
 .fcast{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:150px;margin:12px 0}
 .fcast>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:13px}
@@ -1914,22 +1921,20 @@ function scard(ex,s,go_){const t=sstat(ex,s,'past');const done=t.qs.length?Math.
 V.home=()=>{
  const dq=daily();const done=Object.values(S.prog);const tot=done.reduce((a,p)=>a+p.n,0),cor=done.reduce((a,p)=>a+p.c,0);
  const wn=Object.keys(S.prog).filter(inWrong).filter(id=>QM.has(id)).length;
- const td=S.atts.filter(a=>a.day===today()).reduce((a,x)=>a+Object.values(x.ans||{}).filter(v=>v!==''&&v!=null).length,0);
+ const td=todayLog().q;
  const jzs=[...new Set(BUILT.filter(q=>q.src==='past'&&q.exam==='教甄').map(q=>q.subj))];
  $('#app').innerHTML=`<section class="hero"><div class="wrap hgrid">
  <div><h1>把歷屆<mark>一份一份</mark>寫熟</h1><p>收錄教檢 106～115 年中等學校四科、臺北市國中教甄 113～115 年的官方試題。可以整份模擬考或邊寫邊看解析，答錯的題目自動收進錯題本。</p>
  <div class="pills"><div class="pill"><div class="small">累積作答</div><div class="big">${tot}</div></div><div class="pill"><div class="small">正確率</div><div class="big">${tot?Math.round(cor/tot*100):0}<small>%</small></div></div><div class="pill"><div class="small">錯題本</div><div class="big">${wn}</div></div><div class="pill"><div class="small">今天寫了</div><div class="big">${td}<small> 題</small></div></div></div>
  <div class="row" style="margin-top:22px">${E&&!E.done?'<button class="red" id="resume">繼續上次作答（'+(Object.keys(E.ans).length)+'/'+E.qids.length+'）</button>':''}
- <button class="light" data-go="jj">開始寫教檢歷屆</button>${S.settings.lastBook&&SEC.has(S.settings.lastBook)?`<button class="ghost" data-go="book-${S.settings.lastBook}">繼續讀：${esc(SEC.get(S.settings.lastBook).s.title)}</button>`:`<button class="ghost" data-go="book">先讀課本重點</button>`}${wn?'<button class="ghost" data-wrong>重做錯題</button>':''}</div></div>
+ <button class="light" data-go="jj">開始寫教檢歷屆</button>${E&&!E.done?'':S.settings.lastBook&&SEC.has(S.settings.lastBook)?`<button class="ghost" data-go="book-${S.settings.lastBook}">繼續讀：${esc(SEC.get(S.settings.lastBook).s.title)}</button>`:`<button class="ghost" data-go="book">先讀課本重點</button>`}</div></div>
  <div class="art">${heroArt()}</div></div></section>
  <main><div class="wrap">
  <div class="planwrap">${planCard()}</div>
  <div class="sec"><h2>教檢歷屆・選一科</h2><span class="small mute">中等學校類科</span></div><div class="sgrid">${JJS.map(s=>scard('教檢',s,'jj')).join('')}</div>
  ${jzs.length?`<div class="sec" style="margin-top:36px"><h2>教甄歷屆</h2><span class="small mute">臺北市國中聯合甄選</span></div><div class="sgrid">${jzs.map(s=>scard('教甄',s,'jz')).join('')}</div>`:''}
- <div class="grid2" style="margin-top:36px"><div class="card" id="dq"></div>
- <div class="card"><h2>考試倒數</h2>${['教檢','教甄'].map(ex=>`<div style="margin:14px 0 18px"><div class="row" style="justify-content:space-between"><b class="hand" style="font-size:20px">${ex}</b><div>${countdown(ex)}</div></div>
- <input type="date" data-date="${ex}" value="${esc(S.settings.dates[ex]||'')}" aria-label="${ex}考試日期" style="width:100%;margin-top:8px"></div>`).join('')}
- <p class="small mute">考試日期請以教育部、各縣市甄選簡章公告為準。</p><a href="#self" class="small">想練自編模擬題、自訂組卷 →</a></div></div></div></main>`;
+ <div class="card" id="dq" style="margin-top:36px"></div>
+ <p class="small mute" style="margin-top:16px"><a href="#self">想練自編模擬題、自訂組卷 →</a></p></div></main>`;
  if(dq){const box=$('#dq');box.style.setProperty('--c',col(dq.subj));box.innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">每日一題</h2><span class="tag">${dq.src==='past'?esc(pname(dq))+' 第 '+esc(dq.no)+' 題':esc(dq.exam)+'｜'+esc(dq.subj)}</span></div><div id="dqb"></div>`;qBlock($('#dqb'),dq,{instant:true})}
  $('#resume')&&($('#resume').onclick=()=>go('exam'));
  $$('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.s){if(b.dataset.go==='jj')V.jj.s=b.dataset.s;else V.jz.s=b.dataset.s}go(b.dataset.go)});
@@ -2364,17 +2369,18 @@ function planInfo(){const ds=S.settings.dates||{};const now=dayStart(0);
  const sprint=D<=14,L=D>21?D-14:Math.max(1,D);
  const tq=D<=0?0:sprint?snap.due+50:Math.ceil(snap.U/L)+snap.due,ts=D<=0||sprint?0:Math.ceil(snap.R/L);
  return {ex,D,U,R,pool:pool.length,nsec:secs.length,tq,ts,dq:tl.q,dsn:tl.s,sprint,L,cand}}
+function planDates(){return `<details class="plset"><summary>考試日期</summary><div class="pldates">${['教檢','教甄'].map(ex=>`<label class="small">${ex}<input type="date" data-date="${ex}" value="${esc(S.settings.dates[ex]||'')}" aria-label="${ex}考試日期"></label>`).join('')}</div><p class="small mute">請以教育部、各縣市甄選簡章公告的日期為準。</p></details>`}
 function planCard(){const p=planInfo();
- if(!p)return `<div class="card plan"><h2>考試倒數與每日進度</h2><p>在下面「考試倒數」填上考試日期，網站會依照剩下的天數，算出每天該寫幾題、讀幾節課本；沒做完的會自動分攤到之後幾天。</p><button class="sm" id="plset">設定考試日期</button></div>`;
- const bar=(a,b)=>`<div class="bar ${b&&a>=b?'':''}"><span style="width:${b?Math.min(100,Math.round(a/b*100)):100}%"></span></div>`;
+ if(!p)return `<div class="card plan pl-empty"><div><h2>考試倒數與每日進度</h2><p class="mute">填上考試日期，網站會依剩下的天數算出每天該寫幾題、讀幾節課本；沒做完的會自動分攤到之後幾天。</p></div>${planDates().replace('<details class="plset">','<details class="plset" open>')}</div>`;
+ const bar=(a,b)=>`<div class="bar"><span style="width:${b?Math.min(100,Math.round(a/b*100)):100}%"></span></div>`;
  const dueN=dueIds().length;
- return `<div class="card plan"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><span class="small mute">距離${esc(p.ex)}</span><div class="pday">${p.D<=0?'就是今天！':p.D+'<small> 天</small>'}</div></div>
-  ${p.cand.length>1?`<label class="small">計畫依據 <select id="plex">${p.cand.map(e=>`<option ${e===p.ex?'selected':''}>${e}</option>`).join('')}</select></label>`:''}</div>
-  ${p.D<=0?'<p>加油，相信自己！考完記得回來更新下一次的考試日期。</p>':`
-  <p class="small mute" style="margin:6px 0 14px">${p.sprint?'最後兩週衝刺：每天複習到期錯題，再寫一份整份模擬考（約 50 題）。':'還有 '+p.U+' 題歷屆沒寫過'+(p.nsec?'、'+p.R+' 節課本沒讀':'')+'，平均分在接下來 '+p.L+' 天'+(p.D>21?'（最後 14 天留給衝刺）':'')+'。'}</p>
-  <div class="pgoal"><div class="row" style="justify-content:space-between"><b>今天寫題</b><span>${p.dq} / ${p.tq} 題${p.dq>=p.tq?' ✓':''}</span></div>${bar(p.dq,p.tq)}</div>
-  ${p.ts?`<div class="pgoal"><div class="row" style="justify-content:space-between"><b>今天讀課本</b><span>${p.dsn} / ${p.ts} 節${p.dsn>=p.ts?' ✓':''}</span></div>${bar(p.dsn,p.ts)}</div>`:''}
-  <div class="row" style="margin-top:14px">${dueN?`<button class="pri" id="plrev">先複習到期的 ${dueN} 題</button>`:''}<button class="sm" id="plnew">寫 ${Math.min(20,Math.max(1,p.U))} 題沒寫過的歷屆</button>${p.ts?'<button class="sm" id="plbook">讀下一節課本</button>':''}</div>`}</div>`}
+ const goal=(t,a,b,u)=>`<div class="pgoal"><div class="row" style="justify-content:space-between"><b>${t}</b><span class="small">${a} / ${b} ${u}${a>=b?' ✓':''}</span></div>${bar(a,b)}</div>`;
+ return `<div class="card plan"><div class="pl-l"><span class="small mute">距離${esc(p.ex)}</span><div class="pday">${p.D<=0?'今天':p.D+'<small> 天</small>'}</div>
+  ${p.cand.length>1?`<select id="plex" aria-label="計畫依據的考試" class="small">${p.cand.map(e=>`<option ${e===p.ex?'selected':''}>${e}</option>`).join('')}</select>`:''}${planDates()}</div>
+  <div class="pl-r">${p.D<=0?'<p>加油，相信自己！考完記得更新下一次的考試日期。</p>':`
+  <p class="small mute" style="margin:0 0 10px">${p.sprint?'最後兩週衝刺：先複習到期錯題，再寫一份整份模擬考。':'還有 '+p.U+' 題歷屆沒寫過'+(p.nsec?'、'+p.R+' 節課本沒讀':'')+'，平均分在 '+p.L+' 天內'+(p.D>21?'，最後 14 天留給衝刺':'')+'。'}</p>
+  ${goal('今天寫題',p.dq,p.tq,'題')}${p.ts?goal('今天讀課本',p.dsn,p.ts,'節'):''}
+  <div class="row pl-act">${dueN?`<button class="pri" id="plrev">複習到期的 ${dueN} 題</button>`:''}<button class="${dueN?'sm':'pri'}" id="plnew">寫 ${Math.min(20,Math.max(1,p.U))} 題新歷屆</button>${p.ts?'<button class="sm" id="plbook">讀下一節課本</button>':''}</div>`}</div></div>`}
 function planBind(){const p=planInfo();
  $('#plset')&&($('#plset').onclick=()=>{const i=$('[data-date]');if(i){i.scrollIntoView({block:'center'});i.focus()}});
  $('#plex')&&($('#plex').onchange=e=>{S.settings.planEx=e.target.value;S.settings.planSnap=null;save('settings');V.home()});
