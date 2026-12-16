@@ -2654,7 +2654,7 @@ function passResult(a){if(!a.bys)return '';const sc={};let any=0;
  return `<p class="ps-1 small">${any===1?`${esc(s)} ${v} 分：${v>=60?'達平均線':v>=50?'未滿 60，要靠其他科拉平均':'未滿 50，四科只能有一科這樣'}。`:'四科都寫完才能判定及格。'}<a href="#stats">看及格預估</a></p>`}
 
 /* ---------- 維修公告・新版本提示（讀網站根目錄的 status.json） ---------- */
-const BUILD='3b3b2e0ff5';
+const BUILD='1e3a9c82bc';
 function maintInit(){if(!/^https?:/.test(location.protocol)||BUILD.startsWith('__'))return;
  let st=null,tk=null,timer=null,shown='';
  const bar=()=>$('#mtbar'),ov=()=>$('#mtov');
@@ -2873,21 +2873,32 @@ async function wlChat(msgs,on,json){const e=await wlLoad(on);on('思考中…');
 async function aiPick(){const c=aiCfg();if(c.eng==='ollama')return 'ollama';if(c.eng==='webllm')return 'webllm';try{if((await ollTags()).length)return 'ollama'}catch(e){}return 'webllm'}
 async function aiChat(msgs,on=()=>{},json){if(LAI.busy)throw Object.assign(new Error('busy'),{code:'rate_limited'});LAI.busy=true;
  try{const e=await aiPick();return e==='ollama'?await ollChat(msgs,on,json):await wlChat(msgs,on,json)}finally{LAI.busy=false}}
-function localAI(){const f=async(prompt,o={})=>{const text=await aiChat([{role:'system',content:AISYS},{role:'user',content:prompt}],t=>o.onText&&o.onText({text:t}));return {text}};
- f.json=async p=>{const t=await aiChat([{role:'system',content:AISYS+'只輸出 JSON。'},{role:'user',content:p}],()=>{},true);const m=t.match(/\{[\s\S]*\}/);return JSON.parse(m?m[0]:t)};
+
+let AIBG=null;
+const aiBg=t=>{t=t.replace(/\s/g,'');const m=new Map();for(let i=0;i<t.length-1;i++){const g=t.slice(i,i+2);m.set(g,(m.get(g)||0)+1)}return m};
+const secTxt=s=>s.title+'：'+(s.lead||'')+'\n'+(s.points||[]).join('\n');
+function aiRetr(text,k=2){if(!AIBG){const df=new Map(),ix=[];for(const [id,{s}] of SEC){const m=aiBg(secTxt(s));let n=0;m.forEach(v=>n+=v);ix.push([id,m,Math.sqrt(n)]);m.forEach((v,g)=>df.set(g,(df.get(g)||0)+1))}AIBG={ix,df}}
+ const q=aiBg(text),N=AIBG.ix.length;return AIBG.ix.map(([id,m,n])=>{let sc=0;q.forEach((c,g)=>{const v=m.get(g);if(v)sc+=Math.log(N/AIBG.df.get(g))*Math.min(c,v)});return [id,sc/n]}).sort((a,b)=>b[1]-a[1]).slice(0,k).map(x=>x[0])}
+function aiBook(prompt){let q=null;for(const x of QM.values())if(x.q&&x.q.length>8&&prompt.includes(x.q.slice(0,40))){q=x;break}
+ const ids=(q&&q.cx&&q.cx.length?q.cx:aiRetr(prompt)).filter(id=>SEC.has(id)).slice(0,2);
+ return {ids,t:ids.map(id=>secTxt(SEC.get(id).s)).join('\n\n').slice(0,1400)}}
+function aiWrap(prompt){LAI.refs=[];if(aiCfg().book===false)return prompt;const {ids,t}=aiBook(prompt);if(!t)return prompt;LAI.refs=ids;
+ return '以下是本站課本的相關重點。回答時以課本與題目附的官方解析為依據；課本沒提到的內容，要說明那是你的推測。\n【課本】\n'+t+'\n\n'+prompt}
+function localAI(){const f=async(prompt,o={})=>{const full=aiWrap(prompt);LAI.last=full;const text=await aiChat([{role:'system',content:AISYS},{role:'user',content:full}],t=>o.onText&&o.onText({text:t}));return {text}};
+ f.json=async p=>{const t=await aiChat([{role:'system',content:AISYS+'只輸出 JSON。'},{role:'user',content:aiWrap(p)}],()=>{},true);const m=t.match(/\{[\s\S]*\}/);return JSON.parse(m?m[0]:t)};
  f.chat=(msgs,on)=>aiChat([{role:'system',content:AISYS},...msgs],on);f.local=true;return f}
 function aiInit(){if(AI&&!AI.local)return;document.body.classList.toggle('isadm',!!IS_ADMIN);if(aiCfg().on&&IS_ADMIN){AI=localAI();document.body.classList.remove('noai')}else{AI=null;document.body.classList.add('noai')}}
 function aiErr(e){const m=String(e&&e.message||e);if(m==='nogpu')return '這個瀏覽器不支援 WebGPU，沒辦法在瀏覽器裡跑模型。請改用電腦版 Chrome／Edge，或安裝 Ollama。';
  if(/Failed to fetch|NetworkError|Load failed/i.test(m)&&aiCfg().eng==='ollama')return '連不到本機 Ollama：請確認 Ollama 有開著，並照「AI 助教」頁的步驟設定允許本網站連線。';return 'AI 暫時無法回應：'+m.slice(0,120)}
-function aiFollow(out,prompt,ans){if(!AI||!AI.chat)return;const hist=[{role:'user',content:prompt},{role:'assistant',content:ans}];
- const w=document.createElement('div');w.className='aifu';w.innerHTML='<p class="aiwarn small">🤖 '+esc(LAI.src||'AI')+' 回答，可能有錯，請以官方解析為準。</p><form class="row"><input placeholder="還有哪裡不懂？追問 AI…" maxlength="300" aria-label="追問 AI" style="flex:1;min-width:0"><button class="sm" type="submit">追問</button></form><div class="aifl"></div>';
+function aiFollow(out,prompt,ans){if(!AI||!AI.chat)return;const hist=[{role:'user',content:LAI.last||prompt},{role:'assistant',content:ans}];const refs=(LAI.refs||[]).map(id=>SEC.get(id)).filter(Boolean);
+ const w=document.createElement('div');w.className='aifu';w.innerHTML='<p class="aiwarn small">🤖 '+esc(LAI.src||'AI')+' 回答，可能有錯，請以官方解析為準。'+(refs.length?'<br>📖 參考課本：'+refs.map(x=>'<a href="#book-'+esc(x.s.id)+'">'+esc(x.s.title)+'</a>').join('、'):'')+'</p><form class="row"><input placeholder="還有哪裡不懂？追問 AI…" maxlength="300" aria-label="追問 AI" style="flex:1;min-width:0"><button class="sm" type="submit">追問</button></form><div class="aifl"></div>';
  out.after(w);const f=w.querySelector('form'),inp=f.querySelector('input'),log=w.querySelector('.aifl');
  f.onsubmit=async e=>{e.preventDefault();const q=inp.value.trim();if(!q||LAI.busy)return;inp.value='';const qa=document.createElement('div');qa.className='aiqa';qa.innerHTML='<b>你：</b>'+esc(q)+'<div class="aiout">思考中…</div>';log.append(qa);const o=qa.querySelector('.aiout');
   hist.push({role:'user',content:q});try{const t=await AI.chat(hist,x=>{o.textContent=x});hist.push({role:'assistant',content:t});o.textContent=t}catch(er){hist.pop();o.textContent=aiErr(er)}}}
 V.ai=()=>{const c=aiCfg(),gpu=!!navigator.gpu,org=location.origin;if(!IS_ADMIN){$('#app').innerHTML=`<section class="band" style="--c:#2b3a67"><div class="wrap"><h1 style="margin:0 0 8px">AI 助教</h1><p>AI 助教目前還在測試，只開放給站長使用。</p></div></section><main><div class="wrap"><div class="card"><p>${fbUser?'這個帳號沒有使用權限。':'請先登入站長帳號。'}</p></div></div></main>`;return}
  $('#app').innerHTML=`<section class="band" style="--c:#2b3a67"><div class="wrap"><h1 style="margin:0 0 8px">AI 助教</h1><p>在題目解析下面按「AI 再講一次」「出一題類似的」，或繼續追問。模型跑在你自己的電腦上，題目和對話不會傳到任何伺服器。</p></div></section>
  <main><div class="wrap aiwrap">
- <div class="card"><label class="aisw"><input type="checkbox" id="ai-on"${c.on?' checked':''}> <b>開啟 AI 助教</b></label><p class="small mute">小模型可能講錯，尤其是法條、年份、人名；請把它當成討論對象，答案以官方解析為準。</p>
+ <div class="card"><label class="aisw"><input type="checkbox" id="ai-on"${c.on?' checked':''}> <b>開啟 AI 助教</b></label><p class="small mute">小模型可能講錯，尤其是法條、年份、人名；請把它當成討論對象，答案以官方解析為準。</p><label class="aisw" style="font-size:15px"><input type="checkbox" id="ai-book"${c.book!==false?' checked':''}> 開書考：回答前先附上相關課本重點（較準，但稍慢）</label>
  <h3>用哪一種</h3><div class="aiengs">
  ${[['auto','自動','有開 Ollama 就用 Ollama，沒有就用瀏覽器內建'],['ollama','本機 Ollama','較快、可用較大的模型；需要先安裝'],['webllm','瀏覽器內建','免安裝；第一次要下載模型，需要支援 WebGPU 的電腦版 Chrome／Edge']].map(([k,t,d])=>`<label class="aieng"><input type="radio" name="ai-eng" value="${k}"${c.eng===k?' checked':''}><span><b>${t}</b><small class="mute">${d}</small></span></label>`).join('')}</div>
  <div class="row" style="margin-top:14px"><button class="pri" id="ai-test">試問一句</button><span class="small mute" id="ai-st"></span></div><div class="aiout" id="ai-out" hidden></div></div>
@@ -2902,7 +2913,7 @@ V.ai=()=>{const c=aiCfg(),gpu=!!navigator.gpu,org=location.origin;if(!IS_ADMIN){
  const st=$('#ai-st');
  $('#ai-on').onchange=e=>{aiSet({on:e.target.checked});aiInit();toast(e.target.checked?'AI 助教已開啟，到任一題解析就能用':'AI 助教已關閉')};
  $$('[name="ai-eng"]').forEach(r=>r.onchange=()=>aiSet({eng:r.value}));
- $('#ai-wm').onchange=e=>aiSet({wm:e.target.value});
+ $('#ai-wm').onchange=e=>aiSet({wm:e.target.value});$('#ai-book').onchange=e=>aiSet({book:e.target.checked});
  const det=async()=>{const o=$('#ai-ost'),s=$('#ai-om');o.textContent='偵測中…';try{const t=await ollTags();if(!t.length){o.textContent='⚠️ 連上了，但還沒下載模型（見下方第 2 步）';s.hidden=true;return}
   o.textContent='✅ 連上了，有 '+t.length+' 個模型';s.innerHTML=t.map(n=>`<option${n===aiCfg().om?' selected':''}>${esc(n)}</option>`).join('');s.hidden=false;if(!aiCfg().om)aiSet({om:t[0]});s.onchange=()=>aiSet({om:s.value})}
   catch(e){o.textContent='❌ 連不到（沒開 Ollama，或還沒設定允許本網站）';s.hidden=true}};
