@@ -530,6 +530,37 @@ button.sm{padding:6px 12px;min-height:32px;font-size:13px}
 /* 讀書會加油 */
 .cheer-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.cheer-in{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#1f8a4c 10%,var(--paper));margin-bottom:12px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ansmode~.row{flex-direction:column;align-items:stretch}.ansmode~.row button{min-height:48px;font-size:16px}.ansmode~.row [data-i="0"]{order:3;border:0!important;background:none!important;box-shadow:none!important}
+
+/* 音樂分軌 */
+.mug{margin-top:8px}.mug-h{margin:6px 0 4px}
+.murow{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;align-items:center;margin-bottom:5px}
+.mutr{text-align:left;padding:6px 10px!important;min-height:34px!important;font-size:14px;border:1px solid var(--line)!important;background:var(--paper)!important;color:var(--ink)!important;box-shadow:none!important;border-radius:10px!important}
+.mutr.on{background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important}.mutr.on::before{content:"♪ "}
+.murow input[type=range]{min-height:auto;width:100%}
+
+/* 好友・聊天 */
+.frwrap{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:20px;align-items:start}
+.frl .fr{cursor:default;border-radius:12px;padding:8px;margin:0 -8px}.frl .fr.cur{background:color-mix(in srgb,var(--c,#2453c7) 10%,transparent)}
+.udot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e0453a;margin-left:6px;vertical-align:middle}
+.chat{display:flex;flex-direction:column;height:min(640px,calc(100vh - 160px));padding:0;overflow:hidden}
+.chat-empty{margin:auto;text-align:center}
+.chat-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}.chat-back{display:none}
+.chat-m{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.msg{display:flex;flex-direction:column;align-items:flex-start;max-width:78%}.msg.me{align-self:flex-end;align-items:flex-end}
+.bub{padding:9px 13px;border-radius:16px 16px 16px 4px;background:color-mix(in srgb,var(--ink) 7%,var(--paper));line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.msg.me .bub{border-radius:16px 16px 4px 16px;background:var(--ink);color:var(--paper)}
+.stk{display:flex;flex-direction:column;align-items:center;padding:6px 10px}.stk span{font-size:54px;line-height:1.1}.stk small{font-weight:700;color:var(--mute)}
+.mt{font-size:11px;color:var(--mute);margin-top:3px;display:flex;gap:6px;align-items:center}
+.mdel{all:unset;cursor:pointer;color:var(--mute);text-decoration:underline;opacity:0;transition:opacity .15s}.msg:hover .mdel,.mdel:focus-visible{opacity:1}
+.nshare{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--paper);max-width:100%}.nshare summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.nsb{white-space:pre-wrap;line-height:1.7;margin-top:8px;max-height:320px;overflow:auto;font-size:14.5px}
+.chat-stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px;padding:10px 14px;border-top:1px solid var(--line);max-height:200px;overflow:auto}
+.stkb{display:flex!important;flex-direction:column;align-items:center;gap:2px;padding:6px!important;background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important;min-height:0!important}.stkb span{font-size:28px;line-height:1.2}.stkb small{font-size:11px}
+.chat-in{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line);align-items:center}.chat-in input{flex:1;min-width:0}
+.chat-in .ghost{font-size:18px;padding:4px 8px!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--ink)!important}
+.nlist{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto;margin-top:10px}
+.npick{text-align:left;display:flex!important;flex-direction:column;gap:2px;padding:10px 12px!important;background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+@media(max-width:860px){.frwrap{grid-template-columns:1fr}.chat:not(.open){display:none}.frwrap:has(.chat.open) .frl{display:none}.chat-back{display:inline-flex}.chat{height:calc(100vh - 140px)}}
 /* 預設風格「考卷」改版樣式：由設計規格 SKIN_DIRECTION.md 施工；build.py 插在基礎樣式之後、風格樣式之前。 */
 /* ===== 所有風格共用：卡片等高、科目卡結構、考卷磚等高、浮動鈕不擋內容 ===== */
 .sgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:subj}
@@ -1757,7 +1788,7 @@ html:root[data-skin="retro"] .vchip.on{background:var(--ink)!important;color:var
 <nav class="top" aria-label="主選單"><div class="wrap"><button class="ibtn snmenu" id="snmenu" aria-label="開啟選單" aria-controls="sidenav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="3" width="20" height="26" rx="3" fill="#fff"/><path d="M9 10h10M9 15h10M9 20h6" stroke="#16224d" stroke-width="2.2" stroke-linecap="round"/><path d="M17 22l3 3 7-9" fill="none" stroke="#e2483d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>教檢・教甄題庫</a>
 <nav class="navl" aria-label="主要頁面"><a class="nv" href="#home" data-nav="home">首頁</a><a class="nv" href="#book" data-nav="book">課本</a><a class="nv" href="#jj" data-nav="past">歷屆試題</a><a class="nv" href="#wrong" data-nav="prac">練習</a><a class="nv" href="#stats" data-nav="me">我的</a></nav><button class="ibtn" id="focusbtn" aria-label="專注模式" title="專注模式（只留內容）"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg></button><button class="ibtn" id="fsbtn" aria-label="全螢幕" aria-pressed="false" title="全螢幕" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><button class="ibtn" id="skin" aria-label="切換網站風格" title="網站風格"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.3-1-2 0-3h2.5A5.5 5.5 0 0 0 22 10.5C22 6.4 17.5 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button><button class="sm acct light" id="acct">登入</button>
 <span class="sync" id="sync" role="status">本機儲存</span></div></nav>
-<aside class="sidenav" id="sidenav" aria-label="主選單"><button class="sn-toggle" id="sntog" aria-label="收合選單" aria-expanded="true" title="收合／展開選單"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span>收合選單</span></button><nav><div class="sn-grp"><a class="sn-item" href="#home" data-nav="home" title="首頁"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a></div><div class="sn-grp"><a class="sn-item" href="#book" data-nav="book" title="課本"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7h6"/></svg><span>課本</span></a><div class="sn-sub"><a href="#book" data-v="book">四科課本</a><a href="#vocab" data-v="vocab">國語文形音義總表</a></div></div><div class="sn-grp"><a class="sn-item" href="#jj" data-nav="past" title="歷屆試題"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><span>歷屆試題</span></a><div class="sn-sub"><a href="#jj" data-v="jj">教檢</a><a href="#jz" data-v="jz">教甄</a></div></div><div class="sn-grp"><a class="sn-item" href="#wrong" data-nav="prac" title="練習"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg><span>練習</span></a><div class="sn-sub"><a href="#review" data-v="review">今日複習</a><a href="#wrong" data-v="wrong">錯題本</a><a href="#self" data-v="self">自編題</a><a href="#start" data-v="start">自訂組卷</a><a href="#import" data-v="import">匯入題目</a><a href="#bank" data-v="bank">題庫搜尋</a></div></div><div class="sn-grp"><a class="sn-item" href="#stats" data-nav="me" title="我的"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>我的</span></a><div class="sn-sub"><a href="#stats" data-v="stats">作答紀錄</a><a href="#notes" data-v="notes">筆記專區</a><a href="#groups" data-v="groups">好友・讀書會</a><a href="#report" data-v="report">問題回報</a></div></div></nav></aside><div class="sn-scrim" id="snscrim"></div>
+<aside class="sidenav" id="sidenav" aria-label="主選單"><button class="sn-toggle" id="sntog" aria-label="收合選單" aria-expanded="true" title="收合／展開選單"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span>收合選單</span></button><nav><div class="sn-grp"><a class="sn-item" href="#home" data-nav="home" title="首頁"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a></div><div class="sn-grp"><a class="sn-item" href="#book" data-nav="book" title="課本"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7h6"/></svg><span>課本</span></a><div class="sn-sub"><a href="#book" data-v="book">四科課本</a><a href="#vocab" data-v="vocab">國語文形音義總表</a></div></div><div class="sn-grp"><a class="sn-item" href="#jj" data-nav="past" title="歷屆試題"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><span>歷屆試題</span></a><div class="sn-sub"><a href="#jj" data-v="jj">教檢</a><a href="#jz" data-v="jz">教甄</a></div></div><div class="sn-grp"><a class="sn-item" href="#wrong" data-nav="prac" title="練習"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg><span>練習</span></a><div class="sn-sub"><a href="#review" data-v="review">今日複習</a><a href="#wrong" data-v="wrong">錯題本</a><a href="#self" data-v="self">自編題</a><a href="#start" data-v="start">自訂組卷</a><a href="#import" data-v="import">匯入題目</a><a href="#bank" data-v="bank">題庫搜尋</a></div></div><div class="sn-grp"><a class="sn-item" href="#stats" data-nav="me" title="我的"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>我的</span></a><div class="sn-sub"><a href="#stats" data-v="stats">作答紀錄</a><a href="#notes" data-v="notes">筆記專區</a><a href="#friends" data-v="friends">好友</a><a href="#groups" data-v="groups">讀書會</a><a href="#report" data-v="report">問題回報</a></div></div></nav></aside><div class="sn-scrim" id="snscrim"></div>
 <div id="app" tabindex="-1"><main><div class="wrap"><p>載入中…</p></div></main></div>
 <nav class="tabbar" aria-label="主要頁面（手機）"><a href="#home" data-nav="home"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a><a href="#book" data-nav="book"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7h6"/></svg><span>課本</span></a><a href="#jj" data-nav="past"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><span>歷屆試題</span></a><a href="#wrong" data-nav="prac"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg><span>練習</span></a><a href="#stats" data-nav="me"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>我的</span></a></nav>
 <footer class="foot"><div class="wrap">歷屆試題來源：教育部教師資格考試（tqa.rcpet.edu.tw）、臺北市國民中學教師聯合甄選公告。依著作權法第 9 條，依法令舉行之考試試題不受著作權保護。解析、參考答案與課本為本站自編並使用 AI 協助撰寫，未逐題人工審校，僅供參考，請以官方公告為準。<span id="foot-store">不登入時，作答紀錄只存在你這台裝置的瀏覽器。</span><nav class="flinks" aria-label="網站資訊"><a href="#privacy">隱私權政策</a><a href="#terms">服務條款</a><a href="#about">關於本站</a><a href="#report">問題回報</a></nav></div></footer>
@@ -1935,8 +1966,8 @@ async function doLogin(){if(!FB)return;let msg='';
    pendingPw=pw;
    if(r.i===2){const cr=await FB.auth.createUserWithEmailAndPassword(toMail(id),pw);if(!isUname(id)){try{await cr.user.sendEmailVerification()}catch(e){}toast('註冊成功，已寄一封驗證信到你的信箱')}else toast('註冊成功')}else await FB.auth.signInWithEmailAndPassword(toMail(id),pw);return}catch(e){pendingPw='';msg=AE[e.code]||e.message}}}
 async function acctMenu(){if(!FB)return;if(!fbUser)return doLogin();
- const i=await ask('<h3>'+esc(myName||'我的帳號')+'</h3><p class="small mute">'+esc(showId(fbUser)||'')+'・資料已加密</p>',[['關閉'],['改暱稱'],['好友・讀書會'],['我的資料'],['重新產生備援碼'],['登出']].concat(IS_ADMIN?[['回報收件匣']]:[]));if(i===6)go('inbox');if(i===3){go('stats');setTimeout(()=>{const c=$('#d-exp');c&&c.scrollIntoView({block:'center'})},100)}
- if(i===1)askName();if(i===2)go('groups');if(i===4)newRecovery();if(i===5){await pushStats(true);presence(false);frStop();clearInterval(presT);clearDK();await FB.auth.signOut()}}
+ const i=await ask('<h3>'+esc(myName||'我的帳號')+'</h3><p class="small mute">'+esc(showId(fbUser)||'')+'・資料已加密</p>',[['關閉'],['改暱稱'],['好友'],['我的資料'],['重新產生備援碼'],['登出']].concat(IS_ADMIN?[['回報收件匣']]:[]));if(i===6)go('inbox');if(i===3){go('stats');setTimeout(()=>{const c=$('#d-exp');c&&c.scrollIntoView({block:'center'})},100)}
+ if(i===1)askName();if(i===2)go('friends');if(i===4)newRecovery();if(i===5){await pushStats(true);presence(false);frStop();clearInterval(presT);clearDK();await FB.auth.signOut()}}
 
 /* ---------- 紀錄作答 ---------- */
 function rec(id,ok){const p=P(id);p.n++;p.last=Date.now();if(ok){p.c++;p.st++}else{p.w++;p.st=0}srs(p,ok);dayLog('q',ok)}
@@ -1957,14 +1988,15 @@ function ask(html,btns){return new Promise(r=>{const {box,close}=openDlg(html+bt
 /* ---------- 路由 ---------- */
 const V={};let E=null,tick=null;
 try{E=JSON.parse(localStorage.getItem(CK))}catch(e){}
-const NAVG={home:'home',book:'book',jj:'past',jz:'past',self:'prac',wrong:'prac',review:'prac',start:'prac',bank:'prac',import:'prac',vocab:'book',stats:'me',groups:'me',notes:'me',report:'me'};
-const SEG={past:[['jj','教檢'],['jz','教甄']],prac:[['review','今日複習'],['wrong','錯題本'],['self','自編題'],['start','自訂組卷'],['import','匯入題目'],['bank','題庫搜尋']],me:[['stats','作答紀錄'],['notes','筆記專區'],['groups','好友・讀書會']]};
+const NAVG={home:'home',book:'book',jj:'past',jz:'past',self:'prac',wrong:'prac',review:'prac',start:'prac',bank:'prac',import:'prac',vocab:'book',stats:'me',groups:'me',friends:'me',notes:'me',report:'me'};
+const SEG={past:[['jj','教檢'],['jz','教甄']],prac:[['review','今日複習'],['wrong','錯題本'],['self','自編題'],['start','自訂組卷'],['import','匯入題目'],['bank','題庫搜尋']],me:[['stats','作答紀錄'],['notes','筆記專區'],['friends','好友'],['groups','讀書會']]};
 const navOn=v=>{$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===NAVG[v]));$$('.sn-sub a').forEach(a=>{a.classList.toggle('on',a.dataset.v===v);if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.body.classList.remove('sn-open')};
-const VT={home:'首頁',jj:'教檢歷屆',jz:'教甄歷屆',self:'自編練習',wrong:'錯題本',review:'今日複習',stats:'作答紀錄',groups:'好友・讀書會',notes:'筆記專區',report:'問題回報',import:'匯入題目',vocab:'國語文形音義總表',inbox:'回報收件匣',book:'課本',exam:'作答中',result:'成績與解析',bank:'題庫',start:'自訂組卷',privacy:'隱私權政策',terms:'服務條款',about:'關於本站'};
+const VT={home:'首頁',jj:'教檢歷屆',jz:'教甄歷屆',self:'自編練習',wrong:'錯題本',review:'今日複習',stats:'作答紀錄',groups:'讀書會',friends:'好友',notes:'筆記專區',report:'問題回報',import:'匯入題目',vocab:'國語文形音義總表',inbox:'回報收件匣',book:'課本',exam:'作答中',result:'成績與解析',bank:'題庫',start:'自訂組卷',privacy:'隱私權政策',terms:'服務條款',about:'關於本站'};
 let firstRoute=true;
 function afterRoute(v){const t=(VT[v]||'')+(v==='book'&&location.hash.length>6&&typeof SEC!=='undefined'&&SEC.has(location.hash.slice(6))?'：'+SEC.get(location.hash.slice(6)).s.title:'');document.title=(t?t+'｜':'')+'教檢・教甄題庫';
  $$('[data-nav]').forEach(a=>{if(a.classList.contains('on'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const sg=SEG[NAVG[v]];if(sg&&sg.some(([k])=>k===v)){const host=$('#app .band .wrap')||$('#app main .wrap');if(host&&!host.querySelector('.seg'))host.insertAdjacentHTML('afterbegin','<nav class="seg" aria-label="分頁">'+sg.map(([k,t])=>`<a href="#${k}" class="${k===v?'on':''}" ${k===v?'aria-current="page"':''}>${t}</a>`).join('')+'</nav>')}
  if(v==='book'&&/國語文/.test(($('#app h1')||{}).textContent||'')&&!$('#vlink')){const h=$('#app h1');h.insertAdjacentHTML('afterend','<a id="vlink" class="vlink" href="#vocab">國語文形音義總表：歷屆＋補充字詞一張表 →</a>')}
+ if(v!=='friends')chClose();
  const lv=$('#live');if(lv)lv.textContent='已切換到：'+t;
  if(v==='stats'){weakBind();calBind();const w=$('#app main .wrap');if(w&&!$('#d-exp')){w.insertAdjacentHTML('beforeend',dataCard());bindDataCard()}}
  if(!firstRoute&&v!=='exam'){const h=$('#app h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}firstRoute=false;
@@ -2164,7 +2196,7 @@ async function deleteAccount(){if(!fbUser&&!db)return;
     if(gd.exists&&gd.data().owner===me){for(const sub of ['members','bans','cheers']){const xs=await d.collection('groups/'+g.id+'/'+sub).get();for(const x of xs.docs)await x.ref.delete()}await d.doc('groups/'+g.id).delete()}
     else await d.doc('groups/'+g.id+'/members/'+me).delete()}catch(e){console.warn(e)}}
    frStop();clearInterval(presT);
-   const fl=await d.collection('friends/'+me+'/list').get();for(const x of fl.docs){await d.doc('friends/'+x.id+'/list/'+me).delete().catch(()=>{});await x.ref.delete()}
+   const fl=await d.collection('friends/'+me+'/list').get();for(const x of fl.docs){try{const ms=await d.collection('chats/'+chatId(me,x.id)+'/msgs').where('from','==',me).get();for(const y of ms.docs)await y.ref.delete()}catch(e){}}for(const x of fl.docs){await d.doc('friends/'+x.id+'/list/'+me).delete().catch(()=>{});await x.ref.delete()}
    const rq=await d.collection('friendReqs/'+me+'/from').get();for(const x of rq.docs)await x.ref.delete();
    for(const to of (S.settings.sent||[]))await d.doc('friendReqs/'+to+'/from/'+me).delete().catch(()=>{});
    const shd=await d.collection('shared').where('uid','==',me).get().catch(()=>null);if(shd)for(const x of shd.docs)await x.ref.delete().catch(()=>{});
@@ -2181,42 +2213,95 @@ function dataCard(){return `<div class="card" style="margin-top:24px"><h2>我的
  <div class="row"><button class="sm" id="d-exp">匯出我的資料</button><button class="sm" id="d-clr">清除這台裝置的資料</button>${fbUser||db?'<button class="sm red" id="d-del">刪除帳號與所有資料</button>':''}</div></div>`}
 function bindDataCard(){$('#d-exp')&&($('#d-exp').onclick=exportData);$('#d-clr')&&($('#d-clr').onclick=clearLocal);$('#d-del')&&($('#d-del').onclick=deleteAccount)}
 
-/* ---------- 讀書音樂：內建即時合成的輕音樂＋YouTube ---------- */
-const MU={ctx:null,master:null,rev:null,on:{},vol:(()=>{const v=parseFloat(loadL('texam-vol'));return isNaN(v)?0.5:v})(),last:loadL('texam-mu')||['piano'],auto:!!loadL('texam-muauto')};
+/* ---------- 讀書音樂：內建即時合成的輕音樂＋環境音（每軌可單獨調音量）＋YouTube ---------- */
+const MU={ctx:null,master:null,rev:null,on:{},vol:(()=>{const v=parseFloat(loadL('texam-vol'));return isNaN(v)?0.5:v})(),last:loadL('texam-mu')||['piano'],auto:!!loadL('texam-muauto'),vols:loadL('texam-muvols')||{}};
 function mctx(){if(!MU.ctx){MU.ctx=new AudioContext();MU.master=MU.ctx.createGain();MU.master.gain.value=MU.vol;const cp=MU.ctx.createDynamicsCompressor();MU.master.connect(cp).connect(MU.ctx.destination);
  const c=MU.ctx,len=c.sampleRate*3,b=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
  MU.rev=c.createConvolver();MU.rev.buffer=b;const wg=c.createGain();wg.gain.value=.55;MU.rev.connect(wg).connect(MU.master)}
  if(MU.ctx.state==='suspended')MU.ctx.resume();return MU.ctx}
-function noiseBuf(type,sec){const c=MU.ctx,len=Math.floor(c.sampleRate*(sec||4)),b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);let l=0,b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
- for(let i=0;i<len;i++){const w=Math.random()*2-1;if(type==='white')d[i]=w*.4;else if(type==='pink'){b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.1;b6=w*.115926}else{l=(l+.02*w)/1.02;d[i]=l*3.2}}return b}
-function loopNoise(type,gain,chain){const c=MU.ctx,s=c.createBufferSource();s.buffer=noiseBuf(type);s.loop=true;const g=c.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(gain,c.currentTime+1.5);let n=s;(chain||[]).forEach(f=>{n.connect(f);n=f});n.connect(g).connect(MU.master);s.start();return ()=>{g.gain.linearRampToValueAtTime(0,c.currentTime+.8);setTimeout(()=>{try{s.stop()}catch(e){}},900)}}
+const NB={};
+function noiseBuf(type,sec){const k=type+(sec||4);if(NB[k])return NB[k];const c=MU.ctx,len=Math.floor(c.sampleRate*(sec||4)),b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);let l=0,b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+ for(let i=0;i<len;i++){const w=Math.random()*2-1;if(type==='white')d[i]=w*.4;else if(type==='pink'){b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.1;b6=w*.115926}else{l=(l+.02*w)/1.02;d[i]=l*3.2}}return NB[k]=b}
+const filt=(type,f,q)=>{const x=MU.ctx.createBiquadFilter();x.type=type;x.frequency.value=f;if(q!=null)x.Q.value=q;return x};
+function loopNoise(out,type,gain,chain){const c=MU.ctx,s=c.createBufferSource();s.buffer=noiseBuf(type);s.loop=true;s.loopStart=Math.random();const g=c.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(gain,c.currentTime+1.5);let n=s;(chain||[]).forEach(f=>{n.connect(f);n=f});n.connect(g).connect(out);s.start(0,Math.random()*3);
+ const stop=()=>{g.gain.cancelScheduledValues(c.currentTime);g.gain.setValueAtTime(g.gain.value,c.currentTime);g.gain.linearRampToValueAtTime(0,c.currentTime+.8);setTimeout(()=>{try{s.stop()}catch(e){}},900)};stop.g=g;return stop}
+function burst(out,t,dur,gain,chain,type){const c=MU.ctx,s=c.createBufferSource();s.buffer=noiseBuf(type||'white',1);const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(gain,t+Math.min(.01,dur/4));g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ let n=s;(chain||[]).forEach(f=>{n.connect(f);n=f});n.connect(g).connect(out);s.start(t,Math.random()*.5);s.stop(t+dur+.05)}
 const mtof=m=>440*Math.pow(2,(m-69)/12);
-function tone(f,t,dur,vel,wet,type){const c=MU.ctx,o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();o.type=type||'sine';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*2.001;
- const g2=c.createGain();g2.gain.value=.18;lp.type='lowpass';lp.frequency.value=2400;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vel,t+.012);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
- o.connect(g);o2.connect(g2).connect(g);g.connect(lp);lp.connect(MU.master);if(wet){const w=c.createGain();w.gain.value=wet;lp.connect(w).connect(MU.rev)}o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05)}
+function send(node,out,wet){node.connect(out);if(wet){const w=MU.ctx.createGain();w.gain.value=wet;node.connect(w).connect(MU.rev)}}
+function tone(out,f,t,dur,vel,wet,type){const c=MU.ctx,o=c.createOscillator(),g=c.createGain(),lp=filt('lowpass',2400);o.type=type||'sine';o.frequency.value=f;
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vel,t+.012);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g).connect(lp);send(lp,out,wet);o.start(t);o.stop(t+dur+.05)}
+/* 鋼琴音色：多個泛音各自衰減＋琴槌聲 */
+function piano(out,m,t,dur,vel,wet){const c=MU.ctx,f=mtof(m),g=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(9000,f*10),t);lp.frequency.exponentialRampToValueAtTime(Math.max(400,f*2.2),t+dur*.7);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vel,t+.006);g.gain.exponentialRampToValueAtTime(vel*.35,t+.35);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ [[1,1,0],[2,.45,1.5],[3,.22,-2],[4,.12,3],[5,.06,0]].forEach(([h,a,dt])=>{const o=c.createOscillator(),og=c.createGain();o.frequency.value=f*h*(1+h*h*.0004);o.detune.value=dt;og.gain.value=a;og.gain.setValueAtTime(a,t);og.gain.exponentialRampToValueAtTime(a*.02+.0001,t+dur/(h*.8));o.connect(og).connect(g);o.start(t);o.stop(t+dur+.05)});
+ g.connect(lp);send(lp,out,wet)}
+/* 撥弦（Karplus-Strong，預先算成音檔） */
+const KS={};function ksBuf(m){if(KS[m])return KS[m];const c=MU.ctx,sr=c.sampleRate,len=Math.floor(sr*3),b=c.createBuffer(1,len,sr),d=b.getChannelData(0),p=Math.max(2,Math.round(sr/mtof(m)));const ring=new Float32Array(p);
+ for(let i=0;i<p;i++)ring[i]=Math.random()*2-1;let prev=0;for(let i=0;i<len;i++){const j=i%p,v=ring[j];d[i]=v;const nv=.996*.5*(v+prev);prev=v;ring[j]=nv}return KS[m]=b}
+function pluck(out,m,t,vel,wet){const c=MU.ctx,s=c.createBufferSource(),g=c.createGain(),lp=filt('lowpass',3200);s.buffer=ksBuf(m);g.gain.setValueAtTime(vel,t);g.gain.exponentialRampToValueAtTime(.0001,t+2.9);s.connect(lp).connect(g);send(g,out,wet);s.start(t);s.stop(t+3)}
+/* 音樂盒鐵片 */
+function tine(out,m,t,vel){const c=MU.ctx,f=mtof(m);[[1,vel,2.4],[3.9,vel*.35,.35],[8.2,vel*.12,.12]].forEach(([h,a,d])=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*h;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(a,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);send(g,out,.5);o.start(t);o.stop(t+d+.05)})}
+/* 排程器：在背景分頁也穩定（用 AudioContext 時間預排） */
+function seq(stepSec,fn){const c=MU.ctx;let next=c.currentTime+.15,i=0,stop=false;const tick=()=>{if(stop)return;while(next<c.currentTime+.4){fn(next,i++);next+=typeof stepSec==='function'?stepSec(i):stepSec}setTimeout(tick,60)};tick();return ()=>{stop=true}}
+function every(minS,maxS,fn){let stop=false,h;const go=()=>{if(stop)return;fn(MU.ctx.currentTime+.05);h=setTimeout(go,(minS+Math.random()*(maxS-minS))*1000)};h=setTimeout(go,minS*500);return ()=>{stop=true;clearTimeout(h)}}
+const mpick=a=>a[Math.floor(Math.random()*a.length)];
 const TR={
- piano:{name:'鋼琴氛圍',start(){const chords=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,64]],scale=[72,74,76,79,81,84];let ci=0,stop=false;
-  const chord=()=>{if(stop)return;const t=MU.ctx.currentTime+.05;chords[ci].forEach((m,i)=>tone(mtof(m-12),t+i*.06,4.5,.05,.6));ci=(ci+1)%chords.length;setTimeout(chord,8000)};
-  const note=()=>{if(stop)return;const ch=chords[(ci+3)%4];const pool=scale.filter(m=>ch.some(x=>(m-x)%12===0)||Math.random()<.35);const m=pool[Math.floor(Math.random()*pool.length)]||72;tone(mtof(m),MU.ctx.currentTime+.02,3.2,.07,.7);setTimeout(note,1100+Math.random()*1900)};
-  chord();setTimeout(note,900);return ()=>{stop=true}}},
- lofi:{name:'Lo-fi 節拍',start(){const c=MU.ctx,bpm=72,spb=60/bpm,prog=[[62,65,69,72],[55,59,62,65],[60,64,67,71],[57,61,64,67]];let next=c.currentTime+.1,step=0,stop=false;
-  const crack=loopNoise('brown',.05,[(()=>{const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=800;return f})()]);
-  const hit=(t,kind)=>{if(kind==='kick'){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(42,t+.18);g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(MU.master);o.start(t);o.stop(t+.4)}
-   else{const s=c.createBufferSource();s.buffer=noiseBuf('white',.25);const f=c.createBiquadFilter(),g=c.createGain();f.type=kind==='hat'?'highpass':'bandpass';f.frequency.value=kind==='hat'?7000:1800;g.gain.setValueAtTime(kind==='hat'?.06:.22,t);g.gain.exponentialRampToValueAtTime(.001,t+(kind==='hat'?.05:.18));s.connect(f).connect(g).connect(MU.master);s.start(t);s.stop(t+.25)}};
-  const tick=()=>{if(stop)return;while(next<c.currentTime+.2){const e=step%8,bar=Math.floor(step/8)%4;const sw=e%2?spb*.08:0;
-    if(e===0||e===5)hit(next,'kick');if(e===2||e===6)hit(next,'snare');hit(next+sw,'hat');
-    if(e===0)prog[bar].forEach((m,i)=>tone(mtof(m),next+i*.02,spb*3.6,.045,.35,'triangle'));
-    next+=spb/2;step++}setTimeout(tick,25)};tick();return ()=>{stop=true;crack()}}},
- rain:{name:'雨聲',start(){const c=MU.ctx,hp=c.createBiquadFilter(),lp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=500;lp.type='lowpass';lp.frequency.value=7000;const st=loopNoise('pink',.55,[hp,lp]);let stop=false;
-  const drop=()=>{if(stop)return;const s=c.createBufferSource();s.buffer=noiseBuf('white',.05);const f=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime;f.type='bandpass';f.frequency.value=1800+Math.random()*3500;f.Q.value=6;g.gain.setValueAtTime(.12*Math.random(),t);g.gain.exponentialRampToValueAtTime(.001,t+.04);s.connect(f).connect(g).connect(MU.master);s.start(t);s.stop(t+.06);setTimeout(drop,20+Math.random()*90)};drop();return ()=>{stop=true;st()}}},
- stream:{name:'溪流',start(){const c=MU.ctx,bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=700;bp.Q.value=.6;const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=.13;lg.gain.value=350;lfo.connect(lg).connect(bp.frequency);lfo.start();const st=loopNoise('brown',.9,[bp]);return ()=>{st();setTimeout(()=>lfo.stop(),900)}}},
- white:{name:'白噪音',start(){return loopNoise('white',.25)}},
- pink:{name:'粉紅噪音',start(){return loopNoise('pink',.6)}},
- brown:{name:'棕噪音',start(){return loopNoise('brown',.6)}}};
-function muToggle(k,force){mctx();const on=!!MU.on[k];const want=force==null?!on:force;if(want&&!on)MU.on[k]=TR[k].start();if(!want&&on){MU.on[k]();delete MU.on[k]}
+ piano:{name:'鋼琴小品',g:'music',start(o){const bars=[
+   {lh:[48,55,64,60],mel:[[76,0,74,72,74,0,67,0],[79,0,76,0,74,76,72,0]]},
+   {lh:[45,52,60,57],mel:[[72,0,71,72,76,0,0,0],[76,0,72,0,69,71,72,0]]},
+   {lh:[41,48,57,53],mel:[[77,76,74,72,69,0,72,0],[72,0,69,72,77,0,76,74]]},
+   {lh:[43,50,59,55],mel:[[74,0,71,0,67,69,71,74],[74,72,71,0,74,0,0,0]]},
+   {lh:[40,47,55,52],mel:[[71,0,72,74,76,0,79,0],[76,0,0,74,71,0,67,0]]},
+   {lh:[41,48,57,53],mel:[[72,0,76,0,77,76,74,72],[69,0,72,0,74,0,72,0]]},
+   {lh:[38,45,53,50],mel:[[74,0,72,0,69,0,72,74],[77,0,76,74,72,0,69,0]]},
+   {lh:[43,50,59,55],mel:[[71,0,74,0,79,0,77,74],[74,0,0,0,71,72,74,0]]}];
+  const pat=[0,1,2,1,3,1,2,1];let mel=null,rest=false;
+  return seq(60/66/2,(t,i)=>{const e=i%8,b=bars[Math.floor(i/8)%bars.length];if(e===0){mel=mpick(b.mel);rest=Math.random()<.2;piano(o,b.lh[0]-12,t,3.5,.18,.5)}
+   piano(o,b.lh[pat[e]],t,1.8,e===0?.13:.08,.45);const m=mel[e];if(m&&!rest)piano(o,m,t+(Math.random()*.02),2.4,.2+Math.random()*.06,.6)})}},
+ guitar:{name:'木吉他',g:'music',start(o){const ch=[[43,47,50,55,59,67],[40,47,52,55,59,64],[48,52,55,60,64,67],[50,54,57,62,66,69]];const pat=[0,3,4,5,2,4,3,4];
+  return seq(60/84/2,(t,i)=>{const e=i%8,c=ch[Math.floor(i/16)%4];pluck(o,c[pat[e]],t,e===0?.55:.32+Math.random()*.08,.35);if(e===4&&Math.random()<.5)pluck(o,c[1],t+.01,.25,.3)})}},
+ pad:{name:'星空長音',g:'music',start(o){const c=MU.ctx,chs=[[50,57,62,66,69,76],[47,54,59,62,66,73],[43,50,55,59,62,71],[45,52,57,61,64,69]];let k=0,stop=false;const lp=filt('lowpass',900,.4),lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=.05;lg.gain.value=400;lfo.connect(lg).connect(lp.frequency);lfo.start();send(lp,o,.7);
+  const play=()=>{if(stop)return;const t=c.currentTime+.05;chs[k%4].forEach(m=>{[-7,0,7].forEach(dt=>{const x=c.createOscillator(),g=c.createGain();x.type='sawtooth';x.frequency.value=mtof(m);x.detune.value=dt;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.022,t+3.5);g.gain.setValueAtTime(.022,t+9);g.gain.linearRampToValueAtTime(.0001,t+13);x.connect(g).connect(lp);x.start(t);x.stop(t+13.2)})});k++;setTimeout(play,10000)};play();
+  return ()=>{stop=true;setTimeout(()=>lfo.stop(),14000)}}},
+ musicbox:{name:'音樂盒',g:'music',start(o){const mel=[84,0,88,91,0,88,86,0,84,83,0,79,81,0,83,84,0,0,86,0,88,86,0,84,83,0,81,79,0,0,84,0,83,81,0,79,76,0,79,81,0,83,84,0,0,0,0,0];const bass=[60,67,64,55,62,59,57,64,60,55,53,60,55,62,60,0];
+  return seq(60/96,(t,i)=>{const m=mel[i%mel.length];if(m)tine(o,m,t,.12);if(i%3===0){const b=bass[Math.floor(i/3)%bass.length];b&&tine(o,b,t,.07)}})}},
+ lofi:{name:'Lo-fi 節拍',g:'music',start(o){const c=MU.ctx,spb=60/72,prog=[[62,65,69,72],[55,59,62,65],[60,64,67,71],[57,61,64,67]];const crack=loopNoise(o,'brown',.05,[filt('highpass',800)]);
+  const hit=(t,kind)=>{if(kind==='kick'){const x=c.createOscillator(),g=c.createGain();x.frequency.setValueAtTime(110,t);x.frequency.exponentialRampToValueAtTime(42,t+.18);g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);x.connect(g).connect(o);x.start(t);x.stop(t+.4)}
+   else burst(o,t,kind==='hat'?.05:.18,kind==='hat'?.06:.22,[filt(kind==='hat'?'highpass':'bandpass',kind==='hat'?7000:1800)])};
+  const s=seq(spb/2,(t,step)=>{const e=step%8,bar=Math.floor(step/8)%4;const sw=e%2?spb*.08:0;if(e===0||e===5)hit(t,'kick');if(e===2||e===6)hit(t,'snare');hit(t+sw,'hat');
+   if(e===0)prog[bar].forEach((m,i)=>piano(o,m,t+i*.03,spb*3.6,.07,.35));if(e===3&&Math.random()<.6)piano(o,mpick(prog[bar])+12,t+sw,1.2,.07,.5)});return ()=>{s();crack()}}},
+ rain:{name:'雨聲',g:'amb',start(o){const st=loopNoise(o,'pink',.55,[filt('highpass',500),filt('lowpass',7000)]);const c=MU.ctx;
+  const s=seq(()=>.02+Math.random()*.09,t=>burst(o,t,.04,.12*Math.random()+.01,[filt('bandpass',1800+Math.random()*3500,6)]));return ()=>{s();st()}}},
+ storm:{name:'雷雨',g:'amb',start(o){const st=loopNoise(o,'pink',.6,[filt('highpass',300),filt('lowpass',5000)]);
+  const th=every(12,35,t=>{const d=3+Math.random()*4;burst(o,t,d,.9+Math.random()*.6,[filt('lowpass',140+Math.random()*120)],'brown');burst(o,t+.1,d*.6,.4,[filt('lowpass',400)],'brown')});return ()=>{th();st()}}},
+ stream:{name:'溪流',g:'amb',start(o){const c=MU.ctx,bp=filt('bandpass',700,.6),lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=.13;lg.gain.value=350;lfo.connect(lg).connect(bp.frequency);lfo.start();const st=loopNoise(o,'brown',.9,[bp]);
+  const bl=seq(()=>.08+Math.random()*.3,t=>{if(Math.random()<.5)tone(o,600+Math.random()*900,t,.06,.02,0)});return ()=>{st();bl();setTimeout(()=>lfo.stop(),900)}}},
+ waves:{name:'海浪',g:'amb',start(o){const c=MU.ctx,lp=filt('lowpass',900);const st=loopNoise(o,'pink',.0001,[lp]);const g=st.g;let stop=false;
+  const swell=()=>{if(stop)return;const t=c.currentTime,up=2.5+Math.random()*2,dn=4+Math.random()*3,pk=.5+Math.random()*.5;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(Math.max(.05,g.gain.value),t);g.gain.linearRampToValueAtTime(pk,t+up);g.gain.linearRampToValueAtTime(.08,t+up+dn);
+   lp.frequency.cancelScheduledValues(t);lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(2200,t+up);lp.frequency.linearRampToValueAtTime(500,t+up+dn);setTimeout(swell,(up+dn-.5)*1000)};setTimeout(swell,300);return ()=>{stop=true;st()}}},
+ fire:{name:'營火',g:'amb',start(o){const st=loopNoise(o,'brown',.35,[filt('lowpass',500)]);
+  const cr=seq(()=>.03+Math.random()*.25,t=>{const n=Math.random()<.2?3+Math.floor(Math.random()*4):1;for(let k=0;k<n;k++)burst(o,t+k*(.01+Math.random()*.03),.006+Math.random()*.02,.1+Math.random()*.35,[filt('highpass',1500+Math.random()*3000)])});return ()=>{cr();st()}}},
+ birds:{name:'森林鳥鳴',g:'amb',start(o){const c=MU.ctx,st=loopNoise(o,'pink',.08,[filt('bandpass',500,.5)]);
+  const chirp=(t,f0,f1,d,v)=>{const x=c.createOscillator(),g=c.createGain();x.frequency.setValueAtTime(f0,t);x.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+d*.2);g.gain.exponentialRampToValueAtTime(.0001,t+d);x.connect(g);send(g,o,.35);x.start(t);x.stop(t+d+.02)};
+  const b=every(1.5,6,t=>{const kind=Math.random(),n=2+Math.floor(Math.random()*5),base=2200+Math.random()*2200;for(let k=0;k<n;k++){const tt=t+k*(kind<.5?.11:.22);kind<.5?chirp(tt,base,base*1.5,.08,.05):chirp(tt,base*1.3,base*.85,.18,.04)}});return ()=>{b();st()}}},
+ cafe:{name:'咖啡廳',g:'amb',start(o){const c=MU.ctx,bp=filt('bandpass',600,.8),lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=.3;lg.gain.value=200;lfo.connect(lg).connect(bp.frequency);lfo.start();const st=loopNoise(o,'pink',.5,[bp,filt('lowpass',1600)]);
+  const cl=every(3,11,t=>{const f=2400+Math.random()*1800;[1,2.7,5.1].forEach((h,i)=>tone(o,f*h,t,.25-i*.06,.02/(i+1),.3));if(Math.random()<.4)[1,2.7].forEach(h=>tone(o,f*1.1*h,t+.18,.2,.012,.3))});return ()=>{st();cl();setTimeout(()=>lfo.stop(),900)}}},
+ wind:{name:'風聲',g:'amb',start(o){const c=MU.ctx,bp=filt('bandpass',400,2.5);const st=loopNoise(o,'pink',.6,[bp]);let stop=false;
+  const gust=()=>{if(stop)return;const t=c.currentTime,d=3+Math.random()*5;bp.frequency.cancelScheduledValues(t);bp.frequency.setValueAtTime(bp.frequency.value,t);bp.frequency.linearRampToValueAtTime(250+Math.random()*700,t+d);setTimeout(gust,d*1000)};gust();return ()=>{stop=true;st()}}},
+ white:{name:'白噪音',g:'noise',start(o){return loopNoise(o,'white',.25)}},
+ pink:{name:'粉紅噪音',g:'noise',start(o){return loopNoise(o,'pink',.6)}},
+ brown:{name:'棕噪音',g:'noise',start(o){return loopNoise(o,'brown',.6)}}};
+const muV=k=>MU.vols[k]!=null?MU.vols[k]:.7;
+function muToggle(k,force){if(!TR[k])return;mctx();const on=!!MU.on[k];const want=force==null?!on:force;
+ if(want&&!on){const c=MU.ctx,g=c.createGain();g.gain.value=muV(k);g.connect(MU.master);const stop=TR[k].start(g);MU.on[k]=()=>{stop();setTimeout(()=>g.disconnect(),15000)};MU.on[k].g=g}
+ if(!want&&on){MU.on[k]();delete MU.on[k]}
  MU.last=Object.keys(MU.on).length?Object.keys(MU.on):MU.last;try{localStorage.setItem('texam-mu',JSON.stringify(MU.last))}catch(e){}muPaint()}
+function muSetVol(k,v){MU.vols[k]=v;const x=MU.on[k];if(x&&x.g)x.g.gain.setTargetAtTime(v,MU.ctx.currentTime,.05);try{localStorage.setItem('texam-muvols',JSON.stringify(MU.vols))}catch(e){}}
 function muStopAll(){Object.keys(MU.on).forEach(k=>muToggle(k,false))}
 function muAuto(){if(MU.auto&&!Object.keys(MU.on).length&&!MU.yt)MU.last.forEach(k=>TR[k]&&muToggle(k,true))}
+function muRows(){const G=[['music','音樂'],['amb','環境音'],['noise','專注噪音']];
+ return G.map(([g,l])=>`<div class="mug"><div class="small mute mug-h">${l}</div>${Object.entries(TR).filter(([k,t])=>t.g===g).map(([k,t])=>`<div class="murow"><button class="mutr" data-tr="${k}" aria-pressed="false">${t.name}</button><input type="range" min="0" max="1" step=".05" value="${muV(k)}" data-tv="${k}" aria-label="${t.name}音量"></div>`).join('')}</div>`).join('')}
 function ytParse(u){try{const x=new URL(u.trim());let v=x.searchParams.get('v'),list=x.searchParams.get('list');if(x.hostname.endsWith('youtu.be'))v=x.pathname.slice(1);if(/\/(live|embed|shorts)\//.test(x.pathname))v=x.pathname.split('/')[2];
  if(!/youtube\.com$|youtu\.be$/.test(x.hostname.replace(/^www\.|^music\.|^m\./,'')))return null;v=v&&/^[\w-]{6,20}$/.test(v)?v:null;list=list&&/^[\w-]{6,80}$/.test(list)?list:null;if(!v&&!list)return null;
  return 'https://www.youtube-nocookie.com/embed/'+(v||'videoseries')+'?autoplay=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(list?'&list='+list:'')}catch(e){return null}}
@@ -2229,9 +2314,9 @@ function muPaint(){const p=$('#mupanel');const n=Object.keys(MU.on).length+(MU.y
 function musicInit(){const isArt=!!(window.claude&&window.claude.use);const w=document.createElement('div');w.id='music';
  w.innerHTML=`<button class="mubtn" id="mubtn" aria-label="讀書音樂" aria-expanded="false" aria-controls="mupanel"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
  <div class="mupanel" id="mupanel" hidden><div class="row" style="justify-content:space-between"><b class="hand" style="font-size:18px">讀書音樂</b><button class="sm" data-mx>收起</button></div>
- <div class="small mute" style="margin:6px 0 8px">內建輕音樂（網站即時合成，可以同時開好幾種）</div>
- <div class="chips">${Object.entries(TR).map(([k,t])=>`<button data-tr="${k}" aria-pressed="false">${t.name}</button>`).join('')}</div>
- <label class="row small" style="margin-top:12px">音量 <input type="range" min="0" max="1" step=".05" value="${MU.vol}" id="muvol" style="flex:1;min-height:auto" aria-label="音量"></label>
+ <div class="small mute" style="margin:6px 0 4px">網站即時合成，可以同時開好幾種，每一種右邊可以單獨調大小聲。</div>
+ ${muRows()}
+ <label class="row small" style="margin-top:12px">總音量 <input type="range" min="0" max="1" step=".05" value="${MU.vol}" id="muvol" style="flex:1;min-height:auto" aria-label="總音量"></label>
  <label class="agree" style="margin-top:6px"><input type="checkbox" id="muauto" ${MU.auto?'checked':''}> <span>番茄鐘開始專注時，自動播放上次選的音樂</span></label>
  <div class="row" style="margin-top:8px"><button class="sm" data-mstop>全部停止</button></div>
  <details class="muyt"><summary class="small">YouTube／YouTube Music</summary>
@@ -2240,7 +2325,7 @@ function musicInit(){const isArt=!!(window.claude&&window.claude.use);const w=do
  <p class="small mute" style="margin-top:8px">播放時會載入 YouTube（Google）的播放器。小視窗可以拖到任何位置；依 YouTube 規定，播放中畫面不能縮得太小，所以「收起」時會自動暫停。想要完全不佔畫面，請用上面的內建輕音樂。</p>`}</details></div>`;
  document.body.appendChild(w);const p=$('#mupanel'),b=$('#mubtn');
  b.onclick=()=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));muPaint()};w.querySelector('[data-mx]').onclick=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
- w.querySelectorAll('[data-tr]').forEach(x=>x.onclick=()=>muToggle(x.dataset.tr));w.querySelector('[data-mstop]').onclick=muStopAll;
+ w.querySelectorAll('[data-tr]').forEach(x=>x.onclick=()=>muToggle(x.dataset.tr));w.querySelectorAll('[data-tv]').forEach(x=>x.oninput=()=>muSetVol(x.dataset.tv,+x.value));w.querySelector('[data-mstop]').onclick=muStopAll;
  $('#muvol').oninput=e=>{MU.vol=+e.target.value;if(MU.master)MU.master.gain.value=MU.vol;try{localStorage.setItem('texam-vol',String(MU.vol))}catch(e){}};
  $('#muauto').onchange=e=>{MU.auto=e.target.checked;try{localStorage.setItem('texam-muauto',JSON.stringify(MU.auto))}catch(e){}};
  if(!isArt){w.querySelector('[data-yt]').onclick=()=>ytPlay($('#ytu').value);w.querySelector('[data-ytp]').onclick=e=>{$('#ytu').value=e.target.dataset.ytp;ytPlay(e.target.dataset.ytp)}}}
@@ -2506,7 +2591,7 @@ function passResult(a){if(!a.bys)return '';const sc={};let any=0;
  return `<p class="ps-1 small">${any===1?`${esc(s)} ${v} 分：${v>=60?'達平均線':v>=50?'未滿 60，要靠其他科拉平均':'未滿 50，四科只能有一科這樣'}。`:'四科都寫完才能判定及格。'}<a href="#stats">看及格預估</a></p>`}
 
 /* ---------- 維修公告・新版本提示（讀網站根目錄的 status.json） ---------- */
-const BUILD='98fd959848';
+const BUILD='a7e06ae411';
 function maintInit(){if(!/^https?:/.test(location.protocol)||BUILD.startsWith('__'))return;
  let st=null,tk=null,timer=null,shown='';
  const bar=()=>$('#mtbar'),ov=()=>$('#mtov');
@@ -2565,7 +2650,7 @@ function quoteBind(){const b=$('#qflip');if(b)b.onclick=()=>{const on=b.classLis
 /* 形音義小測驗：答錯自動標成「不熟」 */
 const VQ={n:0,c:0,cur:null};
 function vqMake(){const V=((BOOK.find(b=>b.code==='chi')||{}).vocab)||[];if(!V.length)return null;
- const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const pick=a=>a[Math.floor(Math.random()*a.length)];
+ const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const mpick=a=>a[Math.floor(Math.random()*a.length)];
  for(let k=0;k<30;k++){const r=pick(V);
   if(r.t==='音'&&r.zy&&r.err){const sy=r.zy.trim().split(/\s+/);const ch=[...r.w];const idx=ch.indexOf(r.key);const ans=sy.length===ch.length&&idx>=0?sy[idx]:sy.length===1?sy[0]:null;if(!ans||ans===r.err)continue;
    const pool=V.filter(x=>x.t==='音'&&x.zy).flatMap(x=>x.zy.split(/\s+/)).filter(x=>x!==ans&&x!==r.err);const opts=sh([ans,r.err,...sh([...new Set(pool)]).slice(0,2)]);
@@ -2607,6 +2692,47 @@ async function cheerLoad(gid,box){if(!fbUser||!FB.db)return;const me=fbUser.uid;
   row.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const day=today().replace(/-/g,'');row.querySelectorAll('button').forEach(x=>x.disabled=true);
    try{await FB.db.doc('groups/'+gid+'/cheers/'+to+'_'+me+'_'+day).set({to,from:me,name:(myName||'同學').slice(0,20),e:CHEERS[+b.dataset.ce],day,at:FB.TS()});b.textContent='已送出 '+CHEERS[+b.dataset.ce].split(' ')[0]}
    catch(e){b.textContent='今天送過了';}})})}
+
+/* ---------- 好友頁：好友清單＋一對一聊天（文字、貼圖、分享筆記） ---------- */
+const STK=[['💪','加油'],['📚','讀書中'],['🔥','衝刺'],['🍅','番茄鐘'],['☕','休息一下'],['😴','好睏'],['😭','好難'],['🤯','爆炸了'],['🙏','拜託'],['👍','讚'],['🎉','過了！'],['✅','完成'],['🤝','一起讀'],['💡','懂了'],['❓','問一下'],['🌙','晚安']];
+const CH={fid:null,un:null,last:{},lastUn:{}};
+const chatId=(a,b)=>a<b?a+'_'+b:b+'_'+a;
+const chRead=()=>loadL('texam-chatread')||{};
+function chMarkRead(fid){const r=chRead();r[fid]=Date.now();try{localStorage.setItem('texam-chatread',JSON.stringify(r))}catch(e){}}
+function chUnread(fid){const m=CH.last[fid];return !!(m&&m.from!==(fbUser&&fbUser.uid)&&m.at>(chRead()[fid]||0)&&CH.fid!==fid)}
+function chWatch(){if(!fbUser||!FB)return;const me=fbUser.uid;const ids=Object.keys(FR.list);
+ for(const id of Object.keys(CH.lastUn))if(!ids.includes(id)){CH.lastUn[id]();delete CH.lastUn[id];delete CH.last[id]}
+ for(const id of ids)if(!CH.lastUn[id])CH.lastUn[id]=FB.db.collection('chats/'+chatId(me,id)+'/msgs').orderBy('at','desc').limit(1).onSnapshot(s=>{const d=s.docs[0];CH.last[id]=d?{from:d.data().from,at:d.data().at&&d.data().at.toMillis?d.data().at.toMillis():Date.now()}:null;frPaint()},()=>{})}
+function chUnreadN(){return Object.keys(FR.list).filter(chUnread).length}
+V.friends=()=>{const head=`<section class="band" style="--c:#16224d"><div class="wrap"><h1 style="margin:0 0 8px">好友</h1><p>加好友後可以看到誰在線上、正在做什麼，也能互傳訊息、貼圖，把筆記分享給對方。</p></div></section>`;
+ if(!FB){$('#app').innerHTML=head+`<main><div class="wrap"><div class="card"><p>好友功能還沒開通。</p></div></div></main>`;return}
+ if(!fbUser){$('#app').innerHTML=head+`<main><div class="wrap"><div class="card"><h2>先登入</h2><p>好友和聊天需要帳號。</p><button class="pri" id="f-login">登入／註冊</button></div></div></main>`;$('#f-login').onclick=doLogin;return}
+ $('#app').innerHTML=head+`<main style="padding-top:24px"><div class="wrap frwrap"><div class="card frl"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">好友</h2><span class="small mute">我的好友碼 <b class="hand" style="font-size:18px;letter-spacing:.08em">${esc(S.fcode||'……')}</b> <button class="sm" id="fc-cp">複製</button></span></div>
+ <div class="row" style="margin:12px 0"><input id="fc-in" placeholder="輸入朋友的 6 碼好友碼" maxlength="6" style="text-transform:uppercase;flex:1;min-width:0"><button class="pri sm" id="fc-add">加好友</button></div><div id="fr-box"></div></div>
+ <div class="card chat" id="chat"><div class="chat-empty"><div style="font-size:40px" aria-hidden="true">💬</div><p class="mute">從左邊選一位好友開始聊天</p></div></div></div></main>`;
+ $('#fc-cp').onclick=e=>S.fcode&&navigator.clipboard.writeText(S.fcode).then(()=>e.target.textContent='已複製',()=>{});$('#fc-add').onclick=()=>addFriend($('#fc-in').value);frPaint();
+ if(CH.fid&&FR.list[CH.fid])openChat(CH.fid);else CH.fid=null};
+function chClose(){if(CH.un){CH.un();CH.un=null}}
+function openChat(fid){chClose();CH.fid=fid;chMarkRead(fid);frPaint();const box=$('#chat');if(!box)return;const me=fbUser.uid,cid=chatId(me,fid);const name=(FR.pres[fid]&&FR.pres[fid].name)||FR.list[fid].name||'同學';
+ box.innerHTML=`<div class="chat-h"><button class="sm ghost chat-back" aria-label="回好友清單">‹</button><b>${esc(name)}</b><span class="small mute">${isOn(FR.pres[fid])?'在線上':''}</span></div>
+ <div class="chat-m" id="chm" aria-live="polite"><p class="mute small">載入中…</p></div>
+ <div class="chat-stk" id="chstk" hidden>${STK.map(([e,t],i)=>`<button class="stkb" data-stk="${i}" aria-label="貼圖：${t}"><span>${e}</span><small>${t}</small></button>`).join('')}</div>
+ <form class="chat-in" id="chf"><button type="button" class="sm ghost" id="chs" aria-label="貼圖" aria-expanded="false">😊</button><button type="button" class="sm ghost" id="chn" aria-label="分享筆記" title="分享筆記">📝</button><input id="cht" maxlength="500" placeholder="輸入訊息…" autocomplete="off" aria-label="訊息"><button class="pri sm" type="submit">送出</button></form>`;
+ $('.chat-back').onclick=()=>{chClose();CH.fid=null;V.friends()};box.classList.add('open');
+ const col=FB.db.collection('chats/'+cid+'/msgs');const send=d=>col.add({from:me,at:FB.TS(),...d}).catch(e=>toast(e.code==='permission-denied'?'傳送失敗：你們可能已經不是好友':'傳送失敗：'+e.message));
+ $('#chf').onsubmit=e=>{e.preventDefault();const t=$('#cht').value.trim();if(!t)return;$('#cht').value='';send({k:'t',text:t.slice(0,500)})};
+ $('#chs').onclick=()=>{const p=$('#chstk');p.hidden=!p.hidden;$('#chs').setAttribute('aria-expanded',!p.hidden)};
+ $$('[data-stk]').forEach(b=>b.onclick=()=>{send({k:'s',stk:String(+b.dataset.stk)});$('#chstk').hidden=true});
+ $('#chn').onclick=async()=>{const ns=allMyNotes().filter(n=>(n.text||'').trim());if(!ns.length){ask('<h3>還沒有筆記</h3><p>在課本或題目下面寫筆記後，就能分享給好友。</p>',[['好','pri']]);return}
+  const {box:dl,close}=openDlg(`<h3>選一則筆記傳給 ${esc(name)}</h3><p class="small mute">只有你們兩個看得到。</p><div class="nlist">${ns.slice(0,60).map((n,i)=>`<button class="npick" data-np="${i}"><b>${esc(n.title)}</b><span class="small mute">${esc(n.subj)}・${esc(n.text.slice(0,40))}${n.text.length>40?'…':''}</span></button>`).join('')}</div>`+btnRow([['取消']]));
+  dl.querySelectorAll('[data-np]').forEach(b=>b.onclick=()=>{const n=ns[+b.dataset.np];close();send({k:'n',note:{title:n.title.slice(0,60),subj:(n.subj||'').slice(0,20),body:n.text.trim().slice(0,3000)}})});dl.querySelector('[data-i]').onclick=close};
+ CH.un=col.orderBy('at','asc').limitToLast(150).onSnapshot(s=>{const m=$('#chm');if(!m)return;const near=m.scrollHeight-m.scrollTop-m.clientHeight<80;
+  m.innerHTML=s.docs.map(d=>{const x=d.data(),mine=x.from===me,t=x.at&&x.at.toDate?x.at.toDate():new Date();const tm=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+   const body=x.k==='s'&&STK[+x.stk]?`<div class="stk"><span>${STK[+x.stk][0]}</span><small>${STK[+x.stk][1]}</small></div>`:x.k==='n'&&x.note?`<details class="nshare"><summary>📝 <b>${esc(x.note.title)}</b><span class="small mute">${esc(x.note.subj||'')}・點開看</span></summary><div class="nsb">${esc(x.note.body)}</div></details>`:`<div class="bub">${esc(x.text||'')}</div>`;
+   return `<div class="msg ${mine?'me':''}" data-mid="${esc(d.id)}">${body}<span class="mt">${tm}${mine?` <button class="mdel" data-del="${esc(d.id)}" aria-label="收回這則">收回</button>`:''}</span></div>`}).join('')||'<p class="mute small chat-hi">還沒有訊息，傳個貼圖打聲招呼吧！</p>';
+  m.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>col.doc(b.dataset.del).delete().catch(e=>toast(e.message)));
+  if(near||!m.dataset.init){m.scrollTop=m.scrollHeight;m.dataset.init=1}chMarkRead(fid)},e=>{const m=$('#chm');if(m)m.innerHTML='<p class="mark small">讀不到訊息：'+(e.code==='permission-denied'?'你們可能已經不是好友。':esc(e.message))+'</p>'});
+ setTimeout(()=>$('#cht')&&$('#cht').focus(),50)}
 
 /* ---------- 番茄鐘（每一頁右下角） ---------- */
 const PK='texam-pomo';const PO=Object.assign({w:25,b:5,mode:'w',left:25*60,end:0,day:'',cnt:0,open:0},loadL(PK)||{});
@@ -2667,17 +2793,18 @@ async function ensureCode(c){if(c&&c.fcode){S.fcode=c.fcode;try{await FB.db.doc(
 function frStart(){frStop();const me=fbUser.uid;
  frUnsub.push(FB.db.collection('friends/'+me+'/list').onSnapshot(s=>{const ids=new Set(s.docs.map(d=>d.id));
   for(const id of Object.keys(FR.list))if(!ids.has(id)){FR.list[id].un&&FR.list[id].un();delete FR.list[id];delete FR.pres[id]}
-  s.docs.forEach(d=>{if(!FR.list[d.id])FR.list[d.id]={name:d.data().name,un:FB.db.doc('presence/'+d.id).onSnapshot(p=>{FR.pres[d.id]=p.exists?p.data():null;frPaint()},()=>{})}});frPaint()},e=>console.warn(e)));
+  s.docs.forEach(d=>{if(!FR.list[d.id])FR.list[d.id]={name:d.data().name,un:FB.db.doc('presence/'+d.id).onSnapshot(p=>{FR.pres[d.id]=p.exists?p.data():null;frPaint()},()=>{})}});chWatch();frPaint()},e=>console.warn(e)));
  frUnsub.push(FB.db.collection('friendReqs/'+me+'/from').onSnapshot(s=>{FR.reqs=s.docs.map(d=>({id:d.id,...d.data()}));frPaint()},()=>{}))}
-function frStop(){frUnsub.forEach(f=>f());frUnsub=[];Object.values(FR.list).forEach(x=>x.un&&x.un());FR={list:{},pres:{},reqs:[]};frPaint()}
-function frPaint(){const ids=Object.keys(FR.list);const n=ids.filter(id=>isOn(FR.pres[id])).length;$$('[data-nav="me"]').forEach(a=>{a.dataset.on=n?String(n):'';a.dataset.req=FR.reqs.length?'1':'';a.title=n?n+' 位好友在線上':''});
+function frStop(){chClose();Object.values(CH.lastUn).forEach(f=>f());CH.lastUn={};CH.last={};frUnsub.forEach(f=>f());frUnsub=[];Object.values(FR.list).forEach(x=>x.un&&x.un());FR={list:{},pres:{},reqs:[]};frPaint()}
+function frPaint(){const ids=Object.keys(FR.list);const n=ids.filter(id=>isOn(FR.pres[id])).length;$$('[data-nav="me"]').forEach(a=>{a.dataset.on=n?String(n):'';a.dataset.req=FR.reqs.length||chUnreadN()?'1':'';a.title=n?n+' 位好友在線上':''});
  const box=$('#fr-box');if(!box)return;
  const rows=ids.map(id=>({id,name:(FR.pres[id]&&FR.pres[id].name)||FR.list[id].name,p:FR.pres[id]})).sort((x,y)=>(isOn(y.p)?1:0)-(isOn(x.p)?1:0));
  box.innerHTML=`${FR.reqs.length?`<div class="reqs"><b>好友邀請</b>${FR.reqs.map(r=>`<div class="row" style="justify-content:space-between"><span>${esc(r.name||'同學')} 想加你為好友</span><span class="row"><button class="pri sm" data-acc="${esc(r.id)}">接受</button><button class="sm" data-rej="${esc(r.id)}">婉拒</button></span></div>`).join('')}</div>`:''}
- <div class="frs">${rows.map(r=>{const on=isOn(r.p);return `<div class="fr"><span class="dot ${on?'on':''}" aria-label="${on?'在線上':'離線'}"></span><div><b>${esc(r.name||'同學')}</b><div class="small mute">${on?esc(r.p.doing||'在線上'):'最後上線 '+ago(r.p&&r.p.at)}${r.p&&r.p.today?'・今天寫了 '+r.p.today+' 題':''}</div></div><button class="sm" data-unf="${esc(r.id)}" aria-label="刪除好友">刪除</button></div>`}).join('')||'<p class="small mute">還沒有好友。把你的好友碼傳給朋友，或輸入朋友的好友碼。</p>'}</div>`;
+ <div class="frs">${rows.map(r=>{const on=isOn(r.p);return `<div class="fr"><span class="dot ${on?'on':''}" aria-label="${on?'在線上':'離線'}"></span><div><b>${esc(r.name||'同學')}</b><div class="small mute">${on?esc(r.p.doing||'在線上'):'最後上線 '+ago(r.p&&r.p.at)}${r.p&&r.p.today?'・今天寫了 '+r.p.today+' 題':''}</div></div><span class="row" style="gap:6px;flex:none"><button class="sm pri" data-chat="${esc(r.id)}">聊天${chUnread(r.id)?'<span class="udot" aria-label="有新訊息"></span>':''}</button><button class="sm" data-unf="${esc(r.id)}" aria-label="刪除好友">刪除</button></span></div>`}).join('')||'<p class="small mute">還沒有好友。把你的好友碼傳給朋友，或輸入朋友的好友碼。</p>'}</div>`;
  box.querySelectorAll('[data-acc]').forEach(b=>b.onclick=async()=>{const fid=b.dataset.acc,r=FR.reqs.find(x=>x.id===fid);const me=fbUser.uid;const bt=FB.db.batch();
   bt.set(FB.db.doc('friends/'+me+'/list/'+fid),{name:(r&&r.name||'同學').slice(0,20),at:FB.TS()});bt.set(FB.db.doc('friends/'+fid+'/list/'+me),{name:(myName||'同學').slice(0,20),at:FB.TS()});bt.delete(FB.db.doc('friendReqs/'+me+'/from/'+fid));
   try{await bt.commit();presence(true)}catch(e){toast('接受失敗：'+e.message)}});
+ box.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>openChat(b.dataset.chat));$$('#fr-box .fr').forEach(r=>r.classList.toggle('cur',!!r.querySelector('[data-chat="'+CH.fid+'"]')));
  box.querySelectorAll('[data-rej]').forEach(b=>b.onclick=()=>FB.db.doc('friendReqs/'+fbUser.uid+'/from/'+b.dataset.rej).delete());
  box.querySelectorAll('[data-unf]').forEach(b=>b.onclick=async()=>{if(!await ask('<p>確定刪除這位好友？雙方都會互相移除。</p>',[['取消'],['刪除','red']]))return;const me=fbUser.uid,f=b.dataset.unf;const bt=FB.db.batch();bt.delete(FB.db.doc('friends/'+me+'/list/'+f));bt.delete(FB.db.doc('friends/'+f+'/list/'+me));bt.commit().catch(e=>toast(e.message))})}
 async function addFriend(code){code=(code||'').trim().toUpperCase();if(!/^[A-Z2-9]{6}$/.test(code))return toast('好友碼是 6 個英文字母或數字');
@@ -2873,13 +3000,11 @@ function cxBlock(el,q){const p=P(q.id);const draw=()=>{const ids=cxOf(q);
 const CODE='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const ago=t=>{if(!t)return '—';const ms=Date.now()-(t.toMillis?t.toMillis():t);const d=Math.floor(ms/864e5);if(d>=1)return d+' 天前';const h=Math.floor(ms/36e5);return h>=1?h+' 小時前':'剛剛'};
 V.groups=async()=>{
- const head=`<section class="band" style="--c:#16224d"><div class="wrap"><h1 style="margin:0 0 8px">好友・讀書會</h1><p>加好友可以看到誰在線上、正在讀課本還是寫題目。讀書會則是一群人互相督促：建立讀書會、把邀請碼給夥伴，大家只看得到彼此的進度數字（寫了幾題、正確率、各科進度、最近一次作答），看不到作答內容和筆記。</p></div></section>`;
+ const head=`<section class="band" style="--c:#16224d"><div class="wrap"><h1 style="margin:0 0 8px">讀書會</h1><p>一群人互相督促：建立讀書會、把邀請碼給夥伴，大家只看得到彼此的進度數字（寫了幾題、正確率、各科進度、最近一次作答），看不到作答內容和筆記。</p></div></section>`;
  if(!FB){$('#app').innerHTML=head+`<main><div class="wrap"><div class="card"><p>帳號、好友和讀書會功能還沒開通（網站管理者設定好 Firebase 後就能用）。目前作答紀錄只存在這台裝置的瀏覽器。</p></div></div></main>`;return}
  if(!fbUser){$('#app').innerHTML=head+`<main><div class="wrap"><div class="card"><h2>先登入</h2><p>讀書會需要帳號，登入後進度也會跟著帳號走。</p><button class="pri" id="g-login">登入／註冊</button></div></div></main>`;$('#g-login').onclick=doLogin;return}
- $('#app').innerHTML=head+`<main style="padding-top:0"><div class="wrap"><div class="tool"><div class="row"><input id="g-name" placeholder="新讀書會名稱" maxlength="30"><button class="pri sm" id="g-new">建立</button></div><div class="row"><input id="g-code" placeholder="輸入 8 碼邀請碼" maxlength="8" style="text-transform:uppercase;width:12em"><button class="sm" id="g-join">加入</button></div></div><div class="card" style="margin-bottom:24px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">好友</h2><div class="row"><span class="small mute">我的好友碼</span><b class="hand" style="font-size:22px;letter-spacing:.08em">${esc(S.fcode||'產生中')}</b><button class="sm" id="fc-cp">複製</button></div></div>
- <div class="row" style="margin:12px 0"><input id="fc-in" placeholder="輸入朋友的 6 碼好友碼" maxlength="6" style="text-transform:uppercase;width:14em"><button class="pri sm" id="fc-add">加好友</button></div><div id="fr-box"></div></div>
- <h2>讀書會</h2><div id="g-list" class="list"><p class="mute">載入中…</p></div></div></main>`;
- $('#fc-cp').onclick=e=>S.fcode&&navigator.clipboard.writeText(S.fcode).then(()=>e.target.textContent='已複製',()=>{});$('#fc-add').onclick=()=>addFriend($('#fc-in').value);frPaint();
+ $('#app').innerHTML=head+`<main style="padding-top:0"><div class="wrap"><div class="tool"><div class="row"><input id="g-name" placeholder="新讀書會名稱" maxlength="30"><button class="pri sm" id="g-new">建立</button></div><div class="row"><input id="g-code" placeholder="輸入 8 碼邀請碼" maxlength="8" style="text-transform:uppercase;width:12em"><button class="sm" id="g-join">加入</button></div></div></div>
+ <h2>我的讀書會</h2><div id="g-list" class="list"><p class="mute">載入中…</p></div></div></main>`;
  $('#g-new').onclick=async()=>{const n=$('#g-name').value.trim().slice(0,30);if(!n)return;let id='';for(let i=0;i<8;i++)id+=CODE[Math.floor(Math.random()*CODE.length)];
   try{await FB.db.doc('groups/'+id).set({name:n,owner:fbUser.uid,createdAt:FB.TS()});S.groups.push({id,name:n});save('groups');await pushStats(true);V.groups()}catch(e){ask('<h3>建立失敗</h3><p>'+esc(e.message)+'</p>',[['好','pri']])}};
  $('#g-join').onclick=async()=>{const id=$('#g-code').value.trim().toUpperCase();if(!/^[A-Z2-9]{8}$/.test(id))return ask('<p>邀請碼是 8 個英文字母或數字。</p>',[['好','pri']]);if(S.groups.some(g=>g.id===id))return V.groups();
