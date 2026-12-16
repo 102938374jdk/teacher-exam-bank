@@ -612,6 +612,16 @@ html:root .nums .f::after{content:"?";position:absolute;top:-6px;right:-6px;widt
 .tbar{height:10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
 .tbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#56b04f,#9bd36a)}
 @media (max-width:420px){.tree{grid-template-columns:96px 1fr}.tree-v{width:96px;height:96px}}
+
+.aioff{display:none}body.isadm.noai .aioff{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);border:1px dashed var(--line);border-radius:10px;padding:4px 10px}
+.sn-foot a[href="#ai"]{display:none}body.isadm .sn-foot a[href="#ai"]{display:inline}
+.aiwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start;padding-top:24px}
+.aisw{display:flex;gap:10px;align-items:center;font-size:17px}.aisw input{width:20px;height:20px}
+.aiengs{display:grid;gap:8px}.aieng{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.aieng:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.aieng span{display:flex;flex-direction:column;gap:2px}
+.aiout{white-space:pre-wrap;line-height:1.75;margin-top:12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.aihow{margin-top:14px}.aihow code{background:color-mix(in srgb,var(--ink) 8%,transparent);padding:1px 6px;border-radius:6px;word-break:break-all}
+.aifu{margin-top:8px}.aiwarn{color:var(--mute);margin:4px 0 8px}.aiqa{margin-top:10px}
 /* 預設風格「考卷」改版樣式：由設計規格 SKIN_DIRECTION.md 施工；build.py 插在基礎樣式之後、風格樣式之前。 */
 /* ===== 所有風格共用：卡片等高、科目卡結構、考卷磚等高、浮動鈕不擋內容 ===== */
 .sgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:subj}
@@ -1839,7 +1849,7 @@ html:root[data-skin="retro"] .vchip.on{background:var(--ink)!important;color:var
 <nav class="top" aria-label="主選單"><div class="wrap"><button class="ibtn snmenu" id="snmenu" aria-label="開啟選單" aria-controls="sidenav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="3" width="20" height="26" rx="3" fill="#fff"/><path d="M9 10h10M9 15h10M9 20h6" stroke="#16224d" stroke-width="2.2" stroke-linecap="round"/><path d="M17 22l3 3 7-9" fill="none" stroke="#e2483d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>教檢・教甄題庫</a>
 <nav class="navl" aria-label="主要頁面"><a class="nv" href="#home" data-nav="home">首頁</a><a class="nv" href="#book" data-nav="book">課本</a><a class="nv" href="#jj" data-nav="past">歷屆試題</a><a class="nv" href="#wrong" data-nav="prac">練習</a><a class="nv" href="#stats" data-nav="me">我的</a><a class="nv" href="#friends" data-nav="friends">好友</a></nav><button class="ibtn" id="focusbtn" aria-label="專注模式" title="專注模式（只留內容）"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg></button><button class="ibtn" id="fsbtn" aria-label="全螢幕" aria-pressed="false" title="全螢幕" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><button class="ibtn" id="skin" aria-label="切換網站風格" title="網站風格"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.3-1-2 0-3h2.5A5.5 5.5 0 0 0 22 10.5C22 6.4 17.5 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button><button class="sm acct light" id="acct">登入</button>
 <span class="sync" id="sync" role="status">本機儲存</span></div></nav>
-<aside class="sidenav" id="sidenav" aria-label="主選單"><button class="sn-toggle" id="sntog" aria-label="收合選單" aria-expanded="true" title="收合／展開選單"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span>收合選單</span></button><nav><div class="sn-grp"><a class="sn-item" href="#home" data-nav="home" title="首頁"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a></div><div class="sn-grp"><a class="sn-item" href="#book" data-nav="book" title="課本"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7h6"/></svg><span>課本</span></a><div class="sn-sub"><a href="#book" data-v="book">四科課本</a><a href="#vocab" data-v="vocab">國語文形音義總表</a></div></div><div class="sn-grp"><a class="sn-item" href="#jj" data-nav="past" title="歷屆試題"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><span>歷屆試題</span></a><div class="sn-sub"><a href="#jj" data-v="jj">教檢</a><a href="#jz" data-v="jz">教甄</a></div></div><div class="sn-grp"><a class="sn-item" href="#wrong" data-nav="prac" title="練習"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg><span>練習</span></a><div class="sn-sub"><a href="#review" data-v="review">今日複習</a><a href="#wrong" data-v="wrong">錯題本</a><a href="#self" data-v="self">自編題</a><a href="#start" data-v="start">自訂組卷</a><a href="#import" data-v="import">匯入題目</a><a href="#bank" data-v="bank">題庫搜尋</a></div></div><div class="sn-grp"><a class="sn-item" href="#stats" data-nav="me" title="我的"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>我的</span></a><div class="sn-sub"><a href="#stats" data-v="stats">作答紀錄</a><a href="#notes" data-v="notes">筆記專區</a><a href="#groups" data-v="groups">讀書會</a></div></div><div class="sn-grp"><a class="sn-item" href="#friends" data-nav="friends" title="好友"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg><span>好友</span></a></div><div class="sn-foot"><a href="#report">問題回報</a><a href="#about">關於本站</a><a href="#privacy">隱私權政策</a><a href="#terms">服務條款</a></div></nav></aside><div class="sn-scrim" id="snscrim"></div>
+<aside class="sidenav" id="sidenav" aria-label="主選單"><button class="sn-toggle" id="sntog" aria-label="收合選單" aria-expanded="true" title="收合／展開選單"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span>收合選單</span></button><nav><div class="sn-grp"><a class="sn-item" href="#home" data-nav="home" title="首頁"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a></div><div class="sn-grp"><a class="sn-item" href="#book" data-nav="book" title="課本"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7h6"/></svg><span>課本</span></a><div class="sn-sub"><a href="#book" data-v="book">四科課本</a><a href="#vocab" data-v="vocab">國語文形音義總表</a></div></div><div class="sn-grp"><a class="sn-item" href="#jj" data-nav="past" title="歷屆試題"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><span>歷屆試題</span></a><div class="sn-sub"><a href="#jj" data-v="jj">教檢</a><a href="#jz" data-v="jz">教甄</a></div></div><div class="sn-grp"><a class="sn-item" href="#wrong" data-nav="prac" title="練習"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg><span>練習</span></a><div class="sn-sub"><a href="#review" data-v="review">今日複習</a><a href="#wrong" data-v="wrong">錯題本</a><a href="#self" data-v="self">自編題</a><a href="#start" data-v="start">自訂組卷</a><a href="#import" data-v="import">匯入題目</a><a href="#bank" data-v="bank">題庫搜尋</a></div></div><div class="sn-grp"><a class="sn-item" href="#stats" data-nav="me" title="我的"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>我的</span></a><div class="sn-sub"><a href="#stats" data-v="stats">作答紀錄</a><a href="#notes" data-v="notes">筆記專區</a><a href="#groups" data-v="groups">讀書會</a></div></div><div class="sn-grp"><a class="sn-item" href="#friends" data-nav="friends" title="好友"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg><span>好友</span></a></div><div class="sn-foot"><a href="#ai">🤖 AI 助教</a><a href="#report">問題回報</a><a href="#about">關於本站</a><a href="#privacy">隱私權政策</a><a href="#terms">服務條款</a></div></nav></aside><div class="sn-scrim" id="snscrim"></div>
 <div id="app" tabindex="-1"><main><div class="wrap"><p>載入中…</p></div></main></div>
 <nav class="tabbar" aria-label="主要頁面（手機）"><a href="#home" data-nav="home"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a><a href="#book" data-nav="book"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7h6"/></svg><span>課本</span></a><a href="#jj" data-nav="past"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><span>歷屆試題</span></a><a href="#wrong" data-nav="prac"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg><span>練習</span></a><a href="#stats" data-nav="me"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>我的</span></a><a href="#friends" data-nav="friends"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span>好友</span></a></nav>
 <footer class="foot"><div class="wrap">歷屆試題來源：教育部教師資格考試（tqa.rcpet.edu.tw）、臺北市國民中學教師聯合甄選公告。依著作權法第 9 條，依法令舉行之考試試題不受著作權保護。解析、參考答案與課本為本站自編並使用 AI 協助撰寫，未逐題人工審校，僅供參考，請以官方公告為準。<span id="foot-store">不登入時，作答紀錄只存在你這台裝置的瀏覽器。</span><nav class="flinks" aria-label="網站資訊"><a href="#privacy">隱私權政策</a><a href="#terms">服務條款</a><a href="#about">關於本站</a><a href="#report">問題回報</a></nav></div></footer>
@@ -1964,7 +1974,7 @@ function mergeInto(b,a){for(const [id,p] of Object.entries(a.prog||{})){const q=
  for(const [k,v] of Object.entries(a.bnotes||{}))if(!b.bnotes[k])b.bnotes[k]=v}
 function fbInit(){if(!window.firebase||!window.FB_CONFIG)return;try{firebase.initializeApp(window.FB_CONFIG);FB={auth:firebase.auth(),db:firebase.firestore(),TS:()=>firebase.firestore.FieldValue.serverTimestamp()}}catch(e){console.warn(e);return}
  document.body.classList.add('hasfb');
- FB.auth.onAuthStateChanged(async u=>{if(u){fbUser=u;await fbLoad()}else{if(fbUser){fbUser=null;DK=null;DKRAW=null;LK=LK0;S=Object.assign(blankS(),loadL(LK0)||{});rebuild()}note('未登入・存在這台裝置')}acct();route()})}
+ FB.auth.onAuthStateChanged(async u=>{if(u){fbUser=u;await fbLoad()}else{if(fbUser){fbUser=null;IS_ADMIN=false;aiInit();DK=null;DKRAW=null;LK=LK0;S=Object.assign(blankS(),loadL(LK0)||{});rebuild()}note('未登入・存在這台裝置')}acct();route()})}
 const loadL=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 async function fbLoad(){note('同步中…');const ref=FB.db.collection('users').doc(fbUser.uid);
  try{const snap=await ref.get();const c=snap.exists?snap.data():null;myName=c&&c.name||loadL('texam-nick-'+fbUser.uid)||'';if(myName&&!(c&&c.name))FB.db.collection('users').doc(fbUser.uid).set({name:myName},{merge:true}).catch(()=>{});
@@ -1977,7 +1987,7 @@ async function fbLoad(){note('同步中…');const ref=FB.db.collection('users')
   if(hasData(anon)){mergeInto(base,anon);up=true;try{localStorage.removeItem(LK0)}catch(e){}}
   S=base;LK=LK0+'-'+fbUser.uid;saveLocal();rebuild();
   if(up)save('prog',...S.atts.map(a=>'att:'+a.id));
-  note('已同步・'+(myName||'已登入'));if(S.settings.skin!=null)applySkin(S.settings.skin);ensureCode(c);frStart();presStart();FB.db.doc('admins/'+fbUser.uid).get().then(d=>{IS_ADMIN=d.exists},()=>{});if(!myName&&S.settings.nick){myName=S.settings.nick;acct();FB.db.collection('users').doc(fbUser.uid).set({name:myName},{merge:true}).catch(()=>{});try{localStorage.setItem('texam-nick-'+fbUser.uid,JSON.stringify(myName))}catch(e){}}
+  note('已同步・'+(myName||'已登入'));if(S.settings.skin!=null)applySkin(S.settings.skin);ensureCode(c);frStart();presStart();FB.db.doc('admins/'+fbUser.uid).get().then(d=>{IS_ADMIN=d.exists;aiInit()},()=>{});if(!myName&&S.settings.nick){myName=S.settings.nick;acct();FB.db.collection('users').doc(fbUser.uid).set({name:myName},{merge:true}).catch(()=>{});try{localStorage.setItem('texam-nick-'+fbUser.uid,JSON.stringify(myName))}catch(e){}}
   else if(myName&&S.settings.nick!==myName){S.settings.nick=myName;save('settings')}
   if(!myName&&!loadL('texam-nickasked-'+fbUser.uid)&&!S.settings.nickAsked)setTimeout(askName,300)}
  catch(e){console.warn(e);note('同步失敗，先存本機')}}
@@ -2041,10 +2051,10 @@ function ask(html,btns){return new Promise(r=>{const {box,close}=openDlg(html+bt
 /* ---------- 路由 ---------- */
 const V={};let E=null,tick=null;
 try{E=JSON.parse(localStorage.getItem(CK))}catch(e){}
-const NAVG={home:'home',book:'book',jj:'past',jz:'past',self:'prac',wrong:'prac',review:'prac',start:'prac',bank:'prac',import:'prac',vocab:'book',stats:'me',groups:'me',friends:'friends',notes:'me',report:'me'};
+const NAVG={home:'home',book:'book',jj:'past',jz:'past',self:'prac',wrong:'prac',review:'prac',start:'prac',bank:'prac',import:'prac',vocab:'book',stats:'me',groups:'me',friends:'friends',notes:'me',report:'me',ai:'me'};
 const SEG={past:[['jj','教檢'],['jz','教甄']],prac:[['review','今日複習'],['wrong','錯題本'],['self','自編題'],['start','自訂組卷'],['import','匯入題目'],['bank','題庫搜尋']],me:[['stats','作答紀錄'],['notes','筆記專區'],['groups','讀書會']]};
 const navOn=v=>{$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===NAVG[v]));$$('.sn-sub a').forEach(a=>{a.classList.toggle('on',a.dataset.v===v);if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.body.classList.remove('sn-open')};
-const VT={home:'首頁',jj:'教檢歷屆',jz:'教甄歷屆',self:'自編練習',wrong:'錯題本',review:'今日複習',stats:'作答紀錄',groups:'讀書會',friends:'好友',notes:'筆記專區',report:'問題回報',import:'匯入題目',vocab:'國語文形音義總表',inbox:'回報收件匣',book:'課本',exam:'作答中',result:'成績與解析',bank:'題庫',start:'自訂組卷',privacy:'隱私權政策',terms:'服務條款',about:'關於本站'};
+const VT={home:'首頁',jj:'教檢歷屆',jz:'教甄歷屆',self:'自編練習',wrong:'錯題本',review:'今日複習',stats:'作答紀錄',groups:'讀書會',friends:'好友',notes:'筆記專區',report:'問題回報',ai:'AI 助教',import:'匯入題目',vocab:'國語文形音義總表',inbox:'回報收件匣',book:'課本',exam:'作答中',result:'成績與解析',bank:'題庫',start:'自訂組卷',privacy:'隱私權政策',terms:'服務條款',about:'關於本站'};
 let firstRoute=true;
 function afterRoute(v){const t=(VT[v]||'')+(v==='book'&&location.hash.length>6&&typeof SEC!=='undefined'&&SEC.has(location.hash.slice(6))?'：'+SEC.get(location.hash.slice(6)).s.title:'');document.title=(t?t+'｜':'')+'教檢・教甄題庫';
  $$('[data-nav]').forEach(a=>{if(a.classList.contains('on'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const sg=SEG[NAVG[v]];if(sg&&sg.some(([k])=>k===v)){const host=$('#app .band .wrap')||$('#app main .wrap');if(host&&!host.querySelector('.seg'))host.insertAdjacentHTML('afterbegin','<nav class="seg" aria-label="分頁">'+sg.map(([k,t])=>`<a href="#${k}" class="${k===v?'on':''}" ${k===v?'aria-current="page"':''}>${t}</a>`).join('')+'</nav>')}
@@ -2644,7 +2654,7 @@ function passResult(a){if(!a.bys)return '';const sc={};let any=0;
  return `<p class="ps-1 small">${any===1?`${esc(s)} ${v} 分：${v>=60?'達平均線':v>=50?'未滿 60，要靠其他科拉平均':'未滿 50，四科只能有一科這樣'}。`:'四科都寫完才能判定及格。'}<a href="#stats">看及格預估</a></p>`}
 
 /* ---------- 維修公告・新版本提示（讀網站根目錄的 status.json） ---------- */
-const BUILD='ec59528d81';
+const BUILD='3b3b2e0ff5';
 function maintInit(){if(!/^https?:/.test(location.protocol)||BUILD.startsWith('__'))return;
  let st=null,tk=null,timer=null,shown='';
  const bar=()=>$('#mtbar'),ov=()=>$('#mtov');
@@ -2840,6 +2850,67 @@ function treeCard(){const t=treePts(),lv=treeLv(t.pts);const nx=lv.next;
 function treeBind(){const t=treePts(),lv=treeLv(t.pts);const k='texam-treelv'+(fbUser?'-'+fbUser.uid:'');const old=loadL(k);
  if(old!=null&&lv.i>old){toast('🌱 你的小樹長大了：'+lv.name+'！');const v=$('#tree .tree-v');if(v)v.classList.add('grow')}
  try{localStorage.setItem(k,JSON.stringify(lv.i))}catch(e){}}
+
+/* ---------- AI 助教（本機 Ollama／瀏覽器 WebLLM） ---------- */
+const OLL='http://localhost:11434';
+const WLMS=[['Qwen2.5-0.5B-Instruct-q4f16_1-MLC','輕量（約 0.4 GB，快，但較容易講錯）'],['Qwen2.5-1.5B-Instruct-q4f16_1-MLC','標準（約 1 GB，推薦）'],['Qwen2.5-3B-Instruct-q4f16_1-MLC','加強（約 2 GB，需要較好的顯示卡）']];
+const AISYS='你是台灣教師資格考試與教師甄試的助教。一律使用繁體中文與台灣用語，不可使用簡體字。回答要正確、精簡；不確定的事情要直說不確定，不可捏造法條、年份或人名。不要使用 Markdown 符號。';
+const LAI={wl:null,wlId:'',busy:false,src:''};
+const aiCfg=()=>Object.assign({on:false,eng:'auto',om:'',wm:WLMS[1][0]},loadL('texam-ai')||{});
+const aiSet=o=>{try{localStorage.setItem('texam-ai',JSON.stringify(Object.assign(aiCfg(),o)))}catch(e){}};
+async function ollTags(){const r=await fetch(OLL+'/api/tags',{signal:AbortSignal.timeout(2500)});if(!r.ok)throw new Error('http '+r.status);return ((await r.json()).models||[]).map(m=>m.name)}
+async function ollChat(msgs,on,json){const c=aiCfg();let m=c.om;if(!m){const t=await ollTags();m=t[0];if(!m)throw new Error('Ollama 裡還沒有模型')}
+ const r=await fetch(OLL+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:m,messages:msgs,stream:true,format:json?'json':undefined,options:{temperature:.4}})});
+ if(!r.ok)throw new Error('Ollama 回應 '+r.status);const rd=r.body.getReader(),dc=new TextDecoder();let buf='',t='';
+ for(;;){const {value,done}=await rd.read();if(done)break;buf+=dc.decode(value,{stream:true});let k;while((k=buf.indexOf('\n'))>=0){const ln=buf.slice(0,k).trim();buf=buf.slice(k+1);if(!ln)continue;const j=JSON.parse(ln);if(j.error)throw new Error(j.error);t+=(j.message&&j.message.content)||'';on(t)}}
+ LAI.src='本機 Ollama（'+m+'）';return t}
+async function wlLoad(on){const id=aiCfg().wm;if(LAI.wl&&LAI.wlId===id)return LAI.wl;if(!navigator.gpu)throw new Error('nogpu');
+ const W=await import('https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/+esm');
+ if(LAI.wl){try{await LAI.wl.unload()}catch(e){}}
+ LAI.wl=await W.CreateMLCEngine(id,{initProgressCallback:p=>on&&on('第一次使用要下載模型，下載後會存在瀏覽器裡。\n'+Math.round((p.progress||0)*100)+'%・'+(p.text||'').slice(0,80))});LAI.wlId=id;return LAI.wl}
+async function wlChat(msgs,on,json){const e=await wlLoad(on);on('思考中…');const ch=await e.chat.completions.create({messages:msgs,stream:true,temperature:.4,response_format:json?{type:'json_object'}:undefined});let t='';
+ for await(const c of ch){t+=(c.choices[0]&&c.choices[0].delta&&c.choices[0].delta.content)||'';on(t)}LAI.src='瀏覽器內建（'+aiCfg().wm.split('-Instruct')[0]+'）';return t}
+async function aiPick(){const c=aiCfg();if(c.eng==='ollama')return 'ollama';if(c.eng==='webllm')return 'webllm';try{if((await ollTags()).length)return 'ollama'}catch(e){}return 'webllm'}
+async function aiChat(msgs,on=()=>{},json){if(LAI.busy)throw Object.assign(new Error('busy'),{code:'rate_limited'});LAI.busy=true;
+ try{const e=await aiPick();return e==='ollama'?await ollChat(msgs,on,json):await wlChat(msgs,on,json)}finally{LAI.busy=false}}
+function localAI(){const f=async(prompt,o={})=>{const text=await aiChat([{role:'system',content:AISYS},{role:'user',content:prompt}],t=>o.onText&&o.onText({text:t}));return {text}};
+ f.json=async p=>{const t=await aiChat([{role:'system',content:AISYS+'只輸出 JSON。'},{role:'user',content:p}],()=>{},true);const m=t.match(/\{[\s\S]*\}/);return JSON.parse(m?m[0]:t)};
+ f.chat=(msgs,on)=>aiChat([{role:'system',content:AISYS},...msgs],on);f.local=true;return f}
+function aiInit(){if(AI&&!AI.local)return;document.body.classList.toggle('isadm',!!IS_ADMIN);if(aiCfg().on&&IS_ADMIN){AI=localAI();document.body.classList.remove('noai')}else{AI=null;document.body.classList.add('noai')}}
+function aiErr(e){const m=String(e&&e.message||e);if(m==='nogpu')return '這個瀏覽器不支援 WebGPU，沒辦法在瀏覽器裡跑模型。請改用電腦版 Chrome／Edge，或安裝 Ollama。';
+ if(/Failed to fetch|NetworkError|Load failed/i.test(m)&&aiCfg().eng==='ollama')return '連不到本機 Ollama：請確認 Ollama 有開著，並照「AI 助教」頁的步驟設定允許本網站連線。';return 'AI 暫時無法回應：'+m.slice(0,120)}
+function aiFollow(out,prompt,ans){if(!AI||!AI.chat)return;const hist=[{role:'user',content:prompt},{role:'assistant',content:ans}];
+ const w=document.createElement('div');w.className='aifu';w.innerHTML='<p class="aiwarn small">🤖 '+esc(LAI.src||'AI')+' 回答，可能有錯，請以官方解析為準。</p><form class="row"><input placeholder="還有哪裡不懂？追問 AI…" maxlength="300" aria-label="追問 AI" style="flex:1;min-width:0"><button class="sm" type="submit">追問</button></form><div class="aifl"></div>';
+ out.after(w);const f=w.querySelector('form'),inp=f.querySelector('input'),log=w.querySelector('.aifl');
+ f.onsubmit=async e=>{e.preventDefault();const q=inp.value.trim();if(!q||LAI.busy)return;inp.value='';const qa=document.createElement('div');qa.className='aiqa';qa.innerHTML='<b>你：</b>'+esc(q)+'<div class="aiout">思考中…</div>';log.append(qa);const o=qa.querySelector('.aiout');
+  hist.push({role:'user',content:q});try{const t=await AI.chat(hist,x=>{o.textContent=x});hist.push({role:'assistant',content:t});o.textContent=t}catch(er){hist.pop();o.textContent=aiErr(er)}}}
+V.ai=()=>{const c=aiCfg(),gpu=!!navigator.gpu,org=location.origin;if(!IS_ADMIN){$('#app').innerHTML=`<section class="band" style="--c:#2b3a67"><div class="wrap"><h1 style="margin:0 0 8px">AI 助教</h1><p>AI 助教目前還在測試，只開放給站長使用。</p></div></section><main><div class="wrap"><div class="card"><p>${fbUser?'這個帳號沒有使用權限。':'請先登入站長帳號。'}</p></div></div></main>`;return}
+ $('#app').innerHTML=`<section class="band" style="--c:#2b3a67"><div class="wrap"><h1 style="margin:0 0 8px">AI 助教</h1><p>在題目解析下面按「AI 再講一次」「出一題類似的」，或繼續追問。模型跑在你自己的電腦上，題目和對話不會傳到任何伺服器。</p></div></section>
+ <main><div class="wrap aiwrap">
+ <div class="card"><label class="aisw"><input type="checkbox" id="ai-on"${c.on?' checked':''}> <b>開啟 AI 助教</b></label><p class="small mute">小模型可能講錯，尤其是法條、年份、人名；請把它當成討論對象，答案以官方解析為準。</p>
+ <h3>用哪一種</h3><div class="aiengs">
+ ${[['auto','自動','有開 Ollama 就用 Ollama，沒有就用瀏覽器內建'],['ollama','本機 Ollama','較快、可用較大的模型；需要先安裝'],['webllm','瀏覽器內建','免安裝；第一次要下載模型，需要支援 WebGPU 的電腦版 Chrome／Edge']].map(([k,t,d])=>`<label class="aieng"><input type="radio" name="ai-eng" value="${k}"${c.eng===k?' checked':''}><span><b>${t}</b><small class="mute">${d}</small></span></label>`).join('')}</div>
+ <div class="row" style="margin-top:14px"><button class="pri" id="ai-test">試問一句</button><span class="small mute" id="ai-st"></span></div><div class="aiout" id="ai-out" hidden></div></div>
+ <div class="card"><h3 style="margin-top:0">瀏覽器內建模型</h3><p class="small">${gpu?'✅ 這個瀏覽器支援 WebGPU。':'⚠️ 這個瀏覽器不支援 WebGPU，只能用 Ollama。'}</p>
+ <select id="ai-wm" aria-label="瀏覽器內建模型" style="width:100%">${WLMS.map(([k,t])=>`<option value="${k}"${c.wm===k?' selected':''}>${t}</option>`).join('')}</select>
+ <p class="small mute">模型下載一次後會存在瀏覽器裡，之後開網站不用再下載。手機通常跑不動。</p>
+ <h3>本機 Ollama</h3><div class="row"><button class="sm" id="ai-det">偵測 Ollama</button><span class="small" id="ai-ost"></span></div><select id="ai-om" aria-label="Ollama 模型" style="width:100%;margin-top:8px" hidden></select>
+ <details class="aihow"><summary>怎麼安裝與設定 Ollama？</summary><ol class="small">
+ <li>到 ollama.com 下載安裝 Ollama。</li><li>打開「命令提示字元」，下載中文表現較好的小模型：<code>ollama pull qwen2.5:1.5b</code>（電腦較好可改 <code>qwen2.5:3b</code> 或 <code>qwen2.5:7b</code>）</li>
+ <li>允許本網站連到 Ollama：在命令提示字元執行<br><code>setx OLLAMA_ORIGINS "${esc(org)}"</code></li><li>從右下角系統匣結束 Ollama，再重新打開，然後回來按「偵測 Ollama」。</li><li>瀏覽器如果問「是否允許存取本機網路裝置」，請按允許。</li></ol></details></div>
+ </div></main>`;
+ const st=$('#ai-st');
+ $('#ai-on').onchange=e=>{aiSet({on:e.target.checked});aiInit();toast(e.target.checked?'AI 助教已開啟，到任一題解析就能用':'AI 助教已關閉')};
+ $$('[name="ai-eng"]').forEach(r=>r.onchange=()=>aiSet({eng:r.value}));
+ $('#ai-wm').onchange=e=>aiSet({wm:e.target.value});
+ const det=async()=>{const o=$('#ai-ost'),s=$('#ai-om');o.textContent='偵測中…';try{const t=await ollTags();if(!t.length){o.textContent='⚠️ 連上了，但還沒下載模型（見下方第 2 步）';s.hidden=true;return}
+  o.textContent='✅ 連上了，有 '+t.length+' 個模型';s.innerHTML=t.map(n=>`<option${n===aiCfg().om?' selected':''}>${esc(n)}</option>`).join('');s.hidden=false;if(!aiCfg().om)aiSet({om:t[0]});s.onchange=()=>aiSet({om:s.value})}
+  catch(e){o.textContent='❌ 連不到（沒開 Ollama，或還沒設定允許本網站）';s.hidden=true}};
+ $('#ai-det').onclick=det;
+ $('#ai-test').onclick=async()=>{if(!aiCfg().on){$('#ai-on').checked=true;aiSet({on:true});aiInit()}const out=$('#ai-out');out.hidden=false;out.textContent='準備中…';st.textContent='';
+  try{const t=await aiChat([{role:'system',content:AISYS},{role:'user',content:'用兩句話說明什麼是「近側發展區」。'}],x=>{out.textContent=x});out.textContent=t;st.textContent='✅ 可以用了・'+LAI.src}catch(e){out.textContent=aiErr(e)}};
+ if(c.eng!=='webllm')det()};
+aiInit();
 
 /* ---------- 番茄鐘（每一頁右下角） ---------- */
 const PK='texam-pomo';const PO=Object.assign({w:25,b:5,mode:'w',left:25*60,end:0,day:'',cnt:0,open:0},loadL(PK)||{});
@@ -3165,7 +3236,7 @@ function review(el,q,mine,o={}){
  <div class="row ai" style="margin-top:8px"><button class="sm" data-grade>AI 批改我的答案</button></div>`}
  h+=`<div class="cxw"></div><div class="row" style="margin-top:12px"><button class="sm star ${p.star?'on':''}" data-star>${p.star?'★ 已收藏':'☆ 收藏'}</button>
  <button class="sm" data-note>${p.note?'編輯筆記':'寫筆記'}</button>
- <button class="sm ai" data-ex>${q.type==='mc'?'AI 再講一次':'AI 示範高分寫法'}</button><button class="sm ai" data-sim>出一題類似的</button><button class="sm" data-report="${esc(q.id)}" data-rtype="q">回報這題有問題</button></div>
+ <button class="sm ai" data-ex>${q.type==='mc'?'AI 再講一次':'AI 示範高分寫法'}</button><button class="sm ai" data-sim>出一題類似的</button><a class="sm aioff" href="#ai">🤖 開啟 AI 助教</a><button class="sm" data-report="${esc(q.id)}" data-rtype="q">回報這題有問題</button></div>
  <div class="note" ${p.note?'':'hidden'}><textarea placeholder="記下口訣、易混淆處…" style="min-height:80px">${esc(p.note||'')}</textarea></div>
  <div class="ai-out"></div><div class="sim"></div>`;
  el.insertAdjacentHTML('beforeend',h);
@@ -3183,8 +3254,8 @@ function review(el,q,mine,o={}){
   `你是台灣教檢／教甄的申論題名師。請用繁體中文寫一份這題的高分示範答案（約 400 字，有架構：前言、分點論述、結語），並在最後用「・」列出三個得分關鍵。不要用 Markdown 符號。\n題目：${q.q}\n評分要點：${(q.points||[]).join('；')}`);
  el.querySelector('[data-sim]').onclick=e=>simQ(el.querySelector('.sim'),q,e.target);
 }
-async function aiRun(out,prompt){if(!AI)return;out.textContent='思考中…';
- try{const r=await AI(prompt,{onText:({text})=>{out.textContent=text}});out.textContent=r.text}catch(e){out.textContent=e&&e.code==='rate_limited'?'太頻繁了，等一下再試。':e&&e.code==='not_granted'?'沒有開啟 AI 權限。':'AI 暫時無法回應。'}}
+async function aiRun(out,prompt){if(!AI)return;out.textContent='思考中…';const nx=out.nextElementSibling;if(nx&&nx.classList.contains('aifu'))nx.remove();
+ try{const r=await AI(prompt,{onText:({text})=>{out.textContent=text}});out.textContent=r.text;if(AI.local)aiFollow(out,prompt,r.text)}catch(e){out.textContent=e&&e.code==='rate_limited'?'AI 還在回答上一個問題，等一下再試。':e&&e.code==='not_granted'?'沒有開啟 AI 權限。':AI&&AI.local?aiErr(e):'AI 暫時無法回應。'}}
 async function simQ(box,q,btn){if(!AI)return;btn.disabled=true;box.innerHTML='<p class="mute">出題中…</p>';
  try{const v=await AI.json(`你是台灣教檢／教甄命題老師。請根據下面這題考的觀念，原創一題「相同觀念、不同情境」的四選一選擇題，難度相當，繁體中文、台灣用語，內容必須正確。\n原題：${q.q}\n${q.type==='mc'?q.opts.map((t,i)=>L[i]+'. '+t).join('\n')+'\n解析：'+q.exp:'參考答案：'+q.ref}\n只回 JSON：{"q":"題幹","opts":["","","",""],"ans":0到3的整數,"exp":"解析，說明正解與其他選項錯在哪"}`);
   if(!v||!Array.isArray(v.opts)||v.opts.length!==4||!(v.ans>=0&&v.ans<4))throw 0;
