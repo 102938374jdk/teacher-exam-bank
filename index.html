@@ -427,6 +427,33 @@ body.focus{padding-left:0!important}body.focus .sidenav,body.focus .sn-scrim{dis
 .sn-brand svg{flex:none}.sn-brand svg rect:first-child{fill:var(--ink)}.sn-brand svg path:first-of-type{stroke:var(--paper)}
 @media(min-width:900px){.sidenav{top:0}.top .brand{display:none}.top .wrap{justify-content:flex-end}}
 body.sn-min .sn-brand{justify-content:center;padding:0}
+
+/* 形音義總表 */
+.vtools{display:flex;flex-direction:column;gap:12px;position:sticky;top:64px;z-index:5}
+.vtools .row{gap:8px;flex-wrap:wrap;align-items:center}.vchip.on{background:var(--c,#2453c7);color:#fff;border-color:transparent}
+.vlink{display:inline-block;margin:4px 0 8px;font-weight:700;color:var(--c,#2453c7)}
+.vwrap{margin-top:16px;overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--r,14px)}
+.vtab{width:100%;border-collapse:collapse;font-size:15px}
+.vtab th,.vtab td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.vtab thead th{position:sticky;top:0;background:var(--paper);font-size:13px;color:var(--mute);white-space:nowrap}
+.vtab tbody th{font-weight:500;white-space:nowrap}.vw{font-size:18px;font-family:var(--font-read,serif)}.vk{color:var(--red,#c8322a);font-weight:900}
+.vzy{white-space:nowrap;font-size:14px}.vyr{white-space:nowrap;font-size:13px;color:var(--mute)}.verr s{color:var(--mute)}
+.vt{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;background:var(--bg);border:1px solid var(--line)}
+.vsp{font-size:12px;padding:1px 6px;border:1px dashed var(--line2,var(--line));border-radius:6px}
+.vtab tr.vsup th,.vtab tr.vsup td{background:color-mix(in srgb,var(--bg) 40%,transparent)}
+.vh{cursor:pointer;color:transparent!important;background:repeating-linear-gradient(45deg,var(--bg),var(--bg) 6px,var(--line) 6px,var(--line) 7px)!important;border-radius:6px}.vh.vshow{color:inherit!important;background:none!important}
+.vstarb{border:0;background:none;min-height:36px;min-width:36px;padding:0;font-size:18px;color:var(--mute)}.vstarb.on{color:var(--amber,#b97a00)}
+@media(max-width:760px){.vtools{position:static}.vtab thead{display:none}.vtab,.vtab tbody,.vtab tr,.vtab th,.vtab td{display:block;width:100%}
+ .vtab tr{position:relative;padding:10px 44px 10px 12px;border-bottom:1px solid var(--line)}.vtab th,.vtab td{border:0;padding:2px 0}
+ .vtab td[data-l]:not(:empty)::before{content:attr(data-l)'：';color:var(--mute);font-size:12px}.vtab td:last-child{position:absolute;top:8px;right:6px;width:auto}}
+@media print{.sidenav,.top,.foot,#dock,.dktab,.vtools,.vlink,.vstarb,.seg{display:none!important}body{padding:0!important}.vwrap{border:0}.vtab thead th{position:static}.vtab tr{break-inside:avoid}}
+
+/* 每日計畫・複習 */
+.planwrap{margin:8px 0 32px}.plan .pday{font:900 44px/1.1 var(--font-display,inherit);font-variant-numeric:tabular-nums}.plan .pday small{font-size:16px}
+.pgoal{margin:10px 0}.pgoal .bar{margin-top:6px}
+.fcast{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:150px;margin:12px 0}
+.fcast>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:13px}
+.fcast .fb{width:70%;min-height:3px;background:var(--c,#2453c7);border-radius:6px 6px 2px 2px}.fcast small{color:var(--mute);font-size:12px}
 /* 預設風格「考卷」改版樣式：由設計規格 SKIN_DIRECTION.md 施工；build.py 插在基礎樣式之後、風格樣式之前。 */
 /* ===== 所有風格共用：卡片等高、科目卡結構、考卷磚等高、浮動鈕不擋內容 ===== */
 .sgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:subj}
@@ -599,6 +626,17 @@ html:not([data-skin]) .sidenav{background:var(--paper)}
 html:not([data-skin]) .sn-item.on{background:color-mix(in srgb,var(--pri) 12%,var(--paper));color:var(--ink);box-shadow:inset 3px 0 0 var(--hl)}
 html:not([data-skin]) .sn-item{border-radius:var(--r-md)}
 html:not([data-skin]) .sn-brand{font-family:var(--font-body)}
+
+/* 登入鈕：淺色頂列的風格改成深底淺字；復古報紙的頂列按鈕依序排開 */
+html:root:is([data-skin="minimal"],[data-skin="zen"],[data-skin="retro"],[data-skin="sweet"]) .top .acct{background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important}
+html:root[data-skin="retro"] .top #fsbtn{right:64px}
+html:root[data-skin="retro"] .top #focusbtn{right:108px}
+html:root[data-skin="retro"] .top .acct{right:152px;top:15px}
+html:root[data-skin="retro"] .top .snmenu{left:12px;right:auto}
+@media(max-width:899px){html:root[data-skin="retro"] .top .brand{padding-right:230px!important;padding-left:56px!important;font-size:18px!important}}
+@media(max-width:560px){html:root[data-skin="retro"] .top .brand{padding:56px 12px 8px!important}}
+.top .acct{white-space:nowrap;flex:none}
+@media(max-width:420px){.top .wrap{gap:6px}.top .ibtn{width:34px;height:34px;min-height:34px}.top .acct{padding-inline:12px}}
 
 
 /* ===== 共用規則（所有風格） ===== */
@@ -1635,12 +1673,12 @@ html:not([data-skin]) .sn-brand{font-family:var(--font-body)}
 <nav class="top" aria-label="主選單"><div class="wrap"><button class="ibtn snmenu" id="snmenu" aria-label="開啟選單" aria-controls="sidenav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="3" width="20" height="26" rx="3" fill="#fff"/><path d="M9 10h10M9 15h10M9 20h6" stroke="#16224d" stroke-width="2.2" stroke-linecap="round"/><path d="M17 22l3 3 7-9" fill="none" stroke="#e2483d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>教檢・教甄題庫</a>
 <nav class="navl" aria-label="主要頁面"><a class="nv" href="#home" data-nav="home">首頁</a><a class="nv" href="#book" data-nav="book">課本</a><a class="nv" href="#jj" data-nav="past">歷屆試題</a><a class="nv" href="#wrong" data-nav="prac">練習</a><a class="nv" href="#stats" data-nav="me">我的</a></nav><button class="ibtn" id="focusbtn" aria-label="專注模式" title="專注模式（只留內容）"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg></button><button class="ibtn" id="fsbtn" aria-label="全螢幕" aria-pressed="false" title="全螢幕" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><button class="ibtn" id="skin" aria-label="切換網站風格" title="網站風格"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.3-1-2 0-3h2.5A5.5 5.5 0 0 0 22 10.5C22 6.4 17.5 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button><button class="sm acct light" id="acct">登入</button>
 <span class="sync" id="sync" role="status">本機儲存</span></div></nav>
-<aside class="sidenav" id="sidenav" aria-label="主選單"><button class="sn-toggle" id="sntog" aria-label="收合選單" aria-expanded="true" title="收合／展開選單"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span>收合選單</span></button><nav><div class="sn-grp"><a class="sn-item" href="#home" data-nav="home" title="首頁"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a></div><div class="sn-grp"><a class="sn-item" href="#book" data-nav="book" title="課本"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7h6"/></svg><span>課本</span></a></div><div class="sn-grp"><a class="sn-item" href="#jj" data-nav="past" title="歷屆試題"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><span>歷屆試題</span></a><div class="sn-sub"><a href="#jj" data-v="jj">教檢</a><a href="#jz" data-v="jz">教甄</a></div></div><div class="sn-grp"><a class="sn-item" href="#wrong" data-nav="prac" title="練習"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg><span>練習</span></a><div class="sn-sub"><a href="#wrong" data-v="wrong">錯題本</a><a href="#self" data-v="self">自編題</a><a href="#start" data-v="start">自訂組卷</a><a href="#import" data-v="import">匯入題目</a><a href="#bank" data-v="bank">題庫搜尋</a></div></div><div class="sn-grp"><a class="sn-item" href="#stats" data-nav="me" title="我的"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>我的</span></a><div class="sn-sub"><a href="#stats" data-v="stats">作答紀錄</a><a href="#notes" data-v="notes">筆記專區</a><a href="#groups" data-v="groups">好友・讀書會</a><a href="#report" data-v="report">問題回報</a></div></div></nav></aside><div class="sn-scrim" id="snscrim"></div>
+<aside class="sidenav" id="sidenav" aria-label="主選單"><button class="sn-toggle" id="sntog" aria-label="收合選單" aria-expanded="true" title="收合／展開選單"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span>收合選單</span></button><nav><div class="sn-grp"><a class="sn-item" href="#home" data-nav="home" title="首頁"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a></div><div class="sn-grp"><a class="sn-item" href="#book" data-nav="book" title="課本"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7h6"/></svg><span>課本</span></a><div class="sn-sub"><a href="#book" data-v="book">四科課本</a><a href="#vocab" data-v="vocab">國語文形音義總表</a></div></div><div class="sn-grp"><a class="sn-item" href="#jj" data-nav="past" title="歷屆試題"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><span>歷屆試題</span></a><div class="sn-sub"><a href="#jj" data-v="jj">教檢</a><a href="#jz" data-v="jz">教甄</a></div></div><div class="sn-grp"><a class="sn-item" href="#wrong" data-nav="prac" title="練習"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg><span>練習</span></a><div class="sn-sub"><a href="#review" data-v="review">今日複習</a><a href="#wrong" data-v="wrong">錯題本</a><a href="#self" data-v="self">自編題</a><a href="#start" data-v="start">自訂組卷</a><a href="#import" data-v="import">匯入題目</a><a href="#bank" data-v="bank">題庫搜尋</a></div></div><div class="sn-grp"><a class="sn-item" href="#stats" data-nav="me" title="我的"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>我的</span></a><div class="sn-sub"><a href="#stats" data-v="stats">作答紀錄</a><a href="#notes" data-v="notes">筆記專區</a><a href="#groups" data-v="groups">好友・讀書會</a><a href="#report" data-v="report">問題回報</a></div></div></nav></aside><div class="sn-scrim" id="snscrim"></div>
 <div id="app" tabindex="-1"><main><div class="wrap"><p>載入中…</p></div></main></div>
 <nav class="tabbar" aria-label="主要頁面（手機）"><a href="#home" data-nav="home"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a><a href="#book" data-nav="book"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7h6"/></svg><span>課本</span></a><a href="#jj" data-nav="past"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><span>歷屆試題</span></a><a href="#wrong" data-nav="prac"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg><span>練習</span></a><a href="#stats" data-nav="me"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>我的</span></a></nav>
 <footer class="foot"><div class="wrap">歷屆試題來源：教育部教師資格考試（tqa.rcpet.edu.tw）、臺北市國民中學教師聯合甄選公告。依著作權法第 9 條，依法令舉行之考試試題不受著作權保護。解析、參考答案與課本為本站自編並使用 AI 協助撰寫，未逐題人工審校，僅供參考，請以官方公告為準。<span id="foot-store">不登入時，作答紀錄只存在你這台裝置的瀏覽器。</span><nav class="flinks" aria-label="網站資訊"><a href="#privacy">隱私權政策</a><a href="#terms">服務條款</a><a href="#about">關於本站</a><a href="#report">問題回報</a></nav></div></footer>
 <div id="dlg"></div>
-<script src="data.js?v=fe046255"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script>window.FB_CONFIG={"apiKey": "AIzaSyAZhjkwVemO-h-n4-wwdevlUFTMlxr1yxE", "authDomain": "teacher-exam-bank.firebaseapp.com", "projectId": "teacher-exam-bank", "storageBucket": "teacher-exam-bank.firebasestorage.app", "messagingSenderId": "335687954778", "appId": "1:335687954778:web:760e739292893e1754c363"}</script>
+<script src="data.js?v=17ae7aad"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script>window.FB_CONFIG={"apiKey": "AIzaSyAZhjkwVemO-h-n4-wwdevlUFTMlxr1yxE", "authDomain": "teacher-exam-bank.firebaseapp.com", "projectId": "teacher-exam-bank", "storageBucket": "teacher-exam-bank.firebasestorage.app", "messagingSenderId": "335687954778", "appId": "1:335687954778:web:760e739292893e1754c363"}</script>
 <script id="qdata" type="application/json">[]</script>
 <script id="bookdata" type="application/json">[]</script>
 <script id="skindata" type="application/json">[{"id":"cyber","name":"賽博龐克","sw":["#05060a","#00e5ff","#ff2a6d"]},{"id":"pixel","name":"像素風","sw":["#3b3fa0","#ffd400","#d4e6b5"]},{"id":"sweet","name":"可愛甜美","sw":["#ffd3e2","#fffaf4","#b6e8d4"]},{"id":"forest","name":"森林手帳","sw":["#35573d","#ebe1cb","#d9b44a"]},{"id":"night","name":"深夜護眼","sw":["#17130f","#e0a458","#e9dcc6"]},{"id":"retro","name":"復古報紙","sw":["#f2ecdc","#16130f","#b3261e"]},{"id":"glass","name":"玻璃透感","sw":["#ffc2dc","#b7c9ff","#5b3fd6"]},{"id":"lofi","name":"咖啡廳夜讀","sw":["#1b1025","#ff8fa3","#ffb36b"]},{"id":"zen","name":"和風","sw":["#f3eee2","#1d1b18","#c4361b"]},{"id":"minimal","name":"極簡專注","sw":["#ffffff","#111111","#0b57d0"]}]</script>
@@ -1817,7 +1855,7 @@ async function acctMenu(){if(!FB)return;if(!fbUser)return doLogin();
  if(i===1)askName();if(i===2)go('groups');if(i===4)newRecovery();if(i===5){await pushStats(true);presence(false);frStop();clearInterval(presT);clearDK();await FB.auth.signOut()}}
 
 /* ---------- 紀錄作答 ---------- */
-function rec(id,ok){const p=P(id);p.n++;p.last=Date.now();if(ok){p.c++;p.st++}else{p.w++;p.st=0}}
+function rec(id,ok){const p=P(id);p.n++;p.last=Date.now();if(ok){p.c++;p.st++}else{p.w++;p.st=0}srs(p,ok);dayLog('q',ok)}
 
 /* ---------- 對話框 ---------- */
 function openDlg(html,label){const prev=document.activeElement;$('#dlg').innerHTML='<div class="dlg"><div role="dialog" aria-modal="true" tabindex="-1">'+html+'</div></div>';
@@ -1835,13 +1873,14 @@ function ask(html,btns){return new Promise(r=>{const {box,close}=openDlg(html+bt
 /* ---------- 路由 ---------- */
 const V={};let E=null,tick=null;
 try{E=JSON.parse(localStorage.getItem(CK))}catch(e){}
-const NAVG={home:'home',book:'book',jj:'past',jz:'past',self:'prac',wrong:'prac',start:'prac',bank:'prac',import:'prac',stats:'me',groups:'me',notes:'me',report:'me'};
-const SEG={past:[['jj','教檢'],['jz','教甄']],prac:[['wrong','錯題本'],['self','自編題'],['start','自訂組卷'],['import','匯入題目'],['bank','題庫搜尋']],me:[['stats','作答紀錄'],['notes','筆記專區'],['groups','好友・讀書會']]};
+const NAVG={home:'home',book:'book',jj:'past',jz:'past',self:'prac',wrong:'prac',review:'prac',start:'prac',bank:'prac',import:'prac',vocab:'book',stats:'me',groups:'me',notes:'me',report:'me'};
+const SEG={past:[['jj','教檢'],['jz','教甄']],prac:[['review','今日複習'],['wrong','錯題本'],['self','自編題'],['start','自訂組卷'],['import','匯入題目'],['bank','題庫搜尋']],me:[['stats','作答紀錄'],['notes','筆記專區'],['groups','好友・讀書會']]};
 const navOn=v=>{$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===NAVG[v]));$$('.sn-sub a').forEach(a=>{a.classList.toggle('on',a.dataset.v===v);if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.body.classList.remove('sn-open')};
-const VT={home:'首頁',jj:'教檢歷屆',jz:'教甄歷屆',self:'自編練習',wrong:'錯題本',stats:'作答紀錄',groups:'好友・讀書會',notes:'筆記專區',report:'問題回報',import:'匯入題目',inbox:'回報收件匣',book:'課本',exam:'作答中',result:'成績與解析',bank:'題庫',start:'自訂組卷',privacy:'隱私權政策',terms:'服務條款',about:'關於本站'};
+const VT={home:'首頁',jj:'教檢歷屆',jz:'教甄歷屆',self:'自編練習',wrong:'錯題本',review:'今日複習',stats:'作答紀錄',groups:'好友・讀書會',notes:'筆記專區',report:'問題回報',import:'匯入題目',vocab:'國語文形音義總表',inbox:'回報收件匣',book:'課本',exam:'作答中',result:'成績與解析',bank:'題庫',start:'自訂組卷',privacy:'隱私權政策',terms:'服務條款',about:'關於本站'};
 let firstRoute=true;
 function afterRoute(v){const t=(VT[v]||'')+(v==='book'&&location.hash.length>6&&typeof SEC!=='undefined'&&SEC.has(location.hash.slice(6))?'：'+SEC.get(location.hash.slice(6)).s.title:'');document.title=(t?t+'｜':'')+'教檢・教甄題庫';
  $$('[data-nav]').forEach(a=>{if(a.classList.contains('on'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const sg=SEG[NAVG[v]];if(sg&&sg.some(([k])=>k===v)){const host=$('#app .band .wrap')||$('#app main .wrap');if(host&&!host.querySelector('.seg'))host.insertAdjacentHTML('afterbegin','<nav class="seg" aria-label="分頁">'+sg.map(([k,t])=>`<a href="#${k}" class="${k===v?'on':''}" ${k===v?'aria-current="page"':''}>${t}</a>`).join('')+'</nav>')}
+ if(v==='book'&&/國語文/.test(($('#app h1')||{}).textContent||'')&&!$('#vlink')){const h=$('#app h1');h.insertAdjacentHTML('afterend','<a id="vlink" class="vlink" href="#vocab">國語文形音義總表：歷屆＋補充字詞一張表 →</a>')}
  const lv=$('#live');if(lv)lv.textContent='已切換到：'+t;
  if(v==='stats'){const w=$('#app main .wrap');if(w&&!$('#d-exp')){w.insertAdjacentHTML('beforeend',dataCard());bindDataCard()}}
  if(!firstRoute&&v!=='exam'){const h=$('#app h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}firstRoute=false;
@@ -1884,6 +1923,7 @@ V.home=()=>{
  <button class="light" data-go="jj">開始寫教檢歷屆</button>${S.settings.lastBook&&SEC.has(S.settings.lastBook)?`<button class="ghost" data-go="book-${S.settings.lastBook}">繼續讀：${esc(SEC.get(S.settings.lastBook).s.title)}</button>`:`<button class="ghost" data-go="book">先讀課本重點</button>`}${wn?'<button class="ghost" data-wrong>重做錯題</button>':''}</div></div>
  <div class="art">${heroArt()}</div></div></section>
  <main><div class="wrap">
+ <div class="planwrap">${planCard()}</div>
  <div class="sec"><h2>教檢歷屆・選一科</h2><span class="small mute">中等學校類科</span></div><div class="sgrid">${JJS.map(s=>scard('教檢',s,'jj')).join('')}</div>
  ${jzs.length?`<div class="sec" style="margin-top:36px"><h2>教甄歷屆</h2><span class="small mute">臺北市國中聯合甄選</span></div><div class="sgrid">${jzs.map(s=>scard('教甄',s,'jz')).join('')}</div>`:''}
  <div class="grid2" style="margin-top:36px"><div class="card" id="dq"></div>
@@ -1894,7 +1934,7 @@ V.home=()=>{
  $('#resume')&&($('#resume').onclick=()=>go('exam'));
  $$('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.s){if(b.dataset.go==='jj')V.jj.s=b.dataset.s;else V.jz.s=b.dataset.s}go(b.dataset.go)});
  $('[data-wrong]')&&($('[data-wrong]').onclick=()=>{V.wrong.tab='wrong';go('wrong')});
- $$('[data-date]').forEach(i=>i.onchange=()=>{S.settings.dates[i.dataset.date]=i.value;save('settings');V.home()});
+ $$('[data-date]').forEach(i=>i.onchange=()=>{S.settings.dates[i.dataset.date]=i.value;S.settings.planSnap=null;save('settings');V.home()});planBind();
 };
 function subjBars(src,ex){const rows=[];const subs=ex==='教檢'?JJS:[...new Set(allQ().filter(q=>q.exam===ex&&q.src===src).map(q=>q.subj))];
  for(const s of subs){const qs=allQ().filter(q=>q.exam===ex&&q.subj===s&&q.type==='mc'&&q.src===src);if(!qs.length)continue;
@@ -2254,6 +2294,94 @@ function snInit(){const br=$('.brand');if(br&&!$('.sn-brand')){const sv=br.query
  set(!!localStorage.getItem('texam-sn'));$('#sntog').onclick=()=>set(!document.body.classList.contains('sn-min'));
  $('#snmenu').onclick=()=>{document.body.classList.toggle('sn-open');if(document.body.classList.contains('sn-open'))$('#sidenav a.on, #sidenav a')?.focus()};
  $('#snscrim').onclick=()=>document.body.classList.remove('sn-open');addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('sn-open')})}
+/* ---------- 國語文形音義總表 ---------- */
+const VC={t:'',src:'',q:'',sort:'',hide:false,star:false};
+const vStar=()=>{try{return new Set(JSON.parse(localStorage.getItem('texam-vstar')||'[]'))}catch(e){return new Set()}};
+const vStarSave=s=>{try{localStorage.setItem('texam-vstar',JSON.stringify([...s]))}catch(e){}};
+const VT_LBL={'音':'字音','形':'字形','義':'字義','成語':'成語'};
+function vKey(w,k){const e=esc(w);if(!k)return e;const i=w.indexOf(k);return i<0?e:esc(w.slice(0,i))+'<b class="vk">'+esc(k)+'</b>'+esc(w.slice(i+k.length))}
+function vYrNum(y){return parseInt(y,10)+(/下/.test(y)?.5:0)}
+V.vocab=()=>{const all=((BOOK.find(b=>b.code==='chi')||{}).vocab)||[];
+ const n={};all.forEach(r=>n[r.t]=(n[r.t]||0)+1);const nh=all.filter(r=>r.src==='歷屆').length;
+ const chip=(k,v,l)=>`<button class="sm vchip ${VC[k]===v?'on':''}" data-vk="${k}" data-vv="${v}" aria-pressed="${VC[k]===v}">${l}</button>`;
+ $('#app').innerHTML=`<main><div class="wrap"><p class="small mute"><a href="#book">課本</a> › 國語文能力測驗</p><h1>國語文形音義總表</h1>
+ <p class="mute">歷屆考過的字音、字形、字義與成語，加上可能會考的補充字詞，共 ${all.length} 筆（歷屆 ${nh}、補充 ${all.length-nh}）。讀音以教育部現行審訂音為準。</p>
+ <div class="card vtools"><input id="vq" type="search" placeholder="搜尋字詞、注音或解釋，例如 睥睨、ㄑㄩㄝˋ、厲" value="${esc(VC.q)}" aria-label="搜尋總表">
+  <div class="row" role="group" aria-label="類別">${chip('t','','全部')}${['音','形','義','成語'].map(t=>chip('t',t,VT_LBL[t]+' '+(n[t]||0))).join('')}</div>
+  <div class="row" role="group" aria-label="來源">${chip('src','','歷屆＋補充')}${chip('src','歷屆','只看歷屆')}${chip('src','補充','只看補充')}
+   <label class="small row" style="gap:6px;margin-left:auto">排序 <select id="vsort"><option value="">依類別</option><option value="yr" ${VC.sort==='yr'?'selected':''}>最近考過優先</option><option value="cnt" ${VC.sort==='cnt'?'selected':''}>考過次數多優先</option></select></label></div>
+  <div class="row"><button class="sm ${VC.hide?'pri':''}" id="vhide" aria-pressed="${VC.hide}">背誦模式${VC.hide?'：開':''}</button><button class="sm ${VC.star?'pri':''}" id="vstar" aria-pressed="${VC.star}">只看標記不熟</button><button class="sm" id="vprint">列印目前表格</button><span class="small mute" id="vcnt" aria-live="polite"></span></div>
+  <p class="small mute" style="margin:0">背誦模式會遮住注音和解釋，點一下格子就顯示。按 ☆ 可以標記不熟的字詞（存在這台裝置）。</p></div>
+ <div class="vwrap"><table class="vtab"><thead><tr><th scope="col">字詞</th><th scope="col">注音</th><th scope="col">類別</th><th scope="col">解釋・重點</th><th scope="col">常見錯誤</th><th scope="col">考過</th><th scope="col"><span class="sr">標記</span></th></tr></thead><tbody id="vbody"></tbody></table></div></div></main>`;
+ const paint=()=>{const st=vStar();const q=VC.q.trim();let rows=all.map((r,i)=>({...r,i})).filter(r=>(!VC.t||r.t===VC.t)&&(!VC.src||r.src===VC.src)&&(!VC.star||st.has(r.w+'|'+r.t))&&(!q||(r.w+r.zy+r.note+r.err+r.key+(r.yrs||[]).join(' ')).includes(q)));
+  const ord={'音':0,'形':1,'義':2,'成語':3};
+  if(VC.sort==='yr')rows.sort((a,b)=>Math.max(0,...(b.yrs||[]).map(vYrNum))-Math.max(0,...(a.yrs||[]).map(vYrNum)));
+  else if(VC.sort==='cnt')rows.sort((a,b)=>(b.yrs||[]).length-(a.yrs||[]).length);
+  else rows.sort((a,b)=>ord[a.t]-ord[b.t]||(a.src===b.src?0:a.src==='歷屆'?-1:1));
+  $('#vcnt').textContent='顯示 '+rows.length+' 筆';
+  $('#vbody').innerHTML=rows.map(r=>{const k=r.w+'|'+r.t,on=st.has(k);return `<tr class="${r.src==='補充'?'vsup':''}"><th scope="row" data-l="字詞"><span class="vw">${vKey(r.w,r.key)}</span></th><td data-l="注音" class="vzy ${VC.hide?'vh':''}">${esc(r.zy||'')}</td><td data-l="類別"><span class="vt vt-${ord[r.t]}">${VT_LBL[r.t]||esc(r.t)}</span></td><td data-l="解釋" class="${VC.hide?'vh':''}">${esc(r.note||'')}</td><td data-l="常見錯誤" class="verr">${r.err?'<s>'+esc(r.err)+'</s>':''}</td><td data-l="考過" class="vyr">${(r.yrs||[]).length?r.yrs.map(esc).join('、'):'<span class="vsp">補充</span>'}</td><td><button class="vstarb ${on?'on':''}" data-vs="${esc(k)}" aria-pressed="${on}" aria-label="${on?'取消標記':'標記不熟'}：${esc(r.w)}">${on?'★':'☆'}</button></td></tr>`}).join('')||'<tr><td colspan="7" class="mute">沒有符合的字詞</td></tr>'};
+ paint();
+ $('#vq').oninput=e=>{VC.q=e.target.value;paint()};
+ $$('[data-vk]').forEach(b=>b.onclick=()=>{VC[b.dataset.vk]=b.dataset.vv;V.vocab()});
+ $('#vsort').onchange=e=>{VC.sort=e.target.value;paint()};
+ $('#vhide').onclick=()=>{VC.hide=!VC.hide;V.vocab()};$('#vstar').onclick=()=>{VC.star=!VC.star;V.vocab()};$('#vprint').onclick=()=>print();
+ $('#vbody').onclick=e=>{const s=e.target.closest('[data-vs]');if(s){const st=vStar();st.has(s.dataset.vs)?st.delete(s.dataset.vs):st.add(s.dataset.vs);vStarSave(st);paint();return}const c=e.target.closest('.vh');if(c)c.classList.add('vshow')}};
+
+/* ---------- 間隔複習＋每日紀錄 ---------- */
+const SRS_IV=[1,3,7,14,30,60];
+const dayStart=n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+(n||0));return d.getTime()};
+function srs(p,ok){const endT=dayStart(1);
+ if(!ok){p.lv=0;p.due=dayStart(1);return}
+ const isDue=p.due?p.due<endT:(p.w>0&&p.lv==null);if(!isDue)return;
+ const lv=(p.lv||0)+1;if(lv>=SRS_IV.length){p.lv=lv;p.due=0;p.grad=1;return}p.lv=lv;p.due=dayStart(SRS_IV[lv])}
+const isDueP=p=>p&&(p.due?p.due<dayStart(1):(p.w>0&&p.lv==null&&!p.grad));
+const dueIds=()=>Object.keys(S.prog).filter(id=>QM.has(id)&&isDueP(S.prog[id]));
+function dueOn(n){const a=dayStart(n),b=dayStart(n+1);return Object.keys(S.prog).filter(id=>{const p=S.prog[id];return QM.has(id)&&p.due&&p.due>=a&&p.due<b}).length}
+function dayLog(k,ok){const L=S.settings.log=S.settings.log||{};const d=today();const x=L[d]=L[d]||{q:0,c:0,s:0};x[k]=(x[k]||0)+1;if(k==='q'&&ok)x.c++;
+ const ks=Object.keys(L);if(ks.length>420)ks.sort().slice(0,ks.length-400).forEach(z=>delete L[z]);save('settings')}
+const todayLog=()=>((S.settings.log||{})[today()])||{q:0,c:0,s:0};
+function startReview(ids,label){ids=ids.slice();for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}ids=ids.slice(0,S.settings.revCap||50);
+ E={qids:ids,ans:{},flag:{},mode:'practice',label:label||'今日複習',start:Date.now(),cur:0,limit:est(ids.map(x=>QM.get(x))),done:false};keepE();go('exam')}
+V.review=()=>{const ids=dueIds();const cap=S.settings.revCap||50;const fc=[1,2,3,4,5,6,7].map(n=>({n,c:dueOn(n)}));const mx=Math.max(1,...fc.map(x=>x.c));
+ const wd=n=>{const d=new Date(dayStart(n));return n===1?'明天':(d.getMonth()+1)+'/'+d.getDate()};
+ const lv={};Object.values(S.prog).forEach(p=>{if(p.lv!=null||p.grad){const k=p.grad?'畢業':'第 '+p.lv+' 輪';lv[k]=(lv[k]||0)+1}});
+ $('#app').innerHTML=`<main><div class="wrap"><h1>今日複習</h1><p class="mute">答錯的題目會在第 1、3、7、14、30、60 天再出現一次；每次答對就往後延，答錯就從明天重來，連續答對 6 輪就「畢業」。照這個節奏複習，比一直重寫同一批題目更記得住。</p>
+ <div class="grid2"><div class="card"><h2>今天要複習</h2><div class="big" style="font-size:48px;margin:8px 0">${ids.length}<small> 題</small></div>
+  ${ids.length?`<button class="pri" id="rvgo">開始複習${ids.length>cap?'（先做 '+cap+' 題）':''}</button>`:'<p>今天沒有到期的題目。去寫新題目吧！</p>'}
+  <p class="small mute" style="margin-top:12px">每次最多 <select id="rvcap" aria-label="每次複習題數">${[20,30,50,80,120].map(n=>`<option ${n===cap?'selected':''}>${n}</option>`).join('')}</select> 題，做不完的明天會繼續出現。</p></div>
+ <div class="card"><h2>未來一週</h2><div class="fcast">${fc.map(x=>`<div><span class="fb" style="height:${Math.round(x.c/mx*100)}%"></span><b>${x.c}</b><small>${wd(x.n)}</small></div>`).join('')}</div>
+  <p class="small mute">${Object.keys(lv).length?Object.entries(lv).sort().map(([k,v])=>k+' '+v+' 題').join('・'):'還沒有進入複習排程的題目，答錯的題目會自動加入。'}</p></div></div></div></main>`;
+ $('#rvgo')&&($('#rvgo').onclick=()=>startReview(ids));$('#rvcap').onchange=e=>{S.settings.revCap=+e.target.value;save('settings');V.review()}};
+
+/* ---------- 考試倒數＋每日進度 ---------- */
+function planInfo(){const ds=S.settings.dates||{};const now=dayStart(0);
+ let ex=S.settings.planEx;const cand=['教檢','教甄'].filter(e=>ds[e]&&new Date(ds[e]+'T00:00').getTime()>=now);if(!ex||!cand.includes(ex))ex=cand.sort((a,b)=>ds[a].localeCompare(ds[b]))[0];
+ if(!ex)return null;const D=Math.round((new Date(ds[ex]+'T00:00').getTime()-now)/864e5);
+ const pool=allQ().filter(q=>q.exam===ex&&q.src==='past'&&q.type==='mc');const U=pool.filter(q=>!(S.prog[q.id]&&S.prog[q.id].n)).length;
+ const secs=ex==='教檢'?[...SEC.keys()]:[];const R=secs.filter(id=>!(S.bnotes[id]||{}).r).length;
+ const tl=todayLog();const sp=S.settings.planSnap;let snap=sp&&sp.d===today()&&sp.ex===ex?sp:null;
+ if(!snap){snap={d:today(),ex,U:U+0,R,due:dueIds().length};S.settings.planSnap=snap;save('settings')}
+ const sprint=D<=14,L=D>21?D-14:Math.max(1,D);
+ const tq=D<=0?0:sprint?snap.due+50:Math.ceil(snap.U/L)+snap.due,ts=D<=0||sprint?0:Math.ceil(snap.R/L);
+ return {ex,D,U,R,pool:pool.length,nsec:secs.length,tq,ts,dq:tl.q,dsn:tl.s,sprint,L,cand}}
+function planCard(){const p=planInfo();
+ if(!p)return `<div class="card plan"><h2>考試倒數與每日進度</h2><p>在下面「考試倒數」填上考試日期，網站會依照剩下的天數，算出每天該寫幾題、讀幾節課本；沒做完的會自動分攤到之後幾天。</p><button class="sm" id="plset">設定考試日期</button></div>`;
+ const bar=(a,b)=>`<div class="bar ${b&&a>=b?'':''}"><span style="width:${b?Math.min(100,Math.round(a/b*100)):100}%"></span></div>`;
+ const dueN=dueIds().length;
+ return `<div class="card plan"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><span class="small mute">距離${esc(p.ex)}</span><div class="pday">${p.D<=0?'就是今天！':p.D+'<small> 天</small>'}</div></div>
+  ${p.cand.length>1?`<label class="small">計畫依據 <select id="plex">${p.cand.map(e=>`<option ${e===p.ex?'selected':''}>${e}</option>`).join('')}</select></label>`:''}</div>
+  ${p.D<=0?'<p>加油，相信自己！考完記得回來更新下一次的考試日期。</p>':`
+  <p class="small mute" style="margin:6px 0 14px">${p.sprint?'最後兩週衝刺：每天複習到期錯題，再寫一份整份模擬考（約 50 題）。':'還有 '+p.U+' 題歷屆沒寫過'+(p.nsec?'、'+p.R+' 節課本沒讀':'')+'，平均分在接下來 '+p.L+' 天'+(p.D>21?'（最後 14 天留給衝刺）':'')+'。'}</p>
+  <div class="pgoal"><div class="row" style="justify-content:space-between"><b>今天寫題</b><span>${p.dq} / ${p.tq} 題${p.dq>=p.tq?' ✓':''}</span></div>${bar(p.dq,p.tq)}</div>
+  ${p.ts?`<div class="pgoal"><div class="row" style="justify-content:space-between"><b>今天讀課本</b><span>${p.dsn} / ${p.ts} 節${p.dsn>=p.ts?' ✓':''}</span></div>${bar(p.dsn,p.ts)}</div>`:''}
+  <div class="row" style="margin-top:14px">${dueN?`<button class="pri" id="plrev">先複習到期的 ${dueN} 題</button>`:''}<button class="sm" id="plnew">寫 ${Math.min(20,Math.max(1,p.U))} 題沒寫過的歷屆</button>${p.ts?'<button class="sm" id="plbook">讀下一節課本</button>':''}</div>`}</div>`}
+function planBind(){const p=planInfo();
+ $('#plset')&&($('#plset').onclick=()=>{const i=$('[data-date]');if(i){i.scrollIntoView({block:'center'});i.focus()}});
+ $('#plex')&&($('#plex').onchange=e=>{S.settings.planEx=e.target.value;S.settings.planSnap=null;save('settings');V.home()});
+ $('#plrev')&&($('#plrev').onclick=()=>startReview(dueIds()));
+ $('#plnew')&&($('#plnew').onclick=()=>{const ids=allQ().filter(q=>q.exam===p.ex&&q.src==='past'&&q.type==='mc'&&!(S.prog[q.id]&&S.prog[q.id].n)).map(q=>q.id);if(!ids.length)return;startReview(ids.slice().sort(()=>Math.random()-.5).slice(0,20),'今日新題')});
+ $('#plbook')&&($('#plbook').onclick=()=>{const nx=SORD.find(id=>!(S.bnotes[id]||{}).r);go(nx?'book-'+nx:'book')})}
+
 /* ---------- 番茄鐘（每一頁右下角） ---------- */
 const PK='texam-pomo';const PO=Object.assign({w:25,b:5,mode:'w',left:25*60,end:0,day:'',cnt:0,open:0},loadL(PK)||{});
 const pSave=()=>{try{localStorage.setItem(PK,JSON.stringify(PO))}catch(e){}};
@@ -2422,7 +2550,7 @@ V.book=sid=>{
  const on=$('#toc a.on');if(on){const t=$('#toc');const r=on.offsetTop-t.clientHeight/2;t.scrollTo({top:Math.max(0,r)})}
  if(V.book.dir){const d=V.book.dir;V.book.dir='';sp.classList.remove('in-nx','in-pv');void sp.offsetWidth;sp.classList.add('in-'+d);
   requestAnimationFrame(()=>{const top=sp.getBoundingClientRect().top;if(top<70)window.scrollTo({top:Math.max(0,scrollY+top-120),behavior:'instant'})})}
- $('#b-r').onclick=()=>{b.r=b.r?0:1;save('bnotes');V.book(sid)};$('#b-bm').onclick=()=>{b.bm=b.bm?0:1;save('bnotes');V.book(sid)};
+ $('#b-r').onclick=()=>{b.r=b.r?0:1;if(b.r)dayLog('s');save('bnotes');V.book(sid)};$('#b-bm').onclick=()=>{b.bm=b.bm?0:1;save('bnotes');V.book(sid)};
  $('#b-note').oninput=e=>{b.n=e.target.value;save('bnotes')};
  $$('[data-rmh]').forEach(x=>x.onclick=()=>{b.h.splice(+x.dataset.rmh,1);save('bnotes');V.book(sid)});
  const ql=(box,list)=>list.forEach(q=>{const d=document.createElement('details');d.className='item';const p=S.prog[q.id];
