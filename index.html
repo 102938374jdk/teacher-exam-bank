@@ -385,7 +385,8 @@ main>.wrap>.seg{margin-top:4px}
 @media(max-width:760px){#dock{bottom:82px}.dktab{bottom:90px}}
 /* YouTube 小視窗：可拖曳、可放大、收起 */
 #ytmini{width:356px;touch-action:none}#ytmini.big{width:min(560px,92vw)}#ytmini .ytbar{cursor:grab;gap:6px}#ytmini.drag .ytbar{cursor:grabbing}#ytmini.drag iframe{pointer-events:none}
-#ytmini.min iframe{display:none}#ytmini.min{width:auto}
+#ytmini.min iframe{display:none}
+#ytmini.dock{width:200px!important}#ytmini.dock iframe{width:200px;height:200px;aspect-ratio:auto}#ytmini.dock .ytbar{padding:3px 4px;flex-wrap:wrap}#ytmini.dock .ytbar>:first-child{display:none}#ytmini.dock .ytbar .sm{padding:2px 7px;font-size:12px}#ytmini.dock [data-ytsz]{display:none}#ytmini.min{width:auto}
 @media(max-width:760px){#ytmini{width:min(356px,calc(100vw - 24px))}}
 /* 專注模式 */
 body.focus :is(.top,.tabbar,.foot,#dock,.dktab,.band,.seg,.tool,.bk-bar,.bk-rail,.bk-toc,.bk-stage .pg,.bk-qsec,.ehead,.exam>aside,.cxs,.ai,[data-star],[data-note],[data-report],#fl,#pv,#nx,.skip){display:none!important}
@@ -2370,7 +2371,7 @@ function ytParse(u){try{const x=new URL(u.trim());let v=x.searchParams.get('v'),
  return 'https://www.youtube-nocookie.com/embed/'+(v||'videoseries')+'?autoplay=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(list?'&list='+list:'')}catch(e){return null}}
 function ytPlay(url){const src=ytParse(url);if(!src){toast('看不懂這個連結，請貼 YouTube 或 YouTube Music 的影片或播放清單網址');return}
  let d=$('#ytmini');if(!d){d=document.createElement('div');d.id='ytmini';document.body.appendChild(d)}
- d.className='';d.innerHTML=`<div class="ytbar" title="按住這裡可以拖到別的位置"><span class="small">⠿ YouTube</span><span class="row" style="gap:4px"><button class="sm" data-ytsz aria-label="切換大小">大小</button><button class="sm" data-ytmin>收起（暫停）</button><button class="sm" data-ytx aria-label="關閉 YouTube 播放器">×</button></span></div><iframe src="${esc(src)}" title="YouTube 音樂播放器" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+ d.className='';d.innerHTML=`<div class="ytbar" title="按住這裡可以拖到別的位置"><span class="small">⠿ YouTube</span><span class="row" style="gap:4px"><button class="sm" data-ytsz aria-label="切換大小">大小</button><button class="sm" data-ytdock aria-pressed="false">縮小</button><button class="sm" data-ytmin>暫停收起</button><button class="sm" data-ytx aria-label="關閉 YouTube 播放器">×</button></span></div><iframe src="${esc(src)}" title="YouTube 音樂播放器" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
  d.querySelector('[data-ytx]').onclick=()=>{d.remove();MU.yt=null;muPaint()};ytWire(d);MU.yt=url;try{localStorage.setItem('texam-yt',JSON.stringify(url))}catch(e){}muPaint()}
 function muPaint(){const p=$('#mupanel');const n=Object.keys(MU.on).length+(MU.yt?1:0);const b=$('#mubtn');if(b){b.classList.toggle('playing',n>0);b.setAttribute('aria-label',n?'讀書音樂（播放中）':'讀書音樂')}
  if(!p||p.hidden)return;p.querySelectorAll('[data-tr]').forEach(x=>{const on=!!MU.on[x.dataset.tr];x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
@@ -2385,7 +2386,7 @@ function musicInit(){const isArt=!!(window.claude&&window.claude.use);const w=do
  <details class="muyt"><summary class="small">YouTube／YouTube Music</summary>
  ${isArt?'<p class="small mute">這個版本因為安全限制不能嵌入 YouTube，請到 GitHub 分享版使用。</p>':`<div class="row"><input id="ytu" placeholder="貼上 YouTube 或 YouTube Music 連結" style="flex:1 1 180px" value="${esc(loadL('texam-yt')||'')}" aria-label="YouTube 連結"><button class="pri sm" data-yt>播放</button></div>
  <div class="row small" style="margin-top:8px">試試：<button class="sm" data-ytp="https://www.youtube.com/watch?v=rFZHOHl-L8A">Lofi Girl 直播</button></div>
- <p class="small mute" style="margin-top:8px">播放時會載入 YouTube（Google）的播放器。小視窗可以拖到任何位置；依 YouTube 規定，播放中畫面不能縮得太小，所以「收起」時會自動暫停。想要完全不佔畫面，請用上面的內建輕音樂。</p>`}</details></div>`;
+ <p class="small mute" style="margin-top:8px">播放時會載入 YouTube（Google）的播放器。小視窗可以拖到任何位置；依 YouTube 規定，播放中畫面不能縮得太小，所以可以按「縮小」縮到最小（200×200）繼續播；「暫停收起」會暫停。想要完全不佔畫面，請用上面的內建輕音樂。</p>`}</details></div>`;
  document.body.appendChild(w);const p=$('#mupanel'),b=$('#mubtn');
  b.onclick=()=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));muPaint()};w.querySelector('[data-mx]').onclick=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
  w.querySelectorAll('[data-tr]').forEach(x=>x.onclick=()=>muToggle(x.dataset.tr));w.querySelectorAll('[data-tv]').forEach(x=>x.oninput=()=>muSetVol(x.dataset.tv,+x.value));w.querySelector('[data-mstop]').onclick=muStopAll;
@@ -2454,8 +2455,9 @@ function ytWire(d){const bar=d.querySelector('.ytbar');let sx=0,sy=0,ox=0,oy=0,d
  bar.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=true;const r=d.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;bar.setPointerCapture(e.pointerId);d.classList.add('drag')});
  bar.addEventListener('pointermove',e=>{if(!drag)return;const r=d.getBoundingClientRect();const x=Math.max(0,Math.min(innerWidth-r.width,ox+e.clientX-sx)),y=Math.max(0,Math.min(innerHeight-40,oy+e.clientY-sy));d.style.left=x+'px';d.style.top=y+'px';d.style.bottom='auto'});
  bar.addEventListener('pointerup',()=>{if(!drag)return;drag=false;d.classList.remove('drag');const r=d.getBoundingClientRect();try{localStorage.setItem('texam-ytpos',JSON.stringify({x:Math.round(r.left),y:Math.round(r.top)}))}catch(e){}});
- d.querySelector('[data-ytsz]').onclick=()=>{d.classList.toggle('big')};
- d.querySelector('[data-ytmin]').onclick=()=>{const m=!d.classList.contains('min');d.classList.toggle('min',m);ytCmd(m?'pauseVideo':'playVideo');d.querySelector('[data-ytmin]').textContent=m?'展開並播放':'收起（暫停）'}}
+ d.querySelector('[data-ytsz]').onclick=()=>{d.classList.remove('dock');d.querySelector('[data-ytdock]').textContent='縮小';d.classList.toggle('big')};
+ d.querySelector('[data-ytdock]').onclick=()=>{const k=!d.classList.contains('dock');d.classList.remove('big','min');d.classList.toggle('dock',k);const b=d.querySelector('[data-ytdock]');b.textContent=k?'放大':'縮小';b.setAttribute('aria-pressed',k);d.querySelector('[data-ytmin]').textContent='暫停收起';ytCmd('playVideo');const r=d.getBoundingClientRect();if(r.right>innerWidth||r.bottom>innerHeight){d.style.left='16px';d.style.top='auto';d.style.bottom='16px'}};
+ d.querySelector('[data-ytmin]').onclick=()=>{const m=!d.classList.contains('min');d.classList.toggle('min',m);if(m){d.classList.remove('dock');d.querySelector('[data-ytdock]').textContent='縮小'}ytCmd(m?'pauseVideo':'playVideo');d.querySelector('[data-ytmin]').textContent=m?'展開並播放':'暫停收起'}}
 
 /* ---------- 專注模式：隱藏所有按鈕與導覽，只留內容 ---------- */
 let focusFS=false;
@@ -2654,7 +2656,7 @@ function passResult(a){if(!a.bys)return '';const sc={};let any=0;
  return `<p class="ps-1 small">${any===1?`${esc(s)} ${v} 分：${v>=60?'達平均線':v>=50?'未滿 60，要靠其他科拉平均':'未滿 50，四科只能有一科這樣'}。`:'四科都寫完才能判定及格。'}<a href="#stats">看及格預估</a></p>`}
 
 /* ---------- 維修公告・新版本提示（讀網站根目錄的 status.json） ---------- */
-const BUILD='1e3a9c82bc';
+const BUILD='8d26e00dc2';
 function maintInit(){if(!/^https?:/.test(location.protocol)||BUILD.startsWith('__'))return;
  let st=null,tk=null,timer=null,shown='';
  const bar=()=>$('#mtbar'),ov=()=>$('#mtov');
