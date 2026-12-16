@@ -591,6 +591,27 @@ body.sn-min .sn-foot{display:none}
 .fcx2{position:absolute;top:8px;right:8px;z-index:2}
 .fcw-h button,.fcx2{color:var(--ink)!important;background:var(--paper)!important;border:1px solid var(--line)!important;min-height:34px;padding:4px 10px;border-radius:10px;font-size:13px}
 @media (max-width:760px){.fcfab{bottom:calc(140px + env(safe-area-inset-bottom))}.fcw{right:8px;left:8px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom));height:calc(100vh - 150px)}}
+
+html:root .nums button{position:relative}
+html:root .nums .f{box-shadow:0 0 0 3px #e8590c!important}
+html:root .nums .cur{outline:3px solid var(--ink)!important;outline-offset:3px!important}
+html:root[data-skin="retro"] .nums .cur{outline-offset:1px!important;z-index:2}
+html:root[data-skin="retro"] .nums .f{box-shadow:inset 0 0 0 3px #e8590c!important}
+html:root .nums .f::after{content:"?";position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:#e8590c;color:#fff;font:800 12px/18px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--paper);z-index:1}
+.nlegend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px}.nlegend span{display:inline-flex;align-items:center;gap:6px}
+.lg{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--line);font:800 11px/1 system-ui,sans-serif;font-style:normal}
+.lg.a{background:var(--ink);border-color:var(--ink)}.lg.f{background:#e8590c;border-color:#e8590c;color:#fff}.lg.cur{outline:2px solid var(--ink);outline-offset:2px}
+
+.tree{display:grid;grid-template-columns:128px 1fr;gap:14px;align-items:center}
+.tree-v{width:128px;height:128px;border-radius:16px;background:linear-gradient(#dff1ff,#f4fbe9);overflow:hidden}
+.tree-v svg{width:100%;height:100%;display:block}
+.tree .tcan{transform-origin:100px 150px;animation:tsway 6s ease-in-out infinite}
+.tree-v.grow svg{animation:tgrow .9s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tsway{50%{transform:rotate(1.4deg)}}@keyframes tgrow{from{transform:scale(.7)}}
+@media (prefers-reduced-motion:reduce){.tree .tcan,.tree-v.grow svg{animation:none}}
+.tbar{height:10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
+.tbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#56b04f,#9bd36a)}
+@media (max-width:420px){.tree{grid-template-columns:96px 1fr}.tree-v{width:96px;height:96px}}
 /* 預設風格「考卷」改版樣式：由設計規格 SKIN_DIRECTION.md 施工；build.py 插在基礎樣式之後、風格樣式之前。 */
 /* ===== 所有風格共用：卡片等高、科目卡結構、考卷磚等高、浮動鈕不擋內容 ===== */
 .sgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:subj}
@@ -1956,7 +1977,9 @@ async function fbLoad(){note('同步中…');const ref=FB.db.collection('users')
   if(hasData(anon)){mergeInto(base,anon);up=true;try{localStorage.removeItem(LK0)}catch(e){}}
   S=base;LK=LK0+'-'+fbUser.uid;saveLocal();rebuild();
   if(up)save('prog',...S.atts.map(a=>'att:'+a.id));
-  note('已同步・'+(myName||'已登入'));if(S.settings.skin!=null)applySkin(S.settings.skin);ensureCode(c);frStart();presStart();FB.db.doc('admins/'+fbUser.uid).get().then(d=>{IS_ADMIN=d.exists},()=>{});if(!myName&&!loadL('texam-nickasked-'+fbUser.uid))setTimeout(askName,300)}
+  note('已同步・'+(myName||'已登入'));if(S.settings.skin!=null)applySkin(S.settings.skin);ensureCode(c);frStart();presStart();FB.db.doc('admins/'+fbUser.uid).get().then(d=>{IS_ADMIN=d.exists},()=>{});if(!myName&&S.settings.nick){myName=S.settings.nick;acct();FB.db.collection('users').doc(fbUser.uid).set({name:myName},{merge:true}).catch(()=>{});try{localStorage.setItem('texam-nick-'+fbUser.uid,JSON.stringify(myName))}catch(e){}}
+  else if(myName&&S.settings.nick!==myName){S.settings.nick=myName;save('settings')}
+  if(!myName&&!loadL('texam-nickasked-'+fbUser.uid)&&!S.settings.nickAsked)setTimeout(askName,300)}
  catch(e){console.warn(e);note('同步失敗，先存本機')}}
 async function fbFlush(){if(!DK)return;const ref=FB.db.collection('users').doc(fbUser.uid);let doc=false;const atts=[];
  for(const k of [...dirty]){dirty.delete(k);if(k.startsWith('att:')){const a=S.atts.find(x=>x.id===k.slice(4));if(a)atts.push(a)}else doc=true}
@@ -1970,7 +1993,7 @@ async function pushStats(force){if(!fbUser||!S.groups.length)return;if(!force&&D
  for(const g of S.groups){try{await FB.db.doc('groups/'+g.id+'/members/'+fbUser.uid).set(o)}catch(e){console.warn(e)}}}
 function acct(){const b=$('#acct');if(!b)return;b.textContent=fbUser?(myName||'我的帳號'):'登入';}
 async function askName(){const n=await form('<h3>取一個暱稱</h3><p class="small mute">好友和讀書會夥伴會看到這個名字，看不到你的 email。只要設定一次，之後要改到右上角帳號選單「改暱稱」。</p><input id="f-name" maxlength="20" value="'+esc(myName)+'" placeholder="例如：小明" style="width:100%">',[['好','pri']]);
- try{localStorage.setItem('texam-nickasked-'+fbUser.uid,'1')}catch(e){}const v=(n['f-name']||'').trim().slice(0,20);if(!v){toast('之後可以在右上角帳號選單「改暱稱」設定');return}myName=v;try{localStorage.setItem('texam-nick-'+fbUser.uid,JSON.stringify(v))}catch(e){}try{await FB.db.collection('users').doc(fbUser.uid).set({name:v},{merge:true})}catch(e){toast('暱稱已存在這台裝置，雲端同步失敗：'+e.message)}acct();note('已同步・'+v);pushStats(true);presence(true);if(S.fcode)FB.db.doc('codes/'+S.fcode).set({uid:fbUser.uid,name:v}).catch(()=>{})}
+ try{localStorage.setItem('texam-nickasked-'+fbUser.uid,'1')}catch(e){}S.settings.nickAsked=1;save('settings');const v=(n['f-name']||'').trim().slice(0,20);if(!v){toast('之後可以在右上角帳號選單「改暱稱」設定');return}myName=v;S.settings.nick=v;save('settings');try{localStorage.setItem('texam-nick-'+fbUser.uid,JSON.stringify(v))}catch(e){}try{await FB.db.collection('users').doc(fbUser.uid).set({name:v},{merge:true})}catch(e){toast('暱稱已存在這台裝置，雲端同步失敗：'+e.message)}acct();note('已同步・'+v);pushStats(true);presence(true);if(S.fcode)FB.db.doc('codes/'+S.fcode).set({uid:fbUser.uid,name:v}).catch(()=>{})}
 function form(html,btns){return new Promise(r=>{const {box,close}=openDlg(html+'<p class="small mark" id="f-err" role="alert"></p>'+btnRow(btns));
  const vals=()=>{const o={i:-1};box.querySelectorAll('input').forEach(x=>o[x.id]=x.type==='checkbox'?x.checked:x.value);return o};
  box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const o=vals();o.i=+b.dataset.i;close();r(o)});box.addEventListener('cancel',()=>{close();r({i:-1})});
@@ -2072,9 +2095,9 @@ V.home=()=>{S.settings.dates=S.settings.dates||{};
  <div class="planwrap">${planCard()}</div>
  <div class="sec"><h2>教檢歷屆・選一科</h2><span class="small mute">中等學校類科</span></div><div class="sgrid">${JJS.map(s=>scard('教檢',s,'jj')).join('')}</div>
  ${jzs.length?`<div class="sec" style="margin-top:36px"><h2>教甄歷屆</h2><span class="small mute">臺北市國中聯合甄選</span></div><div class="sgrid">${jzs.map(s=>scard('教甄',s,'jz')).join('')}</div>`:''}
- <div class="homeduo"><div class="card" id="dq"></div><div class="hside">${quoteCard()}${vqCard()}</div></div>
+ <div class="homeduo"><div class="card" id="dq"></div><div class="hside">${treeCard()}${quoteCard()}${vqCard()}</div></div>
  <p class="small mute" style="margin-top:16px"><a href="#self">想練自編模擬題、自訂組卷 →</a></p></div></main>`;
- quoteBind();vqNext();if(dq){const box=$('#dq');box.style.setProperty('--c',col(dq.subj));box.innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">每日一題</h2><span class="tag">${dq.src==='past'?esc(pname(dq))+' 第 '+esc(dq.no)+' 題':esc(dq.exam)+'｜'+esc(dq.subj)}</span></div><div id="dqb"></div>`;qBlock($('#dqb'),dq,{instant:true})}
+ quoteBind();treeBind();vqNext();if(dq){const box=$('#dq');box.style.setProperty('--c',col(dq.subj));box.innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">每日一題</h2><span class="tag">${dq.src==='past'?esc(pname(dq))+' 第 '+esc(dq.no)+' 題':esc(dq.exam)+'｜'+esc(dq.subj)}</span></div><div id="dqb"></div>`;qBlock($('#dqb'),dq,{instant:true})}
  $('#resume')&&($('#resume').onclick=()=>go('exam'));
  $$('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.s){if(b.dataset.go==='jj')V.jj.s=b.dataset.s;else V.jz.s=b.dataset.s}go(b.dataset.go)});
  $('[data-wrong]')&&($('[data-wrong]').onclick=()=>{V.wrong.tab='wrong';go('wrong')});
@@ -2621,7 +2644,7 @@ function passResult(a){if(!a.bys)return '';const sc={};let any=0;
  return `<p class="ps-1 small">${any===1?`${esc(s)} ${v} 分：${v>=60?'達平均線':v>=50?'未滿 60，要靠其他科拉平均':'未滿 50，四科只能有一科這樣'}。`:'四科都寫完才能判定及格。'}<a href="#stats">看及格預估</a></p>`}
 
 /* ---------- 維修公告・新版本提示（讀網站根目錄的 status.json） ---------- */
-const BUILD='90339f6cd6';
+const BUILD='ab8192e3c6';
 function maintInit(){if(!/^https?:/.test(location.protocol)||BUILD.startsWith('__'))return;
  let st=null,tk=null,timer=null,shown='';
  const bar=()=>$('#mtbar'),ov=()=>$('#mtov');
@@ -2791,6 +2814,32 @@ function fcList(){chClose();CH.fid=null;const w=fcWin();const ids=Object.keys(FR
  w.querySelectorAll('[data-fc]').forEach(b=>b.onclick=()=>fcChat(b.dataset.fc));w.querySelectorAll('a[href="#friends"]').forEach(a=>a.onclick=()=>fcHide(true))}
 function fcChat(fid){const w=fcWin();w.innerHTML='<button class="fcx2 sm ghost" aria-label="收起聊天">✕</button><div class="chat" id="fcc"></div>';w.querySelector('.fcx2').onclick=()=>fcHide();openChat(fid,$('#fcc'))}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&FC.open&&$('#fcw')&&$('#fcw').contains(document.activeElement))fcHide()});
+
+/* ---------- 我的小樹 ---------- */
+const TREE=[[0,'一顆種子'],[15,'冒出新芽'],[50,'小幼苗'],[120,'小樹'],[250,'茁壯的樹'],[450,'大樹'],[750,'開花了'],[1200,'結滿果實'],[2000,'千年神木']];
+function treePts(){let q=0,c=0,s=0;for(const k in S.prog){const p=S.prog[k];q+=p.n||0;c+=p.c||0}const L=S.settings.log||{};for(const d in L)s+=L[d].s||0;return {q,c,s,pts:q+c+s*5}}
+function treeLv(pts){let i=0;while(i<TREE.length-1&&pts>=TREE[i+1][0])i++;const nx=TREE[i+1];return {i,name:TREE[i][1],next:nx,frac:nx?(pts-TREE[i][0])/(nx[0]-TREE[i][0]):1}}
+function treeSVG(lv){const g=Math.min(1,(lv.i+lv.frac)/(TREE.length-1));let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+ let o='<ellipse cx="100" cy="186" rx="70" ry="10" fill="#8b6a46" opacity=".35"/><path d="M38 186q62-14 124 0" stroke="#7a5a3a" stroke-width="3" fill="none" opacity=".5"/>';
+ if(lv.i===0)return o+'<ellipse cx="100" cy="180" rx="9" ry="6" fill="#8a5a2b"/><path d="M100 175q2-5 0-8" stroke="#6fbf5a" stroke-width="2" fill="none" opacity="'+(.2+lv.frac*.8).toFixed(2)+'"/>';
+ if(lv.i===1){const h=14+lv.frac*16;return o+`<path d="M100 184V${184-h}" stroke="#5aa64a" stroke-width="3" stroke-linecap="round"/><path d="M100 ${184-h+4}q-14-2-16-12q12 0 16 10zM100 ${184-h+6}q14-2 16-12q-12 0-16 10z" fill="#7ccf62"/>`}
+ const h=30+g*76,w=4+g*14,top=184-h,cr=16+g*42;
+ o+=`<path d="M${100-w/2} 186Q${100-w/3} ${top+h*.5} ${100-w/5} ${top+8}L${100+w/5} ${top+8}Q${100+w/3} ${top+h*.5} ${100+w/2} 186Z" fill="#7a5233"/>`;
+ if(lv.i>=4)o+=`<path d="M100 ${top+h*.45}q-${cr*.5} -${cr*.3} -${cr*.7} -${cr*.6}M100 ${top+h*.35}q${cr*.5} -${cr*.25} ${cr*.7} -${cr*.55}" stroke="#7a5233" stroke-width="${2+g*4}" fill="none" stroke-linecap="round"/>`;
+ const n=lv.i>=3?7+lv.i:4,cy=top-cr*.15,cs=['#2f7d3a','#3f9a45','#56b04f','#6cc05a'];let blobs='';const pts=[];
+ for(let k=0;k<n;k++){const a=(k/n)*Math.PI*2+rnd()*.6,d=cr*(.35+rnd()*.25),x=100+Math.cos(a)*d*1.15,y=cy+Math.sin(a)*d*.8,rr=cr*(.38+rnd()*.25);pts.push([x,y,rr]);blobs+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="${cs[k%4]}"/>`}
+ blobs=`<circle cx="100" cy="${cy.toFixed(1)}" r="${(cr*.7).toFixed(1)}" fill="#2f7d3a"/>`+blobs;
+ if(lv.i>=6)for(let k=0;k<6+lv.i*2;k++){const a=rnd()*Math.PI*2,d=rnd()*cr*.8;blobs+=`<circle cx="${(100+Math.cos(a)*d).toFixed(1)}" cy="${(cy+Math.sin(a)*d*.75).toFixed(1)}" r="${(2+g*1.5).toFixed(1)}" fill="${lv.i>=7&&k%2?'#e8590c':'#ffb3c7'}"/>`}
+ if(lv.i>=8)o='<circle cx="100" cy="'+cy.toFixed(0)+'" r="'+(cr*1.25).toFixed(0)+'" fill="#ffd86b" opacity=".18"/>'+o;
+ return o+`<g class="tcan">${blobs}</g>`}
+function treeCard(){const t=treePts(),lv=treeLv(t.pts);const nx=lv.next;
+ return `<div class="card tree" id="tree"><div class="tree-v" aria-hidden="true"><svg viewBox="0 0 200 200">${treeSVG(lv)}</svg></div><div class="tree-t"><div class="small mute">我的小樹・第 ${lv.i+1} 階</div><h2 style="margin:2px 0 6px">${lv.name}</h2>
+ <div class="tbar" role="progressbar" aria-label="長到下一階段" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(lv.frac*100)}"><i style="width:${(lv.frac*100).toFixed(1)}%"></i></div>
+ <p class="small" style="margin:6px 0 0">${nx?`養分 <b>${t.pts}</b>，再 <b>${nx[0]-t.pts}</b> 就長成「${nx[1]}」`:`養分 <b>${t.pts}</b>，已經是最高階段了！`}</p>
+ <p class="small mute" style="margin:4px 0 0">寫一題 +1・答對 +1・讀完一節課本 +5</p></div></div>`}
+function treeBind(){const t=treePts(),lv=treeLv(t.pts);const k='texam-treelv'+(fbUser?'-'+fbUser.uid:'');const old=loadL(k);
+ if(old!=null&&lv.i>old){toast('🌱 你的小樹長大了：'+lv.name+'！');const v=$('#tree .tree-v');if(v)v.classList.add('grow')}
+ try{localStorage.setItem(k,JSON.stringify(lv.i))}catch(e){}}
 
 /* ---------- 番茄鐘（每一頁右下角） ---------- */
 const PK='texam-pomo';const PO=Object.assign({w:25,b:5,mode:'w',left:25*60,end:0,day:'',cnt:0,open:0},loadL(PK)||{});
@@ -3185,7 +3234,7 @@ V.exam=()=>{
  $('#app').innerHTML=`<main><div class="wrap"><div class="ehead"><div><span class="tag">${E.mode==='mock'?'模擬考':'練習'}</span><b>${esc(E.label)}</b></div>
  <div class="amsw" role="group" aria-label="看解析的方式"><button class="${E.mode==='practice'?'on':''}" data-am="practice" aria-pressed="${E.mode==='practice'}">每題看解析</button><button class="${E.mode==='mock'?'on':''}" data-am="mock" aria-pressed="${E.mode==='mock'}">寫完再看</button></div>
  <div class="row"><div class="timer"><span class="clock" id="clk"></span><span class="small mute" id="qclk"></span></div><button class="sm" id="tp"></button><button class="sm" id="tset">計時設定</button><button class="red" id="submit">交卷</button></div></div>
- <div class="exam" id="exw"><div><div class="card pausev" id="pz" hidden><h2>暫停中</h2><p class="mute">題目先遮起來了，休息一下再回來。</p><button class="pri" id="tr">繼續作答</button></div><div class="card" id="qc"></div></div><aside class="card"><div class="small mute" style="margin-bottom:8px" id="prog"></div><div class="nums" id="nums"></div>
+ <div class="exam" id="exw"><div><div class="card pausev" id="pz" hidden><h2>暫停中</h2><p class="mute">題目先遮起來了，休息一下再回來。</p><button class="pri" id="tr">繼續作答</button></div><div class="card" id="qc"></div></div><aside class="card"><div class="small mute" style="margin-bottom:8px" id="prog"></div><div class="nums" id="nums"></div><div class="nlegend small mute" aria-hidden="true"><span><i class="lg a"></i>已作答</span><span><i class="lg f">?</i>不確定</span><span><i class="lg cur"></i>目前這題</span></div>
  <p class="small mute" style="margin-top:12px">鍵盤：數字鍵或 A、B、C… 選答，← → 換題，F 標記，P 暫停</p></aside></div></div></main>`;
  $$('[data-am]').forEach(b=>b.onclick=()=>{const m=b.dataset.am;if(m===E.mode)return;E.rd=E.rd||{};
   if(m==='practice'){E.qids.forEach((id,i)=>{const q=QM.get(id),a=E.ans[i];if(q&&q.type==='mc'&&a!=null&&!E.rd[i]&&isOk(q,a)!==null){rec(q.id,isOk(q,a));E.rd[i]=1}});save('prog')}
