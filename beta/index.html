@@ -2218,6 +2218,93 @@ body.focus .nightnote,body.focus .h4-sky{display:none}
 :root[data-skin=lofi] .hero .nightnote,:root[data-skin=glass] .hero .nightnote{margin-bottom:16px}
 :root[data-skin] .hero .nightnote{margin-bottom:14px}
 
+/* ==== tools/mods\k_main.css ==== */
+/* 課本活化：小劇場、動手玩、學者對談、家具記憶線索 */
+.kb{margin:26px 0 0;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--paper) 92%,var(--c) 8%);overflow:hidden}
+.kb>summary{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;list-style:none;font-size:.98em}
+.kb>summary::-webkit-details-marker{display:none}
+.kb>summary::after{content:'收起';margin-left:auto;font-size:.8em;color:var(--mute)}
+.kb:not([open])>summary::after{content:'打開'}
+.kb-tag{display:inline-block;flex:none;font-size:.74em;letter-spacing:.06em;padding:2px 9px;border-radius:99px;background:var(--c);color:#fff;font-weight:700;margin-right:6px}
+.kb-story .kb-tag{background:#c9705a}.kb-sim .kb-tag{background:#3f8a6a}.kb-talk .kb-tag{background:#6b62b0}
+.kb-bd{padding:0 16px 16px}
+.kb-stage{border-radius:10px;overflow:hidden;margin:0 0 12px;background:light-dark(#f6efe2,#2a2620)}
+.kb-stage svg{display:block;width:100%;height:auto}
+.kb-lines{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.kb-ln{display:flex;gap:10px;align-items:flex-start}
+.kb-ln>div{flex:1;min-width:0}
+.kb-ln b{font-size:.8em;color:var(--mute);font-weight:600}
+.kb-ln p{margin:3px 0 0;padding:9px 13px;border-radius:4px 14px 14px 14px;background:var(--paper);border:1px solid var(--line);line-height:1.7;width:fit-content;max-width:100%}
+.kb-chat .kb-ln.rt{flex-direction:row-reverse}
+.kb-chat .kb-ln.rt>div{text-align:right}
+.kb-chat .kb-ln.rt p{margin-left:auto;text-align:left;border-radius:14px 4px 14px 14px}
+.kb-ln.in{animation:kbIn .35s ease-out}
+@keyframes kbIn{from{opacity:0;transform:translateY(6px)}}
+.kb-av{flex:none;display:inline-flex}
+.kb-av svg{display:block}
+.kb-ph{display:inline-grid;place-items:center;border-radius:12px;background:var(--line);font-weight:700}.kb-ph.r{border-radius:50%}
+.kb-ctl{margin-top:12px;align-items:center;gap:8px}
+.kb-keys{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.kb-keys span{padding:1px 9px;border-radius:99px;border:1px solid var(--line);background:var(--paper)}
+.kb-say{margin-top:10px;min-height:1.5em;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;line-height:1.7}
+.kb-say:empty{display:none}
+.kb-say>span:not(.kb-av){flex:1 1 220px}
+.kb-say b{flex:1 1 100%}
+.kb-say .ok{color:var(--ok)}.kb-say .bad{color:var(--red)}
+.kb-pick,.kb-opts{gap:8px;flex-wrap:wrap;margin:8px 0}
+.kb-pick .on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.kb-q p{margin:4px 0 0;font-size:1.05em}
+/* 倒水 */
+.kb-water{display:block;width:min(100%,360px);margin:6px auto}
+.kw-glass path{fill:light-dark(#ffffffaa,#ffffff14);stroke:var(--mute);stroke-width:2.4}
+.kw-a,.kw-b{fill:#f0a868;transform-box:fill-box;transform-origin:50% 100%;transition:transform .7s ease-in-out}
+.kw-b{transform:scaleY(0)}
+.kb-water.pour .kw-a{transform:scaleY(0)}.kb-water.pour .kw-b{transform:scaleY(1)}
+.kw-arc{fill:none;stroke:#f0a868;stroke-width:4;stroke-linecap:round;stroke-dasharray:110;stroke-dashoffset:110;opacity:0}
+.kb-water.pour .kw-arc{animation:kwArc .7s ease-in-out}
+@keyframes kwArc{30%{opacity:1}70%{stroke-dashoffset:0;opacity:1}to{stroke-dashoffset:0;opacity:0}}
+/* 近側發展區 */
+.kb-zbar{position:relative;height:22px;border-radius:99px;overflow:hidden;display:flex;margin:10px 0 4px;--a:40%;--b:70%}
+.kb-zbar i{display:block;height:100%;transition:width .4s}
+.kb-zbar .z1{width:var(--a);background:#a5cf9b}.kb-zbar .z2{width:calc(var(--b) - var(--a));background:#f3cd6e}.kb-zbar .z3{flex:1;background:#e8a29a}
+.kb-zme{position:absolute;top:2px;width:10%;height:18px;border-radius:99px;border:3px solid var(--ink);box-sizing:border-box;transition:left .2s}
+.kb-zlab{display:flex;justify-content:space-between;color:var(--mute)}
+.kb-zrow{display:flex;align-items:center;gap:10px;margin:10px 0}.kb-zrow input{flex:1}
+/* 流體晶體 */
+.kb-gf{display:block;width:100%;max-width:460px;margin:6px auto}
+.kb-gf path{fill:none;stroke-width:3.4;stroke-linecap:round}
+.kb-gf .ax{stroke:var(--mute);stroke-width:1.6}.kb-gf .fl{stroke:#d9785f}.kb-gf .cr{stroke:#4f8fc0}
+.kb-gf .kb-age{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:4 4}
+.kb-gf text{fill:var(--mute);font-size:11px}
+.kb-lg{gap:14px;justify-content:center}.kb-lg .fl{color:#d9785f}.kb-lg .cr{color:#4f8fc0}
+/* 家具記憶線索 */
+.kb-mem{margin:26px 0 0;display:grid;gap:10px}
+.kb-mf{display:flex;gap:14px;align-items:center;padding:12px 16px;border-radius:14px;border:1px dashed var(--line);background:var(--paper)}
+.kb-mf.lock .kb-mic{filter:grayscale(1);opacity:.5}
+.kb-mf p{margin:4px 0 0;line-height:1.7}
+.kb-mf .kb-tag{background:#b07a3a}
+.kb-mic{flex:none}
+/* 知識家園小卡 */
+[data-kf]{cursor:pointer;outline:none}[data-kf]:focus-visible{outline:2px solid var(--c)}
+.kb-pop{position:absolute;z-index:20;width:min(280px,86%);padding:12px 14px;border-radius:14px;background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 30px -10px rgba(0,0,0,.35);line-height:1.65}
+.kb-pop p{margin:6px 0 10px}.kb-pop .kb-tag{background:#b07a3a}
+.kb-x{position:absolute;top:4px;right:6px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--mute);padding:2px 6px;min-height:0}
+@media (prefers-reduced-motion:reduce){.kw-a,.kw-b,.kb-zbar i,.kb-zme{transition:none}.kb-ln.in,.kb-water.pour .kw-arc{animation:none}}
+.kb>summary b{flex:1;min-width:0}
+.kb>summary::after{white-space:nowrap;flex:none}
+.kb-bd label.small:has(input[type=checkbox]){display:inline-flex;align-items:center;gap:6px}
+.kb-bd label.small input[type=checkbox]{margin:0;flex:none}
+/* 名詞串聯 */
+.kt{border-bottom:1.5px dashed color-mix(in srgb,var(--c) 70%,transparent);cursor:help;border-radius:2px}
+.kt:hover,.kt:focus-visible{background:color-mix(in srgb,var(--c) 14%,transparent);outline:none}
+.kt-pop{position:absolute;z-index:60;width:min(320px,calc(100vw - 16px));padding:12px 14px;border-radius:14px;background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 32px -10px rgba(0,0,0,.4);line-height:1.7;font-size:15px}
+.kt-pop p{margin:4px 0 10px}
+.kt-ft{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kt-back{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 14px}
+.kt-flash{animation:ktFl 2.4s ease-out}
+@keyframes ktFl{0%,40%{background:color-mix(in srgb,#f3cd6e 55%,transparent)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){.kt-flash{animation:none;background:color-mix(in srgb,#f3cd6e 40%,transparent)}}
+
 /* ==== tools/mods\l_law.css ==== */
 .l-wrap{max-width:900px}
 .l-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0}
@@ -2335,6 +2422,9 @@ body.focus .nightnote,body.focus .h4-sky{display:none}
 body.focus .bk-lcol{display:none!important}
 .bk-side body.focus .bk-stage{grid-template-columns:minmax(0,820px)!important;justify-content:center}
 .bk-side body.focus .bk-stage>#spread{grid-column:1!important}
+/* 標成已讀／夾書籤／收起筆記 同一排不換行 */
+.bk-rail .rail-x:has(.nf-r){flex-wrap:nowrap;gap:6px}
+.bk-rail .rail-x:has(.nf-r) .sm{padding-inline:10px;white-space:nowrap}
 
 /* ==== tools/mods\s_retrofix.css ==== */
 /* 復古報紙風：登入按鈕和其他風格一樣放最右邊，圖示按鈕往左排（--acw 由 JS 量登入按鈕寬度） */
@@ -5448,7 +5538,7 @@ const h3Grass=(w,y0,st,seed)=>{let s=seed,d=`M-8 ${y0+40}V${y0}`;const r=()=>(s=
 /* 把一個房間擺出來的家具畫到版位上。回傳 {flat:地毯, wall:牆上＋小物, back:大型, front:中型} */
 function h3Put(room,sh){const P=h3Placed(room),SL=H3_SLOT[room],SC=room==='yard'?H3_SCLY:H3_SCL;
  const one=(f,k,i)=>{const p=SL[k][i],s=SC[k];if(!p)return'';const x=+(p[0]-32*s).toFixed(1),y=+(k==='W'?p[1]-32*s:k==='R'?p[1]-48*s:p[1]-59*s).toFixed(1);
-  return (k==='L'||k==='M'?`<ellipse cx="${p[0]}" cy="${p[1]+1}" rx="${(24*s).toFixed(1)}" ry="${(3.4*s).toFixed(1)}" fill="${sh}" opacity=".2"/>`:'')+`<g><title>${esc(f.n)}</title>${h3FurnG(f,x,y,s,h3Fresh.has(f.id)?'h3-pop':'')}</g>`};
+  return (k==='L'||k==='M'?`<ellipse cx="${p[0]}" cy="${p[1]+1}" rx="${(24*s).toFixed(1)}" ry="${(3.4*s).toFixed(1)}" fill="${sh}" opacity=".2"/>`:'')+`<g data-kf="${f.id}" tabindex="0" role="button" aria-label="${esc(f.n)}：看記憶線索"><title>${esc(f.n)}</title>${h3FurnG(f,x,y,s,h3Fresh.has(f.id)?'h3-pop':'')}</g>`};
  const grp=k=>P[k].map((f,i)=>one(f,k,i)).join('');return {flat:grp('R'),wall:grp('W')+grp('S'),back:grp('L'),front:grp('M'),P}}
 /* 室內四個房間的紙舞台佈景參數 */
 const H3_RM={study:{wall:'#fbf0d8',dot:'#efdcb8',wain:'#ecce9f',wl:'#d3a976',floor:'#e0b383',fl:'#c79763',trim:'#b98356',trim2:'#a9754d',led:'#c9925f',win:'sq',cur:'#f6b9c1',mat:'#e28b73',mat2:'#eda28d',val:'#cfa772',val2:'#b98c58'},
@@ -5531,7 +5621,7 @@ function h3Yard(T,tod){const lv=treeLv(h3Dbg('pts')!=null?h3Dbg('pts'):treePts()
  if(nt)o+=h3Hang(668,30,C(`<path d="M672 34A20 20 0 1 0 680 66A16 16 0 1 1 672 34Z" fill="#fff5cf"/>`,4.4,.6),-1)+[[60,46],[214,70],[420,34],[548,58]].map((p,k)=>h3Hang(p[0],p[1]-7,C(`<path d="M${p[0]} ${p[1]-8}l2.4 5.6l5.6 2.4l-5.6 2.4l-2.4 5.6l-2.4 -5.6l-5.6 -2.4l5.6 -2.4z" fill="#fff1b0"/>`,3,.4),-k*1.3,k%2?'h3-hang2':'')).join('')+`<g fill="#fff8dc">${[[120,26],[150,96],[330,74],[380,20],[500,92],[700,116],[20,96],[250,128]].map((p,k)=>`<circle class="h3-tw" style="animation-delay:${(k%5)*.6}s" cx="${p[0]}" cy="${p[1]}" r="1.3"/>`).join('')}</g>`+h3Val(720,9,36)+`<rect width="720" height="14" fill="#35438a" opacity=".5" style="mix-blend-mode:multiply"/><rect x="630" y="249" width="22" height="16" rx="1" fill="#ffe7a3" opacity=".9"/><circle cx="641" cy="257" r="22" fill="#ffe7a3" opacity=".2"/><g fill="#fff3a8">${[[176,300],[250,352],[60,340],[600,380],[330,392]].map((p,k)=>`<circle class="h3-tw" style="animation-delay:${k*.8}s" cx="${p[0]}" cy="${p[1]}" r="1.8"/>`).join('')}</g>`;
  return o+`</svg>`}
 /* 只畫某一類、某一段版位（庭院的展示台要分層疊） */
-function h3PutK(put,room,k,a,b){const SL=H3_SLOT[room],SC=room==='yard'?H3_SCLY:H3_SCL,s=SC[k];return put.P[k].map((f,i)=>{if(i<a||i>=b)return'';const p=SL[k][i],x=+(p[0]-32*s).toFixed(1),y=+(k==='W'?p[1]-32*s:p[1]-59*s).toFixed(1);return `<g><title>${esc(f.n)}</title>${h3FurnG(f,x,y,s,h3Fresh.has(f.id)?'h3-pop':'')}</g>`}).join('')}
+function h3PutK(put,room,k,a,b){const SL=H3_SLOT[room],SC=room==='yard'?H3_SCLY:H3_SCL,s=SC[k];return put.P[k].map((f,i)=>{if(i<a||i>=b)return'';const p=SL[k][i],x=+(p[0]-32*s).toFixed(1),y=+(k==='W'?p[1]-32*s:p[1]-59*s).toFixed(1);return `<g data-kf="${f.id}" tabindex="0" role="button" aria-label="${esc(f.n)}：看記憶線索"><title>${esc(f.n)}</title>${h3FurnG(f,x,y,s,h3Fresh.has(f.id)?'h3-pop':'')}</g>`}).join('')}
 function h3Scene(room){room=H3_RN[room]?room:h3Room;const tod=h3Tod(),T=H3_TOD[tod];if(room==='yard')return h3Yard(T,tod);
  const g=h3Guest(),here=g&&h3GuestRoom(g)===room,sc=here&&H3_SCH.find(c=>c.id===g.id);return h3Indoor(room,T,tod,here?g:null,sc,here?h3Act(g):'')}
 function h3Thumb(lv){if(h3Dbg('pts')!=null)lv=treeLv(h3Dbg('pts'));const g=h3Guest(),n=H3_FURN.filter(f=>(h3H().deco[f.id]||{}).on).length,tod=h3Tod(),T=H3_TOD[tod],nt=tod==='night';
@@ -5722,6 +5812,342 @@ function h4Paint(){const hero=$('#app .hero');if(!hero)return;
 {const _vh=V.home;V.home=function(){const r=_vh.apply(this,arguments);try{h4Paint()}catch(e){}return r}}
 MODINIT.push(()=>{setInterval(()=>{if(location.hash===''||location.hash==='#home')h4Paint()},60000);
  new MutationObserver(()=>{try{h4Paint()}catch(e){}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-skin']})});
+
+/* ==== tools/mods\k_1data.js ==== */
+/* 課本活化：每一節的小劇場(story)、學者對談(talk)、互動小實驗(sim)、家具記憶線索(mem)。試做：發展心理學第二章 */
+const K_NAME={lin:'林老師',yu:'小宇',kai:'阿凱',qing:'小晴',piaget:'皮亞傑',vygotsky:'維高斯基',elkind:'艾爾金',gardner:'加德納',sternberg:'史坦柏格',cattell:'卡泰爾'};
+const KB={
+'dev-2-1':{
+ story:{bg:'class',t:'阿凱的妹妹說果汁變多了',lines:[
+  ['kai','happy','老師，我妹五歲，我把她的果汁倒進細細高高的杯子，她就說變多了，超好騙！'],
+  ['lin','talk','她還在前運思期，只看「高度」一個面向，還沒有保留概念。'],
+  ['lin','happy','等她七歲左右進入具體運思期，就會知道只是換杯子，量沒有變。'],
+  ['qing','think','那我們國二是哪一期？'],
+  ['lin','talk','形式運思期。來考你們：如果人類只有八根手指，數學會變成怎樣？'],
+  ['yu','think','可能會用八進位……先假設，再一步一步推推看。'],
+  ['lin','happy','對！能想「還不存在的可能」，再有系統地推論，就是假設演繹推理。']],
+  keys:['前運思期','保留概念','具體運思期','形式運思期','假設演繹推理']},
+ sim:'water',
+ talk:{t:'皮亞傑自己來說',lines:[
+  ['piaget','我觀察過自己三個孩子長大。小孩不是小大人，他們想事情的方式不一樣。'],
+  ['piaget','小孩看到會飛的都叫「鳥」，這是同化：用舊的基模理解新東西。'],
+  ['piaget','後來發現飛機不是鳥，只好修改基模，這是調適。'],
+  ['piaget','同化和調適來回拉扯，最後達到平衡，認知就往前走一步。孩子是主動建構知識的人。']]},
+ mem:'積木從寬盤倒進高塔，數量不變＝保留概念；天平兩邊平衡＝同化和調適達到平衡。'},
+'dev-2-2':{
+ story:{bg:'hall',t:'走廊上的三個煩惱',lines:[
+  ['qing','worry','我瀏海剪壞了，等一下進教室，大家一定都盯著我看……'],
+  ['yu','talk','其實大家都在想自己的事啦。'],
+  ['kai','happy','我昨天偷騎我哥的機車，技術那麼好，才不會出事。'],
+  ['lin','worry','阿凱，每個出事的人，事前都覺得自己不會出事喔。'],
+  ['yu','worry','我媽每次都不敲門就進我房間，超沒禮貌！'],
+  ['qing','think','可是你上次也沒問，就拿你爸的手機去玩……'],
+  ['lin','talk','你們三個剛好示範了艾爾金說的青少年自我中心：想像觀眾、個人神話、明顯偽善。']],
+  keys:['想像觀眾','個人神話','明顯偽善']},
+ sim:'sort',
+ talk:{t:'艾爾金自己來說',lines:[
+  ['elkind','青少年剛學會抽象思考，開始會想「別人在想什麼」。'],
+  ['elkind','可是還分不清「別人在意的」和「自己在意的」，就以為大家都在注意自己，這是想像觀眾。'],
+  ['elkind','覺得自己獨一無二、沒人懂、危險不會找上自己，這是個人神話。'],
+  ['elkind','輔導時先同理感受，再用具體證據和同儕經驗慢慢校正；觀點取替能力變好，自我中心就會減弱。']]},
+ mem:'坐上長凳就覺得全場都在看你？台下的觀眾其實是想像出來的。'},
+'dev-2-3':{
+ story:{bg:'class',t:'小晴當了一次鷹架',lines:[
+  ['yu','worry','這題配方法我完全不會……'],
+  ['qing','talk','先不要算。你看前兩項 x²＋6x，像不像完全平方式少了一塊？'],
+  ['yu','think','少了一塊……啊，補一個 9！'],
+  ['qing','happy','對！下一題你自己來，我只看不講。'],
+  ['lin','happy','小晴剛剛做的就是鷹架：先給提示，等小宇會了就慢慢撤掉。'],
+  ['lin','talk','小宇自己做不到、有人幫就做得到的那一段，就是近側發展區。']],
+  keys:['鷹架','近側發展區','撤除協助','同儕互動']},
+ sim:'zpd',
+ talk:{t:'皮亞傑和維高斯基吵起來了',lines:[
+  ['piaget','孩子像小科學家，自己動手探索、主動建構。發展到了，學習才跟得上。'],
+  ['vygotsky','可是孩子不是一個人長大的。知識先發生在人和人之間，再內化到自己心裡。'],
+  ['piaget','小孩自言自語是自我中心語言，長大就會消失。'],
+  ['vygotsky','我認為那是私語：孩子在用語言指揮自己思考，之後會內化成內在語言。'],
+  ['vygotsky','所以教學應該走在發展前面一點點，落在近側發展區裡。'],
+  ['piaget','發展先於學習，還是學習引導發展……這題考試很愛考。']]},
+ mem:'一層一層往上爬，爬上去就拆掉下面那層＝鷹架要逐步撤除。'},
+'dev-2-4':{
+ story:{bg:'yard',t:'放學後，誰比較聰明？',lines:[
+  ['kai','happy','我國文很爛，可是投籃、運球一學就會。'],
+  ['yu','think','我很清楚自己喜歡什麼，也知道晚上讀書最有效。'],
+  ['qing','talk','我對人比較敏感，班上有人吵架，我都能讓他們和好。'],
+  ['lin','happy','照加德納的說法，你們是肢體動覺、內省、人際智慧，沒有誰比較笨。'],
+  ['lin','talk','照史坦柏格的說法，小晴化解衝突、巧妙應對，是實用智力，也叫情境智力。']],
+  keys:['多元智慧','肢體動覺','內省智慧','人際智慧','實用智力']},
+ sim:'gf',
+ talk:{t:'三位智力學者同台',lines:[
+  ['gardner','智力不只一種。我列了八種：語文、邏輯數學、空間、音樂、肢體動覺、人際、內省、自然觀察。'],
+  ['sternberg','我分成三元：分析、創意、實用。很會考試，只是分析性智力強。'],
+  ['cattell','我分成流體和晶體。解沒看過的新問題靠流體，累積下來的知識和語文是晶體。'],
+  ['gardner','題目寫「清楚了解自己的喜好與能力」，就是內省智慧。'],
+  ['sternberg','寫「把不相干的東西連起來」是創意智力；「入境隨俗、巧妙應對」是實用智力。']]},
+ mem:'八種顏料＝八種智慧；調色盤上沒有「最好的顏色」。'}
+};
+
+/* ==== tools/mods\k_2art.js ==== */
+/* ===== 課本活化：紙藝風美術（故事角色 K_PPL／kPerson、學者圓形頭像 K_SCH／kScholar、故事小劇場橫幅 kStage）。純函式回傳 SVG 字串，不碰 DOM；沿用 h3Cut／H3G0 的剪紙四層 ===== */
+const [K_PPL,K_SCH,K_BG]=(()=>{
+const INK='#4a3a38',N='#4d4759',I='#fffaf0',C='#fbf0d9',R='#dd8670',Y='#f3cd6e',B='#97c2e3',G='#8dba95',P='#f0a8b0',E='#9a6642',W='#e6bd8c';
+const mir=s=>`<g transform="matrix(-1 0 0 1 64 0)">${s}</g>`;
+const L=(d,c,w)=>`<path d="${d}" stroke="${c||INK}" stroke-opacity="1" stroke-width="${w||1.5}"/>`;
+const ln=(d,c,w)=>`<path d="${d}" stroke-width="${w}"/><path d="${d}" stroke="${c}" stroke-opacity="1" stroke-width="${(w-2.4).toFixed(1)}"/>`;
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c||INK}" stroke="none"/>`;
+const hand=(x,y,sk)=>`<circle cx="${x}" cy="${y}" r="3.5" fill="${sk}"/>`;
+/* 手臂（觀者右側；左側用 mir 翻）：[袖子路徑, 手x, 手y] */
+const ARM={up:['M46 61Q57.5 67 55.5 52.5',55.5,48.5],chin:['M46.5 62Q56 78 42.5 53',41,49.2],cheer:['M46 60Q54.5 57 57 44.5',57.5,40.5],
+ chest:['M47 62Q52.5 75 38.5 68',35.5,66.5],cheek:['M47 62Q59 65 50.5 47.5',48,43],head:['M46 60Q62 53 53 31',50.5,26.5],wave:['M46.5 62Q55 69 52 58.5',51.6,54.5],hold:['M47 62Q51 73 42 71',39.5,70]};
+const arm=(k,c,sk,ex)=>{const a=ARM[k];return ln(a[0],c,8.6)+hand(a[1],a[2],sk)+(ex||'')};
+const finger=sk=>ln('M55.8 46.5V41.2',sk,4.4);
+const TOR='M12 80Q11.5 58.5 23.5 54L28 52H36L40.5 54Q52.5 58.5 52 80Z';
+const HD=s=>`<g transform="translate(0 4.5)">${s}</g>`;
+const neck=sk=>`<path d="M28 40H36V52.5Q36 56.4 32 56.4Q28 56.4 28 52.5Z" fill="${sk}"/>`;
+const head=sk=>`<circle cx="18" cy="30.5" r="2.8" fill="${sk}"/><circle cx="46" cy="30.5" r="2.8" fill="${sk}"/><ellipse cx="32" cy="28" rx="14" ry="13.5" fill="${sk}"/>`;
+const blush=o=>`<g stroke="none" fill="#ee8f8f" fill-opacity="${o}"><ellipse cx="22.6" cy="34" rx="2.9" ry="1.9"/><ellipse cx="41.4" cy="34" rx="2.9" ry="1.9"/></g>`;
+const sweat=`<path d="M48.6 14.5Q52.2 19.8 48.6 21.6Q45 19.8 48.6 14.5Z" fill="#a6d4ec"/>`;
+const dots=`<circle cx="11.5" cy="17" r="1.7" fill="${I}"/><circle cx="7.5" cy="10.5" r="2.7" fill="${I}"/>`;
+const spark=(x,y,s)=>`<path d="M${x} ${y-s}Q${x} ${y} ${x+s} ${y}Q${x} ${y} ${x} ${y+s}Q${x} ${y} ${x-s} ${y}Q${x} ${y} ${x} ${y-s}Z" fill="${Y}"/>`;
+/* 臉：o.y 下移量、o.brow 眉色（0 不畫）、o.shy 害羞版（小嘴）、o.grin 大嘴版、o.nomouth */
+const face=(p,o)=>{o=o||{};const bc=o.brow===0?null:(o.brow||INK),bw=o.bw||1.5;let ey,br='',mo;
+ if(p==='happy'){ey=L('M23.2 30.2Q26 26.8 28.8 30.2',INK,1.7)+L('M35.2 30.2Q38 26.8 40.8 30.2',INK,1.7);
+  if(bc)br=L('M23.4 24.4Q26 22.8 28.6 24.2',bc,bw)+L('M35.4 24.2Q38 22.8 40.6 24.4',bc,bw);
+  mo=o.shy?L('M28.8 35.2Q32 38.4 35.2 35.2',INK,1.6):`<path d="M27 33.8Q32 35.2 37 33.8Q36.6 ${o.grin?40.6:39.8} 32 ${o.grin?40.6:39.8}Q27.4 ${o.grin?40.6:39.8} 27 33.8Z" fill="#c8605c" stroke-width="1"/><path d="M29.6 38.6Q32 36.8 34.4 38.6Q32 39.9 29.6 38.6Z" fill="#f4a9a4" stroke="none"/>`}
+ else if(p==='think'){ey=dot(27.2,28.8,1.75)+dot(39.2,28.8,1.75)+dot(27.8,28.2,.55,'#fff')+dot(39.8,28.2,.55,'#fff');
+  if(bc)br=L('M23.4 25.2H28.4',bc,bw)+L('M35.4 23Q38 21.4 40.6 23.2',bc,bw);
+  mo=L('M30.4 36.6Q32.6 35.2 35 36.8',INK,1.6)}
+ else if(p==='worry'){ey=dot(26,30.2,1.7)+dot(38,30.2,1.7)+dot(26.5,29.6,.55,'#fff')+dot(38.5,29.6,.55,'#fff');
+  if(bc)br=L('M23 26.4L28.6 23.6',bc,bw)+L('M35.4 23.6L41 26.4',bc,bw);
+  mo=o.grin?`<path d="M28.6 36.4Q30.2 34.4 32 35.8Q33.8 34.4 35.4 36.4Q34.6 39.6 32 39.4Q29.4 39.6 28.6 36.4Z" fill="#c8605c" stroke-width="1"/>`:L('M28.4 37Q30.2 34.8 32 36.4Q33.8 38 35.6 35.8',INK,1.6)}
+ else{ey=dot(26,29.6,1.8)+dot(38,29.6,1.8)+dot(26.6,29,.6,'#fff')+dot(38.6,29,.6,'#fff');
+  if(bc)br=L('M23.6 25Q26 23.7 28.4 24.6',bc,bw)+L('M35.6 24.6Q38 23.7 40.4 25',bc,bw);
+  mo=o.shy?`<ellipse cx="32" cy="36.6" rx="1.9" ry="1.6" fill="#c8605c" stroke-width="1"/>`:`<path d="M28.8 34.6Q32 33.4 35.2 34.6Q${o.grin?35.4:34.8} ${o.grin?40:39} 32 ${o.grin?40:39}Q${o.grin?28.6:29.2} ${o.grin?40:39} 28.8 34.6Z" fill="#c8605c" stroke-width="1"/>`+(o.grin?`<path d="M29.4 34.9Q32 34 34.6 34.9L34.4 36.2H29.6Z" fill="#fff" stroke="none"/>`:'')}
+ if(o.nomouth)mo='';
+ return `<g${o.y?` transform="translate(0 ${o.y})"`:''}>${blush(p==='happy'?.62:p==='worry'?.25:.4)}${br}${ey}${mo}</g>`};
+const fx=p=>p==='think'?dots:p==='worry'?sweat:p==='happy'?spark(9,15,3.4)+spark(55.5,9.5,2.4):'';
+const book=(x,y,w,h,rot,c,mark)=>`<g transform="rotate(${rot} ${x+w/2} ${y+h/2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.8" fill="${c}"/><rect x="${x+w-3.2}" y="${y+1}" width="2.4" height="${h-2}" fill="${I}" stroke="none"/><path d="M${x+2.6} ${y}V${y+h}" stroke-opacity=".4"/>${mark||`<rect x="${x+5}" y="${y+4}" width="${w-11.5}" height="4.6" rx="1" fill="${I}" stroke-width=".9"/>`}</g>`;
+const pad=(x,y,rot,mark)=>`<g transform="rotate(${rot} ${x+7.5} ${y+9.5})"><rect x="${x}" y="${y}" width="15" height="19" rx="1.6" fill="${Y}"/><rect x="${x+1.8}" y="${y+3.8}" width="11.4" height="13.4" rx=".8" fill="${I}" stroke="none"/>${mark||`<path d="M${x+3.6} ${y+7.5}H${x+11.4}M${x+3.6} ${y+10.5}H${x+11.4}M${x+3.6} ${y+13.5}H${x+8.8}" stroke-opacity=".4" stroke-width=".9"/>`}<path d="M${x+3} ${y-.8}V${y+2.2}M${x+6} ${y-.8}V${y+2.2}M${x+9} ${y-.8}V${y+2.2}M${x+12} ${y-.8}V${y+2.2}" stroke="${N}" stroke-opacity="1" stroke-width="1.1"/></g>`;
+const pencil=(x1,y1,x2,y2)=>ln(`M${x1} ${y1}L${x2} ${y2}`,'#f0a868',3.6)+`<circle cx="${x2}" cy="${y2}" r="1.5" fill="${P}" stroke-width=".8"/>`;
+
+/* ---- 林老師：短髮、眼鏡、針織外套 ---- */
+const lin=p=>{const sk='#fbe0c8',h='#7a5443',cd='#8dba95';
+ const back=`<path d="M16.2 31Q13 9 32 8.6Q51 9 47.8 31L49 39.5Q46 44 42.5 40H21.5Q18 44 15 39.5Z" fill="${h}"/>`;
+ const tor=`<path d="${TOR}" fill="${cd}"/><path d="M26 52.8L32 68.5L38 52.8Q32 50.4 26 52.8Z" fill="${C}"/><path d="M26 52.8L30.6 70.5L32 68.5L33.4 70.5L38 52.8" stroke-opacity=".8"/><path d="M32 69V80" stroke-opacity=".7"/>${dot(34.2,73.5,1.1,E)}<path d="M15.5 70V74M19 66.5V70.5M45 66.5V70.5M48.5 70V74M22.5 72V76M41.5 72V76" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/>`;
+ const hair=`<path d="M17.2 31.5Q14.5 10.5 32 10Q49.5 10.5 46.8 31.5Q46 22.5 39.5 18.5Q31 25 21.5 22.2Q18.4 25.5 17.2 31.5Z" fill="${h}"/><path d="M39.5 18.5Q36 15 31 14.5" stroke="#fff" stroke-opacity=".28"/>`;
+ const gl=`<g stroke="${N}" stroke-opacity="1" stroke-width="1.25"><rect x="21" y="25.6" width="10" height="8" rx="3.4" fill="#fff" fill-opacity=".32"/><rect x="33" y="25.6" width="10" height="8" rx="3.4" fill="#fff" fill-opacity=".32"/><path d="M31 29H33"/></g>`;
+ const A={talk:arm('up',cd,sk),think:mir(arm('chest',cd,sk))+arm('chin',cd,sk),
+  happy:arm('chest',cd,sk)+mir(arm('chest',cd,sk))+`<ellipse cx="32" cy="66.5" rx="4.6" ry="3.7" fill="${sk}"/><path d="M32 63.4V69.6" stroke-opacity=".35"/>`,
+  worry:arm('cheek',cd,sk)+mir(arm('chest',cd,sk))}[p];
+ return HD(back)+tor+neck(sk)+HD(head(sk)+hair+face(p,{brow:'#5f4033',y:.4})+gl)+A+fx(p)};
+
+/* ---- 小宇：安靜害羞、瀏海遮眼、常抱著書 ---- */
+const yu=p=>{const sk='#f8dcbd',h='#3f3b47',sh='#f8f5ec',vs='#6f86b3',bk='#9cc5df';
+ const tor=`<path d="${TOR}" fill="${sh}"/><path d="M16.5 80Q16.5 60.5 24.4 54.6L32 70L39.6 54.6Q47.5 60.5 47.5 80Z" fill="${vs}"/><path d="M26 52.8L29.4 59.6L32 55.6L34.6 59.6L38 52.8Q32 50.4 26 52.8Z" fill="${I}"/>`;
+ const hair=`<path d="M16.4 32Q12.8 9.6 32 9Q51.2 9.600 47.6 32Q46.6 28.8 45 30.6L42.6 26.4L39.8 31L36.8 26.6L33.8 31.2L30.8 26.600L27.8 31L24.8 26.4L21.6 30.8L19.2 27.8Q17.2 28.8 16.4 32Z" fill="${h}"/><path d="M24 14.5Q28 12 33 12.2" stroke="#fff" stroke-opacity=".22"/>`;
+ const o={brow:0,y:2.2,shy:1};let A,bkF='';
+ if(p==='talk'){bkF=book(13,57,17,21,-7,bk);A=bkF+mir(arm('hold',sh,sk))+arm('wave',sh,sk)}
+ else if(p==='think'){o.nomouth=1;A=book(20.5,42.4,23,17,3,bk)+hand(22.4,53.6,sk)+hand(43,54.2,sk)}
+ else if(p==='happy'){A=book(22.5,57,19,22,4,bk)+arm('hold',sh,sk)+mir(arm('hold',sh,sk))}
+ else{A=book(22.5,53,19,22,-3,bk)+`<path d="M24 58.6Q22.6 54.800 26.2 54.4Q29.2 54.6 29 58.2M35 58.2Q34.8 54.2 38 54Q41.4 54.4 40.4 58.4" fill="${sk}"/>`}
+ const pre=p==='think'?ln('M18 64Q13.5 60 20 55.5',sh,8.6)+ln('M46 64Q50.5 60 45 56',sh,8.6):p==='worry'?ln('M17.5 63Q15 57 22.5 57.5',sh,8.6)+ln('M46.5 63Q49 57 41.5 57.5',sh,8.6):'';
+ return tor+neck(sk)+HD(head(sk)+face(p,o)+hair)+pre+A+fx(p)};
+
+/* ---- 阿凱：活潑愛現、頭髮翹、運動外套 ---- */
+const kai=p=>{const sk='#f1c9a2',h='#5a4034',jk='#e8926c',jl='#f4b396';
+ const tor=`<path d="${TOR}" fill="${jk}"/><path d="M27.4 53L32 60.5L36.6 53Q32 51 27.4 53Z" fill="${I}"/><path d="M25 53.4L27.2 62L32 57.2L36.8 62L39 53.4L36.4 52L32 57.2L27.6 52Z" fill="${jl}"/><path d="M32 57.5V80" stroke-opacity=".75"/><rect x="30.9" y="60.5" width="2.2" height="4" rx=".9" fill="${S}" stroke-width=".8"/><path d="M14.6 68Q15.8 59.6 24 56.2M49.4 68Q48.2 59.6 40 56.2" stroke="#fff" stroke-opacity=".9" stroke-width="2"/>`;
+ const hair=`<path d="M17 31.5Q13.6 15.5 21.6 11.6L19.4 5.4L26.8 9.200L29.6 2.6L34.2 8.6L40.6 3.6L41 10.6Q50.6 15 47 31.5Q45.4 24.5 41.6 21L37.4 24.4L33 20.2L28.4 24.2L24 20.6Q19 24.6 17 31.5Z" fill="${h}"/>`;
+ const o={brow:h,bw:2.1,grin:1,y:.8};
+ const A={talk:arm('up',jk,sk,finger(sk)),
+  think:arm('head',jk,sk),happy:arm('cheer',jk,sk)+mir(arm('cheer',jk,sk)),
+  worry:arm('head',jk,sk)+mir(arm('head',jk,sk))}[p];
+ return tor+neck(sk)+HD(head(sk)+hair+face(p,o))+A+fx(p)};
+const S='#b9c2cf';
+
+/* ---- 小晴：馬尾、認真、拿筆記本 ---- */
+const qing=p=>{const sk='#fbe0c8',h='#4d3b33',sh='#f8f5ec',cl='#f0a8b0';
+ const back=`<path d="M43.5 14.5Q56.5 9.5 58.5 24Q59.8 35.5 53 43.5Q53.6 33 46.5 27.5Z" fill="${h}"/><path d="M42.2 11.2L47.4 15.2L42 18.6ZM47.4 15.2L52.4 11.6L52 18.6Z" fill="${R}"/>`;
+ const tor=`<path d="${TOR}" fill="${sh}"/><path d="M23.4 54L32 70L40.6 54L37.4 52.2L32 62L26.6 52.2Z" fill="${cl}"/><path d="M32 68.2L26.6 65.2V72ZM32 68.2L37.4 65.2V72Z" fill="${R}"/><circle cx="32" cy="68.4" r="1.7" fill="${R}"/>`;
+ const hair=`<path d="M17.2 32Q14.4 10.4 32 10Q49.6 10.4 46.8 32Q46.2 25.5 43.4 21.6Q37.6 19.2 32.6 23Q26.6 19.4 20.8 22.2Q18.2 26 17.2 32Z" fill="${h}"/><path d="M32.6 23Q32 17 33.2 11.5" stroke="#fff" stroke-opacity=".2"/><path d="M19 30.5Q18.2 35 19.6 39" stroke="${h}" stroke-opacity="1" stroke-width="2.2"/>`;
+ const o={brow:h,y:.6};let A;
+ if(p==='talk')A=pad(13.5,57.5,-8)+mir(arm('hold',sh,sk))+arm('up',sh,sk,finger(sk));
+ else if(p==='think')A=pad(13.5,57.5,-8)+mir(arm('hold',sh,sk))+pencil(48.8,54,42.4,46.6)+arm('wave',sh,sk).replace(/51\.6/,'50').replace(/54\.5/,'52.8');
+ else if(p==='happy')A=mir(arm('chest',sh,sk))+ln(ARM.cheer[0],sh,8.6)+pad(49,24.5,10,`<path d="M54 35.5L56.6 38.6L61 31.6" stroke="${R}" stroke-opacity="1" stroke-width="1.9"/>`)+hand(55.6,43.5,sk);
+ else A=pad(24.5,55,0)+arm('hold',sh,sk)+mir(arm('hold',sh,sk));
+ return HD(back)+tor+neck(sk)+HD(head(sk)+hair+face(p,o))+A+fx(p)};
+
+const mk=(name,role,f)=>({name,role,talk:f('talk'),think:f('think'),happy:f('happy'),worry:f('worry')});
+const PPL={lin:mk('林老師','國中導師',lin),yu:mk('小宇','國二・安靜害羞',yu),kai:mk('阿凱','國二・活潑愛現',kai),qing:mk('小晴','國二・認真',qing)};
+
+/* ===== 學者圓形頭像（64×64，卡通紙片，不是寫實肖像） ===== */
+const bust=(c,tie,sh)=>`<path d="M12 53Q13 44 24.5 42L29 40.5H35L39.5 42Q51 44 52 53A29 29 0 0 1 12 53Z" fill="${c}"/><path d="M27.2 41.4L32 51L36.8 41.4Q32 39.6 27.2 41.4Z" fill="${sh||I}"/>${tie?`<path d="M32 45L30.3 47.6L32 56.5L33.7 47.6Z" fill="${tie}"/>`:''}<path d="M27.2 41.4L29.4 53L32 50.4M36.8 41.4L34.6 53L32 50.4" stroke-opacity=".8"/>`;
+const sneck=sk=>`<path d="M29 36H35V42Q35 44.6 32 44.6Q29 44.600 29 42Z" fill="${sk}"/>`;
+const shead=(sk,rx)=>`<circle cx="${32-(rx||11)-.6}" cy="29.6" r="2.4" fill="${sk}"/><circle cx="${32+(rx||11)+.6}" cy="29.6" r="2.4" fill="${sk}"/><ellipse cx="32" cy="27.6" rx="${rx||11}" ry="11.4" fill="${sk}"/>`;
+const tufts=(c,a)=>a.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${q[2]}" fill="${c}"/><circle cx="${64-q[0]}" cy="${q[1]}" r="${q[2]}" fill="${c}"/>`).join('');
+const seye=(sm)=>sm?L('M25.4 29.6Q27.4 27.2 29.4 29.6',INK,1.4)+L('M34.6 29.6Q36.6 27.2 38.6 29.6',INK,1.4):dot(27.4,29.2,1.45)+dot(36.6,29.2,1.45)+dot(27.9,28.7,.45,'#fff')+dot(37.1,28.7,.45,'#fff');
+const sbrow=(c,w)=>L('M25 24.9Q27.4 23.800 29.6 24.6',c,w||1.5)+L('M34.4 24.6Q36.6 23.8 39 24.9',c,w||1.5);
+const sblush=`<g stroke="none" fill="#ee8f8f" fill-opacity=".36"><ellipse cx="24.4" cy="32.800" rx="2.3" ry="1.5"/><ellipse cx="39.6" cy="32.8" rx="2.3" ry="1.5"/></g>`;
+const smile=(y,w)=>L(`M${32-(w||3)} ${y}Q32 ${y+2.4} ${32+(w||3)} ${y}`,INK,1.4);
+const sgl=(oval)=>`<g stroke="${N}" stroke-opacity="1" stroke-width="1.15">${oval?`<ellipse cx="27.2" cy="29.2" rx="4.7" ry="3.9" fill="#fff" fill-opacity=".32"/><ellipse cx="36.8" cy="29.2" rx="4.7" ry="3.9" fill="#fff" fill-opacity=".32"/>`:`<circle cx="27.2" cy="29.2" r="4.3" fill="#fff" fill-opacity=".32"/><circle cx="36.8" cy="29.2" r="4.3" fill="#fff" fill-opacity=".32"/>`}<path d="M31.5 28.8Q32 28.2 32.5 28.8"/></g>`;
+const SCH={
+piaget:{bg:'#f7e3b5',art:tufts('#f3f0ea',[[20.4,24.6,3.6],[19.8,30.6,3.4],[21.4,35.4,2.6]])+bust('#dd8670',N)+sneck('#fbe0c8')+shead('#fbe0c8')+sblush+sbrow('#bdb7b0',1.9)+seye()+smile(34.4)+sgl()+`<path d="M34 7.4Q34.2 4.800 36.4 4"/><path d="M19 22.4Q15 7 33.5 7.2Q51.5 7.4 47 19.6Q40 16.4 32.500 17Q25 17.600 19 22.4Z" fill="${N}"/><path d="M24 12.5Q29 10 35 10.2" stroke="#fff" stroke-opacity=".25"/>`},
+vygotsky:{bg:'#dcd6ef',art:bust('#9d92c4',N)+sneck('#fbe0c8')+shead('#fbe0c8',10.4)+`<path d="M21 28.4Q18.600 13.6 32 14Q45.4 13.6 43 28.4Q42 21.6 37 19.2Q29 22.800 23.2 21Q21.6 24 21 28.4Z" fill="#3f3b47"/><path d="M37 19.2Q34 16.6 30 16.4" stroke="#fff" stroke-opacity=".22"/>`+sblush+sbrow('#3f3b47',1.7)+seye()+L('M29.6 34.8Q32 36 34.4 34.6',INK,1.4)+sgl()},
+elkind:{bg:'#d6e9f3',art:tufts('#cfcac4',[[20.6,25.2,3.2],[20.2,30.4,2.8]])+bust('#8fb0a0',0,'#fbf0d9')+sneck('#f8dcbd')+shead('#f8dcbd')+`<path d="M27 17.4Q30 16 33 16.6M34.5 16.8Q36.5 16.6 38 17.6" stroke="#cfcac4" stroke-opacity="1" stroke-width="1.5"/>`+sblush+sbrow('#bdb7b0',2)+seye(1)+`<path d="M21.2 30.600Q20 42.6 32 43.6Q44 42.6 42.800 30.6Q40.6 35.4 36.4 35Q32 33.2 27.600 35Q23.4 35.4 21.2 30.6Z" fill="#d6d1cb"/>`+smile(37.4,2.6)+`<path d="M26 40Q27.4 41.2 28.800 40M35.2 40Q36.6 41.2 38 40" stroke-opacity=".3"/>`},
+gardner:{bg:'#f8d9c9',art:tufts('#dedad5',[[19.4,24.4,3.6],[18.8,30,3]])+bust('#6f86b3',0,'#f8f5ec')+sneck('#fadcc2')+shead('#fadcc2',12)+`<path d="M19.6 26.6Q17.6 12.6 28.6 13Q32 11 36 13Q46.400 12.6 44.4 26.6Q43 20.6 38 19.4Q32 22 26.4 19.4Q21 20.8 19.6 26.6Z" fill="#dedad5"/><path d="M26 15.6Q29 14.4 32 15" stroke="#fff" stroke-opacity=".55"/>`+sblush+sbrow('#a8a29b',1.7)+seye()+smile(34.2,3.6)+sgl(1)},
+sternberg:{bg:'#d7ead3',art:tufts('#4d3b33',[[20.6,25.4,2.8]])+bust('#d8b262',R)+sneck('#f8dcbd')+shead('#f8dcbd')+`<path d="M20.6 27.6Q18.6 14 32 14.4Q45.4 14 43.4 27.6Q42.2 21.6 38 19.6Q32 18.200 26 19.6Q21.8 21.6 20.6 27.6Z" fill="#4d3b33"/>`+sblush+sbrow('#4d3b33',1.8)+seye()+`<path d="M21.2 30.6Q20.4 42 32 43Q43.6 42 42.800 30.600Q41 35.2 37.4 35.2Q34.6 33 32 34.4Q29.4 33 26.600 35.2Q23 35.2 21.2 30.6Z" fill="#5a463c"/><path d="M29.6 37.4Q32 39.2 34.4 37.4" stroke="#fff" stroke-opacity=".85" stroke-width="1.3"/>`+sgl()},
+cattell:{bg:'#efe1cc',art:bust('#b08a66',0)+`<path d="M25.4 43.6L32 56L38.600 43.6L41 53.5L32 60.6L23 53.5Z" fill="#d9b98a"/><path d="M27.2 41.4L32 49.5L36.800 41.4Q32 39.6 27.2 41.4Z" fill="${I}"/><path d="M32 45L30.4 47.4L32 54L33.6 47.4Z" fill="#7a5a6e"/><path d="M44 50.5L47.6 49.2L48 52.4Z" fill="${I}" stroke-width=".9"/>`+sneck('#f9dcc0')+shead('#f9dcc0',10.6)+`<path d="M21 27Q19.6 13.4 32 13.4Q44.4 13.400 43 27Q40.6 20 32 19.4Q23.4 20 21 27Z" fill="#8f8780"/><path d="M26 16.2Q27.4 18 27 20.4M30.5 15Q31.4 17 31 19.4M35 15.2Q35.6 17.200 35.2 19.6" stroke="#fff" stroke-opacity=".4"/>`+sblush+sbrow('#77706a',1.7)+seye()+`<path d="M27.6 34.2Q30 32.2 32 33.6Q34 32.2 36.400 34.2Q34 35.4 32 34.6Q30 35.4 27.6 34.2Z" fill="#8f8780" stroke-width=".9"/>`+L('M30.2 36.8Q32 37.8 33.8 36.8',INK,1.3)}};
+
+/* ===== 小劇場背景（320×120，淡色、自帶淺色底板，暗色主題也看得清） ===== */
+const q=(x,y,w,h,f,rx)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"${rx?` rx="${rx}"`:''} fill="${f}"/>`;
+const cloud=(x,y,s)=>`<path d="M${x} ${y}q${-5*s} 0 ${-5*s} ${-4*s}q0 ${-4*s} ${5*s} ${-3.6*s}q${2*s} ${-5*s} ${8*s} ${-2.6*s}q${6*s} ${-1.4*s} ${6*s} ${4*s}q${4*s} ${.4*s} ${3.6*s} ${3.4*s}q${-.4*s} ${2.800*s} ${-4*s} ${2.8*s}Z" fill="#fff" stroke="none"/>`;
+const win=(x,y,w,h)=>q(x,y,w,h,'#fffaf0',2.5)+q(x+3,y+3,w/2-4.5,h-6,'#dcecf3',1)+q(x+w/2+1.5,y+3,w/2-4.5,h-6,'#dcecf3',1)+cloud(x+w*.36,y+h*.48,.62);
+const BG={
+'class':[`${q(0,0,320,120,'#f7f0e2')}${q(0,82,320,38,'#f0e5cf')}<path d="M0 82H320" stroke-opacity=".5"/>${win(14,16,60,50)}${q(94,12,154,62,'#e4cfa8',3)}${q(98.5,16.5,145,53,'#bfd6c5',1.5)}<g stroke="#fff" stroke-opacity=".8" stroke-width="1.5"><path d="M108 27H150M108 35H138M108 43H144"/><path d="M196 30L206 48H186ZM214 42A8 8 0 1 0 230 42A8 8 0 1 0 214 42" stroke-width="1.3"/><path d="M186 60H232" stroke-dasharray="4 3"/></g>${q(92,74,158,4.5,'#d8c096',2)}${q(112,71.6,9,2.4,'#fff',1)}${q(125,71.6,7,2.4,'#f4b6be',1)}<circle cx="284" cy="30" r="12" fill="#fffaf0"/><path d="M284 22.5V30L289.5 33" stroke-opacity=".7"/>${q(266,50,36,22,'#fbe9c8',2)}<path d="M271 56.500H297M271 61.5H297M271 66.5H288" stroke-opacity=".3"/>`,
+ `${q(-4,108.5,328,16,'#e4cfa8',3)}<path d="M40 107V120M120 107V120M200 107V120M280 107V120" stroke-opacity=".3"/>`],
+hall:[`${q(0,0,320,120,'#f4efe6')}${q(0,0,320,16,'#ece4d4')}<path d="M0 16H320" stroke-opacity=".4"/>${[0,1,2,3,4,5,6,7].map(i=>{const x=13+i*37,c=i%2?'#dfe9df':'#d7e4ec';return q(x,24,34,84,c,2.5)+`<path d="M${x+7} 33H${x+27}M${x+7} 37.5H${x+27}M${x+7} 42H${x+27}" stroke-opacity=".3"/>`+q(x+25,62,3.6,9,'#fffaf0',1.6)+q(x+7,49,11,6.5,'#fffaf0',1)}).join('')}`,
+ `${q(-4,108.5,328,16,'#e6dccb',3)}<path d="M60 107L52 120M140 107L136 120M220 107L224 120M290 107L298 120" stroke-opacity=".28"/>`],
+office:[`${q(0,0,320,120,'#f8efe0')}${q(0,84,320,36,'#f1e4cd')}<path d="M0 84H320" stroke-opacity=".45"/>${q(18,56,128,50,'#f3d3c8',9)}${q(10,68,22,40,'#efc6b9',8)}${q(132,68,22,40,'#efc6b9',8)}${q(30,62,50,26,'#f8e2d8',6)}${q(84,62,50,26,'#f8e2d8',6)}${q(96,58,26,22,'#f6dc9c',5)}${q(196,16,40,30,'#fffaf0',2.5)}${q(200,20,32,22,'#dcecf3',1)}<path d="M200 42L211 30L219 37L225 32L232 42Z" fill="#c7dfc0" stroke="none"/><circle cx="224" cy="26" r="3" fill="#f6dc9c" stroke="none"/>${q(180,92,44,5,'#e4cfa8',2.5)}<path d="M187 97V108M217 97V108" stroke-opacity=".5" stroke-width="2"/>${q(193,83,17,9,'#d7e4ec',2)}<path d="M198 83Q201.500 76 205 83Z" fill="#fff"/><g fill="#b9d8b2"><ellipse cx="280" cy="62" rx="7" ry="17" transform="rotate(-22 280 62)"/><ellipse cx="295" cy="62" rx="7" ry="17" transform="rotate(22 295 62)"/><ellipse cx="287.5" cy="54" rx="7" ry="19"/><ellipse cx="270" cy="74" rx="6" ry="14" transform="rotate(-50 270 74)"/><ellipse cx="305" cy="74" rx="6" ry="14" transform="rotate(50 305 74)"/></g><path d="M275 84H300L296.5 108H278.5Z" fill="#eeb9a2"/>${q(272.5,80,30,6,'#eeb9a2',2.5)}`,
+ `${q(-4,108.5,328,16,'#ead9bd',3)}<ellipse cx="150" cy="114.500" rx="96" ry="5.5" fill="#f3c9bd" fill-opacity=".7" stroke="none"/>`],
+yard:[`${q(0,0,320,120,'#e6f2f7')}<circle cx="226" cy="18" r="10" fill="#fbeab5" stroke="none"/>${cloud(70,30,1.25)}${cloud(176,26,.9)}<path d="M0 86Q60 62 130 78Q210 60 320 82V120H0Z" fill="#d6e9cb" stroke="none"/>${q(128,52,74,32,'#f8f1e3',2)}<path d="M124 52H206" stroke="#e7b9a6" stroke-opacity="1" stroke-width="3.4"/>${[0,1,2,3,4].map(i=>q(135+i*13.5,59,7,7,'#dcecf3',1)+q(135+i*13.5,71,7,7,'#dcecf3',1)).join('')}${q(33,62,6,36,'#dcc3a0',2)}<circle cx="36" cy="46" r="22" fill="#c3ddb8"/><circle cx="21" cy="58" r="12" fill="#c3ddb8" stroke="none"/><circle cx="52" cy="58" r="13" fill="#cbe2c1" stroke="none"/>${q(91,74,4.5,24,'#dcc3a0',2)}<circle cx="93" cy="62" r="14" fill="#cbe2c1"/>${q(293,26,5,82,'#c9d1da',2)}<path d="M295 30H282" stroke="#c9d1da" stroke-opacity="1" stroke-width="3.4"/>${q(262,14,24,30,'#fffaf0',2.5)}${q(268,24,12,10,'none',1)}<path d="M262.500 44H250" stroke="#f0a868" stroke-opacity="1" stroke-width="2.4"/><path d="M251 45L253.5 57H261L262.5 45M254.500 45L256 57M259 45L258.5 57M252 50.5H262" stroke-opacity=".4" stroke-width=".9"/>`,
+ `${q(-4,108.5,328,16,'#efc7b0',3)}<path d="M0 113.5H320" stroke="#fff" stroke-opacity=".85" stroke-width="1.6"/>`]};
+return [PPL,SCH,BG]})();
+
+/* kPerson(id,pose,size)：故事角色半身像。pose：talk／think／happy／worry；size＝寬度 px（高＝size×88/72） */
+const kPersonArt=(id,pose)=>{const p=K_PPL[id];return p?(p[pose]||p.talk):''};
+const kPerson=(id,pose,size)=>{const a=kPersonArt(id,pose),w=size||64;return a?`<svg class="k-ppl" viewBox="-4 -4 72 88" width="${w}" height="${Math.round(w*88/72)}" aria-hidden="true" focusable="false"><g ${H3G0}>${h3Cut(a,5.4,.8)}</g></svg>`:''};
+/* 場景用：把角色放進別的 SVG（x,y＝64×80 畫格左上角，s＝縮放） */
+const kPersonG=(id,pose,x,y,s)=>{const a=kPersonArt(id,pose);s=s||1;return a?`<g transform="translate(${(+x).toFixed(1)} ${(+y).toFixed(1)}) scale(${s})"><g ${H3G0}>${h3Cut(a,(4.4/s).toFixed(1),.7/s)}</g></g>`:''};
+/* kScholar(id,size)：學者圓形頭像（piaget／vygotsky／elkind／gardner／sternberg／cattell） */
+const kScholar=(id,size)=>{const s=K_SCH[id],w=size||64;return s?`<svg class="k-sch" viewBox="-4 -4 72 73" width="${w}" height="${Math.round(w*73/72)}" aria-hidden="true" focusable="false"><g ${H3G0}>${h3Cut(`<circle cx="32" cy="32" r="29" fill="${s.bg}"/>`,5.4,.8)}<g class="h3f">${s.art}</g></g></svg>`:''};
+/* kStage(bg,cast)：故事小劇場橫幅。bg：class／hall／office／yard；cast＝[{id,pose,x}]，x 為 0–320 的中心位置 */
+const kStage=(bg,cast)=>{const b=K_BG[bg]||K_BG['class'],s=1.12;
+ return `<svg class="k-stage" viewBox="0 0 320 120" width="100%" aria-hidden="true" focusable="false" style="display:block;border-radius:12px"><g stroke="#8a7460" stroke-opacity=".34" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none">${b[0]}</g>${(cast||[]).map(c=>kPersonG(c.id,c.pose,(c.x==null?160:c.x)-32*s,110-80*s,s)).join('')}<g stroke="#8a7460" stroke-opacity=".34" stroke-width="1" stroke-linecap="round" fill="none">${b[1]}</g></svg>`};
+
+/* ==== tools/mods\k_3main.js ==== */
+/* 課本活化：把 KB 的小劇場、互動小實驗、學者對談、家具記憶線索插進書頁；知識家園裡點家具可以看記憶線索並跳回那一節 */
+const kOpen=(()=>{let o;try{o=JSON.parse(localStorage.getItem('kbClosed')||'{}')}catch(e){o={}}return{is:k=>!o[k],set:(k,v)=>{o[k]=!v;try{localStorage.setItem('kbClosed',JSON.stringify(o))}catch(e){}}}})();
+const kPpl=(id,pose,sz)=>typeof kPerson==='function'?kPerson(id,pose,sz):`<span class="kb-ph" style="width:${sz}px;height:${sz}px">${esc((K_NAME[id]||'?')[0])}</span>`;
+const kSch=(id,sz)=>typeof kScholar==='function'?kScholar(id,sz):`<span class="kb-ph r" style="width:${sz}px;height:${sz}px">${esc((K_NAME[id]||'?')[0])}</span>`;
+const kBox=(k,tag,title,body)=>`<details class="kb kb-${k}" data-kb="${k}"${kOpen.is(k)?' open':''}><summary><span class="kb-tag">${tag}</span><b>${esc(title)}</b></summary><div class="kb-bd">${body}</div></details>`;
+/* 小劇場：一句一句看，上方舞台的角色跟著換表情 */
+function kStory(st){const cast=[...new Set(st.lines.map(l=>l[0]))];
+ return kBox('story','小劇場',st.t,`<div class="kb-stage" aria-hidden="true"></div><ol class="kb-lines">${st.lines.map((l,i)=>`<li class="kb-ln" data-i="${i}"${i?' hidden':''}><span class="kb-av">${kPpl(l[0],l[1],44)}</span><div><b>${esc(K_NAME[l[0]])}</b><p>${esc(l[2])}</p></div></li>`).join('')}</ol>
+ <div class="row kb-ctl"><button type="button" class="pri sm" data-knext>繼續看 ▸</button><button type="button" class="sm" data-kall>全部展開</button><span class="small mute" data-kcnt></span></div>
+ <p class="kb-keys small" hidden>這一段出現：${st.keys.map(k=>`<span>${esc(k)}</span>`).join('')}</p>`)}
+function kStageArt(el,st,n){if(!el)return;if(typeof kStage!=='function'){el.remove();return}const cast=[...new Set(st.lines.map(l=>l[0]))],pose={};
+ st.lines.slice(0,n).forEach(l=>pose[l[0]]=l[1]);const W=320,gap=W/(cast.length+1);el.innerHTML=kStage(st.bg,cast.map((id,i)=>({id,pose:pose[id]||'talk',x:Math.round(gap*(i+1))})))}
+/* 學者對談：左右輪流 */
+function kTalk(tk){const who=[...new Set(tk.lines.map(l=>l[0]))];
+ return kBox('talk','學者對談',tk.t,`<ol class="kb-lines kb-chat">${tk.lines.map((l,i)=>`<li class="kb-ln ${who.indexOf(l[0])%2?'rt':''}" data-i="${i}"${i?' hidden':''}><span class="kb-av">${kSch(l[0],46)}</span><div><b>${esc(K_NAME[l[0]])}</b><p>${esc(l[1])}</p></div></li>`).join('')}</ol>
+ <div class="row kb-ctl"><button type="button" class="pri sm" data-knext>下一句 ▸</button><button type="button" class="sm" data-kall>全部展開</button><span class="small mute" data-kcnt></span></div>`)}
+function kStep(box,st){const L=[...box.querySelectorAll('.kb-ln')],nx=box.querySelector('[data-knext]'),al=box.querySelector('[data-kall]'),cn=box.querySelector('[data-kcnt]'),ky=box.querySelector('.kb-keys');
+ const show=n=>{L.forEach((l,i)=>l.hidden=i>=n);const done=n>=L.length;nx.hidden=al.hidden=done;if(ky)ky.hidden=!done;cn.textContent=done?'':`${n} / ${L.length}`;if(st)kStageArt(box.querySelector('.kb-stage'),st,n)};
+ let n=1;show(n);nx.onclick=()=>{n++;show(n);const l=L[n-1];l&&l.classList.add('in')};al.onclick=()=>{n=L.length;show(n)}}
+/* ===== 互動小實驗 ===== */
+const KSIM={
+water:{t:'倒倒看：果汁有沒有變多？',html:()=>`<p class="small mute">先選一個人，再按「倒過去」，聽聽他怎麼說。</p>
+ <div class="row kb-pick" role="group" aria-label="選擇年齡"><button type="button" class="sm on" data-age="5">5 歲妹妹</button><button type="button" class="sm" data-age="8">8 歲弟弟</button><button type="button" class="sm" data-age="14">國二的你</button></div>
+ <svg class="kb-water" viewBox="0 0 280 150" role="img" aria-label="寬杯與高杯"><g class="kw-glass"><path d="M30 70v62q0 8 8 8h84q8 0 8-8V70"/><path d="M190 20v112q0 8 8 8h34q8 0 8-8V20"/></g>
+ <rect class="kw-a" x="34" y="100" width="92" height="36" rx="5"/><rect class="kw-b" x="194" y="57" width="42" height="79" rx="5"/>
+ <path class="kw-arc" d="M128 66Q160 10 192 40" /></svg>
+ <div class="row"><button type="button" class="pri sm" data-pour>倒過去</button><button type="button" class="sm" data-back hidden>倒回來</button></div><div class="kb-say" aria-live="polite"></div>`,
+ init(b){let age=5;const say=b.querySelector('.kb-say'),sv=b.querySelector('.kb-water'),p=b.querySelector('[data-pour]'),bk=b.querySelector('[data-back]');
+  const A={5:['「高的杯子比較多！」','前運思期：只注意高度一個面向（集中化），沒有保留概念，也不會在腦中「倒回去」（不可逆）。'],
+   8:['「一樣多啊，倒回去就一樣了。」','具體運思期：有保留概念，也有可逆性。但要有具體的杯子在眼前才推得出來。'],
+   14:['「一樣多。如果高杯的截面積只有一半，高度就會變兩倍。」','形式運思期：可以不靠實物，用抽象、假設的方式推理。']};
+  b.querySelectorAll('[data-age]').forEach(x=>x.onclick=()=>{age=+x.dataset.age;b.querySelectorAll('[data-age]').forEach(y=>y.classList.toggle('on',y===x));if(sv.classList.contains('pour'))tell()});
+  const tell=()=>{const a=A[age];say.innerHTML=`<b>${a[0]}</b><span>${a[1]}</span>`};
+  p.onclick=()=>{sv.classList.add('pour');p.hidden=true;bk.hidden=false;setTimeout(tell,700)};bk.onclick=()=>{sv.classList.remove('pour');p.hidden=false;bk.hidden=true;say.innerHTML=''}}},
+sort:{t:'分分看：這句話是哪一種？',html:()=>`<div class="kb-q"></div><div class="row kb-opts" role="group" aria-label="選項"></div><div class="kb-say" aria-live="polite"></div>`,
+ init(b){const O=['想像觀眾','個人神話','明顯偽善','假性愚蠢'],Q=[['今天穿錯襪子，全班一定都發現了。',0],['抽菸傷身是別人，我體質好沒差。',1],['爸媽不可以偷看我手機，但我可以翻妹妹的日記。',2],['我的痛苦你們根本不懂，沒有人經歷過。',1],['明天上台報告，台下每個人都會注意到我手在抖。',0],['「要不要帶傘」想成一大堆可能，最後反而忘了帶。',3],['我那麼小心，被抓到的一定是別人。',1],['罵老師說話不算話很虛偽，可是我答應的事也常忘記做。',2]].sort(()=>Math.random()-.5);
+  let i=0,ok=0;const q=b.querySelector('.kb-q'),os=b.querySelector('.kb-opts'),say=b.querySelector('.kb-say');
+  const go=()=>{if(i>=Q.length){q.innerHTML=`<b>答對 ${ok} / ${Q.length}</b>`;os.innerHTML=`<button type="button" class="sm" data-re>再玩一次</button>`;os.querySelector('[data-re]').onclick=()=>{i=0;ok=0;Q.sort(()=>Math.random()-.5);say.innerHTML='';go()};return}
+   q.innerHTML=`<span class="small mute">第 ${i+1} / ${Q.length} 句</span><p>「${esc(Q[i][0])}」</p>`;os.innerHTML=O.map((o,k)=>`<button type="button" class="sm" data-o="${k}">${o}</button>`).join('');
+   os.querySelectorAll('[data-o]').forEach(x=>x.onclick=()=>{const r=+x.dataset.o===Q[i][1];if(r)ok++;say.innerHTML=r?`<b class="ok">✓ 對，是${O[Q[i][1]]}</b>`:`<b class="bad">✗ 這句是${O[Q[i][1]]}</b>`;i++;os.querySelectorAll('button').forEach(y=>y.disabled=true);setTimeout(go,r?900:1700)})};go()}},
+zpd:{t:'拉拉看：題目多難才學得到東西？',html:()=>`<div class="kb-zbar" aria-hidden="true"><i class="z1"></i><i class="z2"></i><i class="z3"></i><span class="kb-zme"></span></div>
+ <div class="kb-zlab small" aria-hidden="true"><span>自己就會</span><span>近側發展區</span><span>太難</span></div>
+ <label class="small kb-zrow">題目難度 <input type="range" min="1" max="10" value="6" data-lv></label>
+ <div class="row"><label class="small"><input type="checkbox" data-sc> 加上鷹架（提示、示範、拆步驟）</label><button type="button" class="sm" data-grow>練習一陣子後</button></div><div class="kb-say" aria-live="polite"></div>`,
+ init(b){let me=4,help=3;const lv=b.querySelector('[data-lv]'),sc=b.querySelector('[data-sc]'),say=b.querySelector('.kb-say'),gr=b.querySelector('[data-grow]'),bar=b.querySelector('.kb-zbar');
+  const draw=()=>{const v=+lv.value,w=x=>x*10+'%';bar.style.setProperty('--a',w(me));bar.style.setProperty('--b',w(Math.min(10,me+help)));bar.querySelector('.kb-zme').style.left=`calc(${w(v)} - 5%)`;
+   let t;if(v<=me)t=['yu','happy','太簡單：小宇自己就會，學不到新東西。'];else if(v<=me+help)t=sc.checked?['yu','happy','剛剛好：有人給提示，小宇做到了！這一段就是近側發展區。']:['yu','worry','小宇自己卡住了。勾選「加上鷹架」試試看。'];else t=['yu','worry','太難了：就算有人幫，現在也還做不到。'];
+   say.innerHTML=`<span class="kb-av">${kPpl(t[0],t[1],40)}</span><span>${t[2]}</span>`};
+  lv.oninput=sc.onchange=draw;gr.onclick=()=>{if(me<7){me+=3;sc.checked=false;draw();say.insertAdjacentHTML('beforeend','<span class="small mute">練習後，原本要人幫的題目變成自己就會，鷹架可以撤掉了，近側發展區也往後移。</span>')}gr.disabled=me>=7};draw()}},
+gf:{t:'拉拉看：年紀變大，智力怎麼變？',html:()=>`<svg class="kb-gf" viewBox="0 0 300 150" role="img" aria-label="流體智力與晶體智力隨年齡變化示意圖"><path class="ax" d="M30 10v118h262"/>
+ <path class="fl" d="M30 118C60 70 80 32 100 30S180 52 292 96"/><path class="cr" d="M30 122C90 90 150 56 220 44S280 38 292 37"/>
+ <line class="kb-age" x1="0" y1="10" x2="0" y2="128"/><text x="292" y="146" text-anchor="end">年齡</text></svg>
+ <div class="row small kb-lg"><span class="fl">━ 流體智力</span><span class="cr">━ 晶體智力</span><span class="mute">（示意圖，不是真實數據）</span></div>
+ <label class="small kb-zrow">年齡 <input type="range" min="10" max="80" value="15" data-age><output>15 歲</output></label><div class="kb-say" aria-live="polite"></div>`,
+ init(b){const r=b.querySelector('[data-age]'),o=b.querySelector('output'),ln=b.querySelector('.kb-age'),say=b.querySelector('.kb-say');
+  const draw=()=>{const a=+r.value,x=30+(a-10)/70*262;ln.setAttribute('x1',x);ln.setAttribute('x2',x);o.textContent=a+' 歲';
+   say.innerHTML=a<25?'<b>流體智力正在快速上升</b><span>解新問題、找規則的能力和腦神經成熟有關，成年早期左右到高峰。</span>':a<45?'<b>流體開始慢慢下降，晶體還在增加</b><span>累積的知識、語文能力會隨經驗持續成長。</span>':'<b>晶體智力超過流體智力</b><span>新問題反應變慢，但經驗與知識讓判斷更穩。考題常問：哪一種會隨年齡增長？答案是晶體。</span>'};
+  r.oninput=draw;draw()}}
+};
+function kSim(id){const m=KSIM[id];return m?kBox('sim','動手玩',m.t,m.html()):''}
+/* 家具記憶線索：這一節對應的家具 */
+function kFurnOf(sid){return typeof H3_FURN!=='undefined'?H3_FURN.filter(f=>(f.secs||[]).includes(sid)):[]}
+function kMemCard(sid){const fs=kFurnOf(sid);if(!fs.length)return'';const k=KB[sid];
+ return `<aside class="kb-mem" data-kb="mem">${fs.slice(0,2).map(f=>{const un=(f.secs||[]).every(s=>BN(s).r);return `<div class="kb-mf${un?'':' lock'}"><span class="kb-mic">${typeof h3Furn==='function'?h3Furn(f,56):''}</span><div><b>這一節的家具：${esc(f.n)}</b>${k&&k.mem?`<p><span class="kb-tag">記憶線索</span>${esc(k.mem)}</p>`:`<p class="small mute">${esc(f.d||'')}</p>`}<p class="small mute">${un?'已經在知識家園裡了，擺出來就能看到它。':'讀完這一節按下最底下的按鈕，就會得到它。'}</p></div></div>`}).join('')}</aside>`}
+function kBook(){const sp=document.getElementById('spread');if(!sp)return;const sid=(typeof V!=='undefined'&&V.book&&V.book.sid)||'';if(!sid)return;
+ if(sp.dataset.kb===sid&&sp.querySelector('[data-kb]'))return;sp.querySelectorAll('[data-kb]').forEach(e=>e.remove());sp.dataset.kb=sid;const k=KB[sid];
+ const after=(sel,html)=>{const a=sp.querySelector(sel);if(a&&html)a.insertAdjacentHTML('afterend',html);return a};
+ if(k){if(k.story)after('.bk-lead',kStory(k.story))||sp.querySelector('.bk-title')?.insertAdjacentHTML('afterend',kStory(k.story));
+  if(k.sim)after('.bk-points',kSim(k.sim));
+  if(k.talk)after('.bk-tip',kTalk(k.talk))||after('.bk-points',kTalk(k.talk))}
+ const mem=kMemCard(sid);if(mem){const ky=sp.querySelector('.bk-keys'),dn=sp.querySelector('.bk-done');ky?ky.insertAdjacentHTML('afterend',mem):dn?dn.insertAdjacentHTML('beforebegin',mem):sp.insertAdjacentHTML('beforeend',mem)}
+ sp.querySelectorAll('details.kb').forEach(d=>{d.addEventListener('toggle',()=>kOpen.set(d.dataset.kb,d.open));const t=d.dataset.kb;
+  if(t==='story')kStep(d,k.story);else if(t==='talk')kStep(d);else if(t==='sim')KSIM[k.sim].init(d.querySelector('.kb-bd'))})}
+/* 知識家園：點場景裡的家具，跳出小卡（記憶線索＋去讀這一節） */
+function kHomeTip(e){const g=e.target.closest&&e.target.closest('[data-kf]');const old=document.querySelector('.kb-pop');
+ if(!g){if(old&&!e.target.closest('.kb-pop'))old.remove();return}const f=(typeof H3_FURN!=='undefined'?H3_FURN:[]).find(x=>x.id===g.dataset.kf);if(!f)return;old&&old.remove();
+ const s0=(f.secs||[])[0],k=s0&&KB[s0],nm=s0&&typeof h3Sec==='function'?h3Sec(s0):s0;
+ const p=document.createElement('div');p.className='kb-pop';p.setAttribute('role','dialog');p.setAttribute('aria-label',f.n);
+ p.innerHTML=`<button type="button" class="kb-x" aria-label="關閉">×</button><b>${esc(f.n)}</b>${k&&k.mem?`<p><span class="kb-tag">記憶線索</span>${esc(k.mem)}</p>`:`<p class="small">${esc(f.d||'')}</p>`}${s0?`<a class="btn sm pri" href="#book-${s0}">去讀「${esc(nm)}」</a>`:''}`;
+ const sc=g.closest('svg').parentElement;sc.style.position||(sc.style.position='relative');sc.appendChild(p);
+ const r=g.getBoundingClientRect(),R=sc.getBoundingClientRect();p.style.left=Math.max(6,Math.min(R.width-p.offsetWidth-6,r.left-R.left+r.width/2-p.offsetWidth/2))+'px';{let y=r.top-R.top-p.offsetHeight-6;if(y<6)y=r.bottom-R.top+6;p.style.top=y+'px'}
+ p.querySelector('.kb-x').onclick=()=>p.remove()}
+MODINIT.push(()=>{const app=document.getElementById('app')||document.body;let t=0;new MutationObserver(()=>{cancelAnimationFrame(t);t=requestAnimationFrame(()=>{try{kBook()}catch(e){console.error(e)}})}).observe(app,{childList:true,subtree:true});
+ document.addEventListener('click',kHomeTip);document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.kb-pop')?.remove();if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-kf]')){e.preventDefault();kHomeTip(e)}})});
+
+/* ==== tools/mods\k_4term.js ==== */
+/* 名詞串聯：課本裡出現「別節才有解釋」的專有名詞，加上虛線；滑過或點一下跳出小卡，可以傳送到那一節，並在那一節留「回到剛剛」 */
+const KT=(()=>{let G=null;
+ const build=()=>{G=new Map();if(typeof SEC==='undefined')return G;
+  for(const [sid,{s}] of SEC){for(const t of [s.lead||'',...(s.points||[])]){const re=/【([^】]{2,14})】\s*[（(：]/g;let m;
+   while((m=re.exec(t))){const raw=m[1];if(/的|演進|起源|核心能力|與/.test(raw))continue;
+    let def=t.slice(m.index).replace(/【|】/g,'');const cut=def.search(/[；。]/);if(cut>0)def=def.slice(0,cut+1);if(def.length>96)def=def.slice(0,94)+'…';
+    raw.split('／').map(x=>x.trim()).filter(x=>x.length>=3).forEach(k=>{if(!G.has(k))G.set(k,{sid,def,name:raw})})}}}
+  return G};
+ return{get:()=>G||build(),re:()=>{const g=G||build();if(!g.size)return null;return KT._re||(KT._re=new RegExp([...g.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g'))}}})();
+function ktLink(){const sp=document.getElementById('spread');if(!sp)return;const sid=(typeof V!=='undefined'&&V.book&&V.book.sid)||'';if(!sid)return;
+ const blocks=[...sp.querySelectorAll('[data-bk]:not([data-kt])')];if(!blocks.length)return;const g=KT.get(),re=KT.re();if(!re)return;
+ const used=new Set([...sp.querySelectorAll('.kt')].map(e=>e.dataset.k));
+ for(const bl of blocks){bl.dataset.kt='1';const w=document.createTreeWalker(bl,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.kt,a,button')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  for(const n of nodes){re.lastIndex=0;let m,txt=n.nodeValue,hits=[];while((m=re.exec(txt))){const k=m[0],d=g.get(k);if(d&&d.sid!==sid&&!used.has(k)&&used.size<14){used.add(k);hits.push([m.index,k])}}
+   for(let i=hits.length-1;i>=0;i--){const [at,k]=hits[i];const r=n.splitText(at);r.splitText(k.length);const sp2=document.createElement('span');sp2.className='kt';sp2.tabIndex=0;sp2.setAttribute('role','button');sp2.dataset.k=k;sp2.setAttribute('aria-label',k+'：看解釋');r.replaceWith(sp2);sp2.appendChild(r)}}}}
+let ktT=0,ktEl=null;
+function ktShow(el){const d=KT.get().get(el.dataset.k);if(!d)return;ktHide();ktEl=el;const sc=SEC.get(d.sid),nm=sc?sc.s.title:d.sid;
+ const p=document.createElement('div');p.className='kt-pop';p.setAttribute('role','tooltip');
+ p.innerHTML=`<b>${esc(d.name)}</b><p>${esc(d.def)}</p><div class="kt-ft"><span class="small mute">出自：${esc(nm)}</span><button type="button" class="pri sm" data-go>傳送過去 ▸</button></div>`;
+ document.body.appendChild(p);const r=el.getBoundingClientRect(),W=p.offsetWidth,H=p.offsetHeight;let x=Math.max(8,Math.min(innerWidth-W-8,r.left+r.width/2-W/2)),y=r.top-H-8;if(y<60)y=r.bottom+8;
+ p.style.left=x+'px';p.style.top=(y+scrollY)+'px';p.onmouseenter=()=>clearTimeout(ktT);p.onmouseleave=()=>{ktT=setTimeout(ktHide,250)};
+ p.querySelector('[data-go]').onclick=()=>{const from=V.book.sid;try{sessionStorage.setItem('ktBack',JSON.stringify({sid:from,y:scrollY,k:el.dataset.k,to:d.sid}))}catch(e){}ktHide();location.hash='#book-'+d.sid}}
+function ktHide(){document.querySelector('.kt-pop')?.remove();ktEl=null}
+/* 到了新的一節：把那個名詞亮一下，頂端放「回到剛剛」 */
+function ktArrive(){const sp=document.getElementById('spread');if(!sp)return;let b;try{b=JSON.parse(sessionStorage.getItem('ktBack')||'null')}catch(e){}if(!b)return;const sid=V.book&&V.book.sid;
+ if(sid!==b.to){if(sid===b.sid){sessionStorage.removeItem('ktBack')}return}if(sp.querySelector('.kt-back'))return;
+ const fs=SEC.get(b.sid);const bar=document.createElement('div');bar.className='kt-back';
+ bar.innerHTML=`<button type="button" class="sm" data-back>← 回到剛剛的「${esc(fs?fs.s.title:b.sid)}」</button><span class="small mute">你從「${esc(b.k)}」傳送過來</span>`;
+ sp.insertBefore(bar,sp.firstChild);bar.querySelector('[data-back]').onclick=()=>{sessionStorage.removeItem('ktBack');location.hash='#book-'+b.sid;let n=0;const t=setInterval(()=>{if(V.book&&V.book.sid===b.sid||++n>40){clearInterval(t);setTimeout(()=>scrollTo({top:b.y,behavior:'instant'}),350)}},50)};
+ if(!bar.dataset.fl){bar.dataset.fl=1;const bl=[...sp.querySelectorAll('[data-bk]')].find(x=>x.textContent.includes(b.k));if(bl){bl.classList.add('kt-flash');setTimeout(()=>bl.scrollIntoView({block:'center',behavior:'smooth'}),120);setTimeout(()=>bl.classList.remove('kt-flash'),2600)}}}
+MODINIT.push(()=>{const app=document.getElementById('app')||document.body;let t=0;new MutationObserver(()=>{cancelAnimationFrame(t);t=requestAnimationFrame(()=>{try{ktLink();ktArrive()}catch(e){console.error(e)}})}).observe(app,{childList:true,subtree:true});
+ const fine=matchMedia('(hover:hover)').matches;
+ if(fine){document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.closest('.kt');if(!el)return;clearTimeout(ktT);if(ktEl!==el)ktT=setTimeout(()=>ktShow(el),220)});
+  document.addEventListener('mouseout',e=>{const el=e.target.closest&&e.target.closest('.kt');if(el){clearTimeout(ktT);ktT=setTimeout(()=>{if(!document.querySelector('.kt-pop:hover'))ktHide()},300)}})}
+ document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.kt');if(el){e.preventDefault();ktEl===el&&!fine?ktHide():ktShow(el);return}if(!e.target.closest('.kt-pop'))ktHide()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')ktHide();else if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('kt')){e.preventDefault();ktShow(e.target)}});
+ addEventListener('hashchange',ktHide)});
 
 /* ==== tools/mods\l_law.js ==== */
 /* l_ 模組：教育法規（#laws 總覽、#law-<code> 單一法規、#law-<code>-<條號> 條文錨點）＋題目詳解的法條連結 */
