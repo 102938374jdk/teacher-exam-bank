@@ -2154,6 +2154,8 @@ body.focus .h2-row{display:none}
 .h3-tile.lock.who .h3-ic svg{filter:brightness(0);opacity:.16}
 @media(max-width:560px){.h3-rooms{padding:6px 12px 0;gap:7px}.h3-rooms button{padding:7px 11px 11px;font-size:14px}.h3-rooms button small{display:none}}
 @media(prefers-reduced-motion:reduce){.h3-rooms button{transition:none}}
+.h3-howread{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--paper) 80%,transparent);color:var(--ink);font-size:14px;line-height:1.6;display:inline-block}
+:root[data-skin="retro"] .h3-howread,:root[data-skin="zen"] .h3-howread,:root[data-skin="pixel"] .h3-howread{border-radius:0}
 
 /* ==== tools/mods\h4_night.css ==== */
 .hero{position:relative;overflow:hidden}
@@ -3154,7 +3156,7 @@ function passResult(a){if(!a.bys)return '';const sc={};let any=0;
  return `<p class="ps-1 small">${any===1?`${esc(s)} ${v} 分：${v>=60?'達平均線':v>=50?'未滿 60，要靠其他科拉平均':'未滿 50，四科只能有一科這樣'}。`:'四科都寫完才能判定及格。'}<a href="#stats">看及格預估</a></p>`}
 
 /* ---------- 維修公告・新版本提示（讀網站根目錄的 status.json） ---------- */
-const BUILD='78e84ecaa7';
+const BUILD='04d5b8dbb7';
 function maintInit(){if(!/^https?:/.test(location.protocol)||BUILD.startsWith('__'))return;
  let st=null,tk=null,timer=null,shown='';
  const bar=()=>$('#mtbar'),ov=()=>$('#mtov');
@@ -5566,10 +5568,10 @@ function h3FList(){const h=h3H(),q=h3FQ.trim().toLowerCase(),lk=`<span class="h3
  if(q)list=list.filter(f=>String(f.n).toLowerCase().includes(q)||f.secs.some(s=>String(h3Sec(s)).toLowerCase().includes(q)));
  list=list.filter(f=>h.deco[f.id]).concat(list.filter(f=>!h.deco[f.id]));
  let sum='';if(H3_RN[h3FF]){const p=h3Placed(h3FF);sum=`<p class="small h3-sum"><b>${H3_RN[h3FF]}</b>擺出 ${h3Cnt(h3FF)}/${H3_CAPN} 件：${Object.keys(H3_CAP).map(k=>`<span${p[k].length>=H3_CAP[k]?' class="full"':''}>${H3_SZN[k]} ${p[k].length}/${H3_CAP[k]}</span>`).join('')}</p>`}
- if(!list.length)return sum+`<p class="mute h3-none">${q?'找不到符合的家具，換個關鍵字試試。':h3FF==='on'?'還沒有擺出來的家具。':'還沒有解鎖的家具。讀完課本的一節，就會得到那一節的家具。'}</p>`;
+ if(!list.length)return sum+`<p class="mute h3-none">${q?'找不到符合的家具，換個關鍵字試試。':h3FF==='on'?'還沒有擺出來的家具。':'還沒有解鎖的家具。在課本每一節最底下按「✓ 讀完這一節」，就會得到那一節的家具。'}</p>`;
  return sum+`<div class="h3-grid furn">`+list.slice(0,h3N).map(f=>{const d=h.deco[f.id],un=!!d,on=un&&d.on,nw=un&&d.at===today(),ss=f.secs||[];
   return `<div class="h3-tile${un?'':' lock who'}${on?' on':''}"><div class="h3-ic${h3Fresh.has(f.id)?' new':''}">${h3Furn(f,88)}${un?(on?`<span class="h3-chip">擺放中</span>`:''):lk}</div><div class="h3-tx"><b>${esc(f.n)}${nw?' <span class="h3-new">新</span>':''}</b><span class="small h3-era">${H3_RN[h3RoomOf(f)]}・${H3_SZN[h3Sz(f)]}</span>`+
-  (un?`<p class="small mute">${esc(f.d)}</p></div><button class="sm" data-h3f="${f.id}" aria-pressed="${on?'true':'false'}">${on?'收起來':'擺出來'}</button>`:`<p class="small h3-need">讀完就解鎖：${ss.slice(0,2).map(s=>`<a href="#book-${s}">${esc(h3Sec(s))}</a>`).join('、')}${ss.length>2?` 等 ${ss.length} 節`:''}</p></div>`)+`</div>`}).join('')+`</div>`+h3More(list.length,'件')}
+  (un?`<p class="small mute">${esc(f.d)}</p></div><button class="sm" data-h3f="${f.id}" aria-pressed="${on?'true':'false'}">${on?'收起來':'擺出來'}</button>`:`<p class="small h3-need">到這一節最底下按「讀完這一節」就解鎖：${ss.slice(0,2).map(s=>`<a href="#book-${s}">${esc(h3Sec(s))}</a>`).join('、')}${ss.length>2?` 等 ${ss.length} 節`:''}</p></div>`)+`</div>`}).join('')+`</div>`+h3More(list.length,'件')}
 function h3Panel(){return (h3Tab==='furn'?h3FBar():h3Tab==='sch'?h3Bar():'')+`<div id="h3ls">${h3List()}</div>`}
 /* 房間分頁、場景、說明文字 */
 function h3RoomTabs(){const gr=h3GuestRoom(h3Guest());return H3_ROOMS.map(([k,n])=>`<button role="tab" class="${k===h3Room?'on':''}" aria-selected="${k===h3Room}" data-h3r="${k}"${k===gr?` aria-label="${n}（有客人）"`:''}>${n}${k===gr?'<i class="h3-dot" aria-hidden="true"></i>':''} <small>${h3Cnt(k)}/${H3_CAPN}</small></button>`).join('')}
@@ -5605,7 +5607,7 @@ function h3Bind(){const bindL=()=>{$$('[data-h3m]').forEach(b=>b.onclick=()=>{co
 V['home-yard']=()=>{h3Tick();h3N=24;const h=h3H();h3Fresh=new Set(Object.keys(h.deco).filter(k=>h.deco[k].on&&h.deco[k].at===today()&&!h3Popped.has(k)));const g=h3Guest();const t=treePts(),lv=treeLv(t.pts);
  if(g)h3Room=h3GuestRoom(g);else if(!H3_RN[h3Room])h3Room='yard';
  const tabs=[['furn','家具',Object.keys(h.deco).length+'/'+H3_FURN.length],['sch','教育家',Object.keys(h.met).length+'/'+H3_SCH.length],['souv','紀念小物',Object.keys(h.items).length+'/'+H3_SOUV.length]];
- $('#app').innerHTML=`<section class="band" style="--c:#2f7d3a"><div class="wrap"><h1 style="margin:0 0 8px">知識家園</h1><p>讀完課本的一節，就得到那一節的家具；教育家會輪流來作客。小樹目前：${esc(lv.name)}（養分 ${t.pts}）。</p></div></section>
+ $('#app').innerHTML=`<section class="band" style="--c:#2f7d3a"><div class="wrap"><h1 style="margin:0 0 8px">知識家園</h1><p>讀完課本的一節，就得到那一節的家具；教育家會輪流來作客。小樹目前：${esc(lv.name)}（養分 ${t.pts}）。</p><p class="h3-howread"><b>怎樣算讀完？</b>每一節課本捲到最底下，按「✓ 讀完這一節」才算。只看過不按，不會解鎖家具。</p></div></section>
  <main><div class="wrap"><div class="h3-rooms" id="h3rooms" role="tablist" aria-label="房間"></div><div class="card h3-sc"><i class="h3-tape" aria-hidden="true"></i><i class="h3-tape r" aria-hidden="true"></i><div class="h3-scw" id="h3scw" tabindex="0"><div class="h3-pan"></div></div><p class="h3-cap" id="h3cap"></p></div>
  <div class="h3-tabs" role="tablist" aria-label="收藏分類">${tabs.map(([k,n,c])=>`<button role="tab" class="${k===h3Tab?'on':''}" aria-selected="${k===h3Tab}" data-h3t="${k}">${n} <small>${c}</small></button>`).join('')}</div>
  <div class="h3-pn" id="h3pn" role="tabpanel">${h3Panel()}</div>
