@@ -2392,6 +2392,134 @@ body.focus .nightnote,body.focus .h4-sky{display:none}
 @keyframes mtsoon{50%{filter:brightness(1.18)}}
 @media(prefers-reduced-motion:reduce){#mtbar.mt-soon{animation:none}}
 
+/* ==== tools/mods\n1_back2book.css ==== */
+/* n1_：錯題回課本 */
+.n1-go{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:10px 0 0}
+.n1-go .small{min-width:0;overflow-wrap:anywhere}
+.n1-back .n1-qd{flex:1 1 100%;margin:0}
+.n1-back .n1-qd summary{cursor:pointer;color:var(--mute)}
+.n1-back .n1-qd p{margin:6px 0 0;padding:8px 12px;border-left:3px solid var(--c,var(--line));background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:6px;white-space:pre-wrap}
+.n1-back .n1-x{margin-left:auto;padding:2px 10px;line-height:1.4}
+.n1-hit{background:color-mix(in srgb,#f3cd6e 34%,transparent);box-shadow:0 0 0 5px color-mix(in srgb,#f3cd6e 34%,transparent);border-radius:4px;animation:n1In 1.6s ease-out}
+@keyframes n1In{0%,30%{box-shadow:0 0 0 9px color-mix(in srgb,#f3cd6e 55%,transparent)}}
+@media (prefers-reduced-motion:reduce){.n1-hit{animation:none}}
+.n1-dlg{max-width:min(760px,96vw)!important;max-height:90vh;overflow:auto}
+.n1-after{margin:10px 0 2px}
+.bk-points li>.n1-after{grid-column:2/-1;margin-top:-4px}
+
+/* ==== tools/mods\n2_todo.css ==== */
+/* 今天的待辦（n2） */
+.planwrap .n2{margin-top:14px}
+.n2-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.n2-hd h2{margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.n2-sp{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--red);color:#fff}
+.n2-tip{margin:6px 0 10px}
+.n2-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.n2-it{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.n2-it label{flex:1;min-width:0;display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.n2-it input{flex:none;width:20px;height:20px;min-height:0;margin:2px 0 0;padding:0;accent-color:var(--c)}
+.n2-it label span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.n2-it b{font-weight:600;overflow-wrap:anywhere}
+.n2-it small{font-size:13px}
+.n2-it.ok b{text-decoration:line-through;opacity:.55}
+.n2-it>button,.n2-a{flex:none}
+.n2-a{font-size:14px;padding:6px 14px;border:1.5px solid var(--line);border-radius:12px;text-decoration:none;color:inherit;min-height:38px;display:inline-flex;align-items:center}
+.n2-a:hover{border-color:var(--c)}
+.n2-done{margin:12px 0 0;font-weight:700;color:var(--ok)}
+.n2-hint{margin-top:8px}
+
+/* ==== tools/mods\n3_essay.css ==== */
+/* n3_ 非選題練習 */
+.n3 h3{margin:10px 0 8px;font-size:15px}
+.n3 .card{margin-bottom:16px}
+.n3-set select{width:100%;max-width:360px}
+.n3-list summary{cursor:pointer;font-weight:700}
+.n3-list .list{margin-top:10px;max-height:460px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.n3-pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;text-align:left;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);line-height:1.6}
+.n3-pick>span:last-child{flex:1 1 100%}
+.n3-pick:hover{border-color:var(--c)}
+.n3-done{background:var(--ok,#2e8b57)!important;color:#fff!important}
+.n3-his td{vertical-align:top}
+.n3-bar{position:sticky;top:64px;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.n3-sp{flex:1}
+.n3-t{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;min-width:7.5em}
+.n3-t.low{color:var(--red,#c33)}
+.n3-t.over{color:#fff;background:var(--red,#c33);border-radius:8px;padding:0 8px}
+.n3-q{white-space:pre-wrap}
+textarea.n3-a{min-height:min(60vh,520px);font-size:17px}
+textarea.n3-a[readonly]{opacity:.55}
+.n3-pause{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin-bottom:8px;color:var(--mute);text-align:center}
+.n3-tip{margin-top:10px}.n3-tip summary{cursor:pointer;color:var(--mute)}
+.n3-gen{margin:8px 0 0;padding-left:1.4em;line-height:1.8}
+.n3-frame{margin-top:12px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:10px 14px;background:var(--paper)}
+.n3-frame>ol{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.n3-frame>ol>li>b{display:flex;align-items:center;gap:8px}
+.n3-frame>ol>li>b i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;flex:none}
+.n3-frame ul{margin:4px 0 0;padding-left:2.6em;line-height:1.7}
+.n3-frame p{margin:4px 0 0 30px;line-height:1.7}
+.n3-ai{margin-top:10px}
+.n3-aiout{white-space:pre-wrap;line-height:1.8;margin-top:8px}
+.n3-aiout:empty{display:none}
+.n3-aiout:not(:empty){border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--paper)}
+@media (max-width:600px){.n3-bar{top:56px;padding:6px 10px}.n3-t{font-size:17px;min-width:0}.n3-frame p{margin-left:0}.n3-frame ul{padding-left:1.3em}}
+.n3-hc,.n3-hc p,.n3-hc h3{color:var(--ink)}.n3-hc .mute{color:var(--mute)}
+.n3-hc div{color:var(--ink);margin:8px 0;line-height:1.7}.n3-hc .mute{color:var(--mute)}
+
+/* ==== tools/mods\n4_social.css ==== */
+/* n4_ 一起讀房間＋家園參觀 */
+.sn-sub a.n4-in::after{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok,#2e7d32);margin-left:6px;vertical-align:middle}
+.n4-gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.n4-g{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:16px 18px;min-height:72px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);cursor:pointer}
+.n4-g:hover,.n4-g:focus-visible{border-color:var(--ink)}
+.n4-rh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.n4-ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.n4-p{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.n4-p.me{border-color:var(--ok,#2e7d32)}
+.n4-av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:color-mix(in srgb,var(--ok,#2e7d32) 18%,var(--paper));color:var(--ink);position:relative}
+.n4-av::after{content:'';position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:var(--ok,#2e7d32);box-shadow:0 0 0 2px var(--paper)}
+.n4-pt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.n4-do{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.n4-tm{flex:none;display:flex;flex-direction:column;align-items:flex-end;font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;white-space:nowrap}
+.n4-tm small{font-weight:400;color:var(--mute);font-size:12px}
+.n4-tip{margin:14px 0 10px}
+.n4-vh{justify-content:space-between;align-items:center;max-width:940px;margin:0 auto 10px}
+.n4-note,.n4-mh{max-width:940px;margin:16px auto 0}
+.n4-n{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.n4-n:first-of-type{border-top:0}
+.n4-n p{margin:0;word-break:break-word}
+.n4-n:not(:has(b)){grid-template-columns:1fr auto auto}
+@media (max-width:600px){
+ .n4-p{padding:10px 12px;gap:10px}
+ .n4-ppl{grid-template-columns:1fr}
+ .n4-n{grid-template-columns:1fr auto}
+ .n4-n b{grid-column:1/-1}
+ .n4-n p{grid-column:1/-1}
+ .n4-n:not(:has(b)){grid-template-columns:1fr auto}
+}
+
+/* ==== tools/mods\n5_remind.css ==== */
+/* n5 讀書提醒 */
+.n5-dlg{max-width:560px;max-height:92vh;overflow:auto}
+.n5-sw{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;margin:4px 0}
+.n5-sw input{width:20px;height:20px;accent-color:var(--c)}
+.n5-sw.small{font-weight:400}
+.n5-st{margin:4px 0 0}
+.n5-sec{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.n5-sec p{margin:6px 0}
+.n5-times{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.n5-t{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:4px 6px 4px 8px;background:var(--paper)}
+.n5-t input{font:inherit;color:var(--ink);background:transparent;border:0;min-height:34px}
+.n5-g{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:8px 0}
+.n5-g>span{width:100%}
+.n5-a{display:inline-block;padding:5px 12px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--ink);text-decoration:none;background:var(--paper)}
+.n5-a:hover{border-color:var(--c);color:var(--c)}
+.n5-ics{margin-top:8px}
+.n5-ics details{margin-top:8px}
+.n5-ics ul{margin:6px 0;padding-left:20px}.n5-ics li{margin:4px 0}
+.n5-in{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.n5-in h4{margin:0 0 8px}
+.n5-in .row{justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dlg>div:has(.n5-in){max-height:92vh;overflow:auto}
+
 /* ==== tools/mods\s_bkdone.css ==== */
 .bk-done{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin:34px 0 0;padding:18px 12px;border-top:1px dashed var(--line);text-align:center}
 .bk-done .pri{min-height:44px;padding:8px 22px;font-size:16px}
@@ -2451,6 +2579,20 @@ body:has(#mtbar) #focusx{top:calc(var(--mtbar-h,44px) + 10px)!important}
 #mtov .mt-done{display:block;width:100%;min-height:48px;font-size:17px;margin:14px 0 0}
 body:has(#mtbar) .top{top:var(--mtbar-h,44px)}
 body:has(#mtbar) .bk-lcol{top:calc(76px + var(--mtbar-h,44px))}
+
+/* ==== tools/mods\z_simple.css ==== */
+/* 簡潔模式 */
+.simple #zsbtn{background:#f3cd6e!important;color:#1d1b16!important;border-color:#f3cd6e!important}
+:root[data-skin="retro"] #zsbtn{right:calc(160px + var(--acw,64px))!important}
+/* 選單：只留歷屆試題、練習（錯題本／今日複習／自訂組卷／題庫搜尋）、我的（作答紀錄） */
+.simple :is(.navl,.tabbar,.sidenav) :is([data-nav=home],[data-nav=book],[data-nav=friends]),
+.simple .sidenav .sn-grp:has(>[data-nav=home]),.simple .sidenav .sn-grp:has(>[data-nav=book]),.simple .sidenav .sn-grp:has(>[data-nav=friends]),
+.simple :is(.sn-sub,.seg) :is([href="#self"],[href="#import"],[href="#notes"],[href="#groups"],[href="#vocab"],[href="#ai"]){display:none!important}
+/* 浮動小物：音樂、番茄鐘、冷靜小角、風格切換 */
+.simple :is(#dock,#dktab,#skin,#mupanel,#mubtn){display:none!important}
+/* 題目旁的課本連結、AI 講解等延伸功能 */
+.simple #app :is(a[href^="#book"],a[href^="#notes"],[data-ai],.ai){display:none!important}
+.simple #app :is(.n1-go,.n1-qd,.n2-todo,[class^="n2"],[class^="n5"]){display:none!important}
 
 </style>
 </head>
@@ -2865,9 +3007,11 @@ async function deleteAccount(){if(!fbUser&&!db)return;
  deleting=true;clearTimeout(st);dirty.clear();note('刪除中…');
  try{
   if(fbUser){const me=fbUser.uid,d=FB.db;
+   try{const xs=await d.collection('homes/'+me+'/notes').get();for(const x of xs.docs)await x.ref.delete();await d.doc('homes/'+me).delete()}catch(e){}
+   for(const g of S.groups)await d.doc('groups/'+g.id+'/presence/'+me).delete().catch(()=>{});
    const atts=await d.collection('users/'+me+'/atts').get();for(const x of atts.docs)await x.ref.delete();
    for(const g of S.groups){try{const gd=await d.doc('groups/'+g.id).get();
-    if(gd.exists&&gd.data().owner===me){for(const sub of ['members','bans','cheers']){const xs=await d.collection('groups/'+g.id+'/'+sub).get();for(const x of xs.docs)await x.ref.delete()}await d.doc('groups/'+g.id).delete()}
+    if(gd.exists&&gd.data().owner===me){for(const sub of ['presence','cheers','bans','members']){const xs=await d.collection('groups/'+g.id+'/'+sub).get();for(const x of xs.docs)await x.ref.delete()}await d.doc('groups/'+g.id).delete()}
     else await d.doc('groups/'+g.id+'/members/'+me).delete()}catch(e){console.warn(e)}}
    frStop();clearInterval(presT);
    const fl=await d.collection('friends/'+me+'/list').get();for(const x of fl.docs){try{const ms=await d.collection('chats/'+chatId(me,x.id)+'/msgs').where('from','==',me).get();for(const y of ms.docs)await y.ref.delete()}catch(e){}}for(const x of fl.docs){await d.doc('friends/'+x.id+'/list/'+me).delete().catch(()=>{});await x.ref.delete()}
@@ -3841,7 +3985,7 @@ V.groups=async()=>{
     <div class="bars">${JJS.map((s,i)=>`<div style="--c:${col(s)}"><div class="l"><span>${esc(s)}</span><span>${m['d'+i]||0}/${tot[i]}${m['c'+i]>=0?' ・'+m['c'+i]+'%':''}</span></div><div class="bar"><span style="width:${Math.round((m['d'+i]||0)/tot[i]*100)}%"></span></div></div>`).join('')}</div>
     ${owner&&m.id!==fbUser.uid?`<button class="sm" data-kick="${esc(m.id)}" style="margin-top:10px">移出讀書會</button>`:''}</div>`).join('')}</div>`;cheerLoad(g.id,d.querySelector('.gm'));
    d.querySelectorAll('[data-kick]').forEach(b=>b.onclick=async()=>{if(!await ask('<h3>移出這位成員？</h3><p>移出後對方無法再用邀請碼加回來。</p>',[['取消'],['移出並封鎖','red']]))return;const bt=FB.db.batch();bt.set(FB.db.doc('groups/'+g.id+'/bans/'+b.dataset.kick),{at:FB.TS()});bt.delete(FB.db.doc('groups/'+g.id+'/members/'+b.dataset.kick));await bt.commit().catch(e=>toast(e.message));V.groups()});
-   if(owner){const x=document.createElement('button');x.className='sm';x.textContent='解散讀書會';x.style.marginTop='12px';d.appendChild(x);x.onclick=async()=>{if(await ask('<h3>解散「'+esc(g.name)+'」？</h3><p>所有成員的進度摘要都會刪除，無法復原。</p>',[['取消'],['解散','red']])!==1)return;try{for(const sub of ['members','bans','cheers']){const xs=await FB.db.collection('groups/'+g.id+'/'+sub).get();for(const y of xs.docs)await y.ref.delete()}await FB.db.doc('groups/'+g.id).delete()}catch(e){toast(e.message)}S.groups=S.groups.filter(y=>y.id!==g.id);save('groups');V.groups()}}}
+   if(owner){const x=document.createElement('button');x.className='sm';x.textContent='解散讀書會';x.style.marginTop='12px';d.appendChild(x);x.onclick=async()=>{if(await ask('<h3>解散「'+esc(g.name)+'」？</h3><p>所有成員的進度摘要都會刪除，無法復原。</p>',[['取消'],['解散','red']])!==1)return;try{for(const sub of ['presence','cheers','bans','members']){const xs=await FB.db.collection('groups/'+g.id+'/'+sub).get();for(const y of xs.docs)await y.ref.delete()}await FB.db.doc('groups/'+g.id).delete()}catch(e){toast(e.message)}S.groups=S.groups.filter(y=>y.id!==g.id);save('groups');V.groups()}}}
   catch(e){d.querySelector('.gm').innerHTML='<p class="mark small">'+(e.code==='permission-denied'?'你已經不在這個讀書會了（可能被房主移出）。可以按「退出」把它從清單移除。':'讀不到成員：'+esc(e.message))+'</p>'}}
 };
 
@@ -6264,6 +6408,474 @@ MODINIT.push(()=>{if(typeof BUILD==='undefined'||BUILD!=='__beta')return;const m
  document.body.insertAdjacentHTML('beforeend',`<div id="mtov" role="alertdialog" aria-live="assertive"><div class="mt-box"><div class="mt-gear" aria-hidden="true">⚙</div><h2>網站維修中</h2><p>正在更新功能，大約幾分鐘就好。</p><p class="small mute">你的作答與筆記都已保存在這台裝置／帳號。維修結束時會出現按鈕，按了才會進入新版。</p></div></div>`);
  if(m==='2')setTimeout(()=>{const o=document.getElementById('mtov');o.querySelector('h2').textContent='維修完成';o.querySelector('p').textContent='新版本已經準備好了。你可以先把手上的題目或小活動做完，再按下面的按鈕進入新版。';o.querySelector('.mt-play').insertAdjacentHTML('beforebegin','<button type="button" class="pri mt-done" id="mtdone">維修完成，進入新版</button>');document.getElementById('mtdone').onclick=()=>o.remove()},300)});
 
+/* ==== tools/mods\n1_back2book.js ==== */
+/* n1_：錯題回課本。答錯（或沒作答）的題目在解析區多一個「回課本讀這段」：
+   跳到 cxOf(q) 裡最相關的那一節，把和題目最有關的 1–2 段亮起來，頂端放「讀完了，回去重做這題」。
+   也順便強化 a_qext 的「到課本這一節」與相關觀念連結：在答錯的題目裡點它們，一樣會亮段落、能回來重做。
+   頂端條沿用 k_4term 的 .kt-back 樣式；有本條時 k_4term 不會再插第二條。 */
+const N1_STOP=new Set('下列,何者,敘述,正確,錯誤,選項,哪一,一項,以下,何種,關於,有關,最適,適當,不適,屬於,應該,可以,這種,這個,一個,他們,我們,因此,所以,但是,而且,如果,就是,也是,不是,沒有,什麼,為何,如何,何謂,主要,其中,依據,根據,下何,者為,為下,列何,本題,答案,選擇,正解,解析,因為,題目,說法,概念,觀點,理論,表示,認為,指出,提出,進行,透過,能夠,方式,過程,情形,情境,問題'.split(','));
+const n1Txt=t=>String(t||'').replace(/【|】/g,'');
+function n1Grams(t){const out=new Set();const segs=n1Txt(t).match(/[\u4e00-\u9fff]+/g)||[];for(const s of segs)for(let i=0;i<s.length-1;i++){const g=s.slice(i,i+2);if(!N1_STOP.has(g))out.add(g)}return out}
+function n1Blocks(s){const bl=[];if(s.lead)bl.push(['lead',s.lead]);(s.points||[]).forEach((t,i)=>bl.push(['p'+i,t]));if(s.tip)bl.push(['tip',s.tip]);return bl}
+function n1Terms(s){const set=new Set((s.keys||[]).filter(k=>k&&k.length>=2));
+ for(const [,t] of n1Blocks(s)){const re=/【([^】]{2,16})】/g;let m;while((m=re.exec(t)))m[1].split(/[／\/、（）()]/).map(x=>x.trim()).filter(x=>x.length>=2).forEach(x=>set.add(x))}return [...set]}
+/* 題目＋正解選項＋解析（＋你選錯的選項，權重較低）→ 對每一節每一段打分 */
+function n1Rank(q,mine,only){
+ const right=(q.opts||[]).filter((_,i)=>typeof isR==='function'?isR(q,i):i===q.ans).join(' ');
+ const T=[q.q,right,right,q.exp,q.ref].join(' ');const Tw=typeof mine==='number'&&q.opts?q.opts[mine]||'':'';
+ const G=n1Grams(T),Gw=n1Grams(Tw);const ids=only?[only]:cxOf(q);let best=[];
+ for(const sid of ids){const ent=SEC.get(sid);if(!ent)continue;const s=ent.s;const terms=n1Terms(s).filter(k=>T.includes(k));
+  const sc=n1Blocks(s).map(([b,t])=>{const tx=n1Txt(t);let v=0;
+   for(const k of terms)if(tx.includes(k))v+=Math.min(k.length,6)*2;
+   const bg=n1Grams(tx);let o=0,ow=0;bg.forEach(g=>{if(G.has(g))o++;else if(Gw.has(g))ow++});
+   v+=(o*4+ow*1.5)/Math.sqrt(bg.size||1);return {sid,b,v}});
+  best.push({sid,blocks:sc.sort((a,b)=>b.v-a.v),top:sc.length?sc[0].v:0})}
+ best.sort((a,b)=>b.top-a.top);if(!best.length)return null;
+ const w=best[0],pick=w.blocks.filter((x,i)=>i===0||(i===1&&x.v>0&&x.v>=w.top*.7)).filter(x=>x.v>0).map(x=>x.b);
+ return {sid:w.sid,blocks:pick.length?pick:(w.blocks[0]?[w.blocks[0].b]:[])}}
+const n1Lab=b=>b==='lead'?'導言':b==='tip'?'口訣':'第 '+(+b.slice(1)+1)+' 點';
+function n1Go(q,mine,only){const r=n1Rank(q,mine,only);if(!r)return;
+ try{sessionStorage.setItem('n1Back',JSON.stringify({qid:q.id,sid:r.sid,bl:r.blocks,from:location.hash||'#home',y:scrollY}))}catch(e){}
+ try{sessionStorage.removeItem('ktBack')}catch(e){}
+ const d=document.querySelector('#dlg .dlg');if(d)$('#dlg').innerHTML='';
+ if(location.hash==='#book-'+r.sid)n1Arrive(true);else location.hash='#book-'+r.sid}
+const n1Get=()=>{try{return JSON.parse(sessionStorage.getItem('n1Back')||'null')}catch(e){return null}};
+const n1Wrong=(q,mine)=>q.type==='mc'&&q.ans!=null&&(mine==null||isOk(q,mine)===false);
+
+const _n1_review=review;
+review=function(el,q,mine,o){const r=_n1_review.apply(this,arguments);
+ try{if(n1Wrong(q,mine)&&cxOf(q).length&&!el.querySelector('.n1-go')){
+  const rk=n1Rank(q,mine);if(rk){el.dataset.n1q=q.id;el.dataset.n1m=typeof mine==='number'?mine:'';
+   const cw=el.querySelector('.cxw');const s=SEC.get(rk.sid).s;
+   const h=`<div class="n1-go"><button type="button" class="pri sm" data-n1go>回課本讀這段 ▸</button><span class="small mute">〈${esc(s.title)}〉${esc(rk.blocks.map(n1Lab).join('、'))}，讀完可以回來重做</span></div>`;
+   cw?cw.insertAdjacentHTML('afterend',h):el.insertAdjacentHTML('beforeend',h);
+   el.querySelector('[data-n1go]').onclick=()=>n1Go(q,mine)}}}catch(e){console.error('n1',e)}
+ return r};
+
+/* 書頁：亮段落＋頂端條 */
+function n1Arrive(force){const sp=document.getElementById('spread');if(!sp)return;const b=n1Get();
+ const sid=V.book&&V.book.sid,mine=sp.querySelector('.n1-back');
+ if(!b||sid!==b.sid){mine&&mine.remove();sp.querySelectorAll('.n1-after').forEach(x=>x.remove());sp.querySelectorAll('.n1-hit').forEach(x=>x.classList.remove('n1-hit'));return}
+ b.bl.forEach(k=>{const x=sp.querySelector('[data-bk="'+k+'"]');x&&x.classList.add('n1-hit')});
+ if(mine&&!force)return;mine&&mine.remove();sp.querySelectorAll('.n1-after').forEach(x=>x.remove());
+ const kt=sp.querySelector('.kt-back:not(.n1-back)');kt&&kt.remove();
+ const q=QM.get(b.qid);const bar=document.createElement('div');bar.className='kt-back n1-back';
+ bar.innerHTML=`<button type="button" class="pri sm" data-redo>讀完了，回去重做這題 ▸</button><span class="small mute">亮起來的是和這題最有關的段落</span><button type="button" class="sm n1-x" data-x aria-label="關閉這條">×</button>${q?`<details class="n1-qd"><summary class="small">看題目</summary><p class="small">${esc(q.q)}</p></details>`:''}`;
+ sp.insertBefore(bar,sp.firstChild);
+ bar.querySelector('[data-redo]').onclick=()=>n1Redo(b);
+ /* 最後一段亮的下面也放一顆，讀完不用捲回頂端 */
+ const hs=[...sp.querySelectorAll('.n1-hit')],last=hs[hs.length-1];
+ if(last&&!sp.querySelector('.n1-after')){const a=document.createElement('div');a.className='n1-after';a.innerHTML='<button type="button" class="sm" data-redo>讀完了，回去重做這題 ▸</button>';last.after(a);a.querySelector('button').onclick=()=>n1Redo(b)}
+ bar.querySelector('[data-x]').onclick=()=>{sessionStorage.removeItem('n1Back');n1Arrive()};
+ const first=sp.querySelector('.n1-hit');if(first)setTimeout(()=>first.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),140)}
+/* 回原頁，在原頁跳出這一題重新作答（原頁多半已經是作答完的狀態，不能再點一次） */
+function n1Redo(b){sessionStorage.removeItem('n1Back');const q=QM.get(b.qid);
+ const show=()=>{if(!q)return;scrollTo({top:b.y||0,behavior:'instant'});
+  const {box,close}=openDlg(`<h2 style="margin:0 0 4px">重做這題</h2><p class="small mute" style="margin:0 0 12px">剛讀完課本，再試一次。</p><div class="n1-q"></div>${btnRow([['關閉','']])}`,'重做這題');
+  box.classList.add('n1-dlg');box.addEventListener('cancel',close);box.querySelector('[data-i="0"]').onclick=close;
+  qBlock(box.querySelector('.n1-q'),q,{noMeta:false});box.focus()};
+ if(!b.from||b.from===location.hash){show();return}
+ location.hash=b.from;let n=0;const t=setInterval(()=>{if(location.hash===b.from&&document.querySelector('#app main,#app section')||++n>40){clearInterval(t);setTimeout(show,300)}},50)}
+
+MODINIT.push(()=>{const app=document.getElementById('app')||document.body;let t=0;
+ new MutationObserver(()=>{cancelAnimationFrame(t);t=requestAnimationFrame(()=>{try{n1Arrive()}catch(e){console.error(e)}})}).observe(app,{childList:true,subtree:true});
+ /* 離開課本（不是按重做）就把這次的記錄清掉，避免下次進同一節又冒出來 */
+ addEventListener('hashchange',()=>{if(!location.hash.startsWith('#book')&&n1Get())sessionStorage.removeItem('n1Back')});
+ /* 強化既有連結：答錯題目裡的「相關觀念」與 a_qext 的「到課本這一節」也走同一套 */
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.cxw a.cx,.a_bn a[href^="#book-"]');if(!a||e.target.closest('[data-rm]'))return;
+  const host=a.closest('[data-n1q]');if(!host)return;const q=QM.get(host.dataset.n1q);const sid=a.getAttribute('href').slice(6);if(!q||!SEC.has(sid))return;
+  e.preventDefault();const m=host.dataset.n1m;n1Go(q,m===''?null:+m,sid)})});
+
+/* ==== tools/mods\n2_todo.js ==== */
+/* 考前衝刺計畫：首頁倒數卡下方「今天的待辦」（每天排一次，勾選狀態存 S.settings.n2td[日期]） */
+const N2_SP=7;
+function n2Mc(sid){return secQs(sid).filter(q=>q.type==='mc')}
+function n2TodayN(sid){const t0=dayStart(0);return n2Mc(sid).filter(q=>{const p=S.prog[q.id];return p&&p.last>=t0}).length}
+function n2Pick(sid,n){const pri=id=>{const p=S.prog[id];return !p||!p.n?1:(p.w>p.c||p.st===0)?0:2};
+ return n2Mc(sid).map(q=>q.id).sort((a,b)=>pri(a)-pri(b)||Math.random()-.5).slice(0,n)}
+function n2Build(p){const sp=p.D<=N2_SP,it=[];const used=new Set();
+ if(!sp){const un=SORD.filter(id=>!(S.bnotes[id]||{}).r);
+  if(un.length){const L=Math.max(1,p.D-N2_SP),k=Math.min(3,Math.max(1,Math.ceil(un.length/L)));
+   un.map((id,i)=>({id,i,f:SEC.get(id).s.freq||0})).sort((a,b)=>b.f-a.f||a.i-b.i).slice(0,k).forEach(x=>{it.push({k:'r',sid:x.id});used.add(x.id)})}}
+ const wk=weakList().filter(o=>!used.has(o.sid)).slice(0,sp?3:2);
+ wk.forEach(o=>{const n=Math.min(sp?12:10,n2Mc(o.sid).length);if(n){it.push({k:'w',sid:o.sid,n});used.add(o.sid)}});
+ const hn=sp?2:(wk.length<2?1:0);
+ if(hn){const hot=[];for(const id of SORD){const s=SEC.get(id).s;if(!s.freq||used.has(id))continue;const a=secAcc(id);if(a&&a.n>=5&&a.r>=85)continue;hot.push([id,s.freq])}
+  hot.sort((a,b)=>b[1]-a[1]).slice(0,hn).forEach(([id])=>{const n=Math.min(10,n2Mc(id).length);if(n){it.push({k:'h',sid:id,n});used.add(id)}})}
+ if(dueIds().length)it.push({k:'d'});
+ return {ex:p.ex,sp,it,dn:{}}}
+function n2Day(p){const A=S.settings.n2td=S.settings.n2td||{};const d=today();let x=A[d];
+ if(!x||x.ex!==p.ex||x.sp!==(p.D<=N2_SP)){x=A[d]=n2Build(p);const ks=Object.keys(A).sort();if(ks.length>14)ks.slice(0,ks.length-14).forEach(k=>delete A[k]);save('settings')}
+ return x}
+const n2Key=t=>t.k+':'+(t.sid||'');
+function n2Auto(t){if(t.k==='r')return !!(S.bnotes[t.sid]||{}).r;if(t.k==='d')return dueIds().length===0;return n2TodayN(t.sid)>=t.n}
+function n2Row(t,x){const key=n2Key(t),au=n2Auto(t),ok=au||!!x.dn[key];let tx='',sub='',btn='';
+ if(t.k==='d'){const n=dueIds().length;tx='複習到期的錯題';sub=n?'還有 '+n+' 題':'都複習完了';btn=n?'<button class="sm" data-n2go>開始</button>':''}
+ else{const s=SEC.get(t.sid).s,a=secAcc(t.sid);
+  if(t.k==='r'){tx='讀〈'+esc(s.title)+'〉';sub=s.freq?'歷屆考過 '+s.freq+' 題':'還沒讀過';btn=`<a class="n2-a" href="#book-${esc(t.sid)}">去讀</a>`}
+  else{const dn=Math.min(t.n,n2TodayN(t.sid));tx=(t.k==='w'?'練弱點〈':'練高頻〈')+esc(s.title)+'〉';
+   sub=t.n+' 題・'+(a?'正確率 '+a.r+'%':'還沒練過')+(t.k==='h'?'・考過 '+s.freq+' 題':'')+(dn?'・今天已寫 '+dn+' 題':'');btn=ok?'':'<button class="sm" data-n2go>開始</button>'}}
+ return `<li class="n2-it${ok?' ok':''}" data-k="${esc(key)}"><label><input type="checkbox" ${ok?'checked':''} ${au?'disabled':''} aria-label="完成：${tx.replace(/<[^>]+>/g,'')}"><span><b>${tx}</b><small class="mute">${sub}</small></span></label>${btn}</li>`}
+function n2Card(){const p=planInfo();if(!p||p.D<=0)return '';const x=n2Day(p);
+ const tot=x.it.length,dn=x.it.filter(t=>n2Auto(t)||x.dn[n2Key(t)]).length;
+ const head=`<div class="n2-hd"><h2>今天的待辦${x.sp?'<span class="n2-sp">衝刺模式</span>':''}</h2><span class="small mute">${tot?dn+' / '+tot+' 完成':''}</span></div>`;
+ const tip=x.sp?'考前 '+N2_SP+' 天：不讀新的節，只練弱點和最常考的觀念。':'先讀還沒讀的高頻章節，再練正確率低的觀念。';
+ if(!tot)return `<div class="card n2">${head}<p class="small mute">今天沒有要排的項目：課本都讀完、也沒有明顯弱點。寫一份整份模擬考試試手感吧！</p></div>`;
+ return `<div class="card n2">${head}<p class="small mute n2-tip">${tip}</p><ul class="n2-l">${x.it.map(t=>n2Row(t,x)).join('')}</ul>${dn>=tot?'<p class="n2-done">今天的待辦都完成了，休息一下吧！</p>':''}</div>`}
+function n2Bind(box){const p=planInfo();if(!p)return;const x=n2Day(p);
+ box.querySelectorAll('.n2-it').forEach(li=>{const key=li.dataset.k,t=x.it.find(t=>n2Key(t)===key);if(!t)return;
+  const cb=li.querySelector('input');cb.onchange=()=>{if(cb.checked)x.dn[key]=1;else delete x.dn[key];save('settings');n2Paint(true)};
+  const b=li.querySelector('[data-n2go]');if(b)b.onclick=()=>{if(t.k==='d')return startReview(dueIds());
+   const ids=n2Pick(t.sid,t.n);if(!ids.length)return toast('這一節還沒有題目');startIds(ids,'practice',(t.k==='w'?'弱點練習・':'高頻練習・')+SEC.get(t.sid).s.title)}})}
+function n2Paint(force){const w=document.querySelector('.planwrap');if(!w)return;
+ const em=w.querySelector('.pl-empty');
+ if(em){if(!em.querySelector('.n2-hint')){const h=document.createElement('p');h.className='small mute n2-hint';h.textContent='填好後，這裡每天會排出「今天的待辦」：要讀哪幾節、練哪些弱點題、複習多少錯題。';const t=em.querySelector('div');t&&t.appendChild(h)}w.querySelector('.n2')?.remove();return}
+ let el=w.querySelector('.n2');if(el&&!force)return;
+ const html=n2Card();if(!html){el&&el.remove();return}
+ const tmp=document.createElement('div');tmp.innerHTML=html;const nu=tmp.firstElementChild;
+ el?el.replaceWith(nu):w.appendChild(nu);n2Bind(nu)}
+MODINIT.push(()=>{const _vh=V.home;V.home=function(){const r=_vh.apply(this,arguments);try{n2Paint(true)}catch(e){console.error(e)}return r};try{n2Paint(true)}catch(e){console.error(e)}});
+
+/* ==== tools/mods\n3_essay.js ==== */
+/* n3_ 非選題（問答題）計時練習：#essay 抽題計時作答 → 存成作答紀錄（mode:'essay'）→ 成績頁加參考答題架構、自評（b_self）、AI 批改（只在 Claude 版） */
+(()=>{
+const EQ=()=>allQ().filter(q=>q.type==='essay');
+const CF=()=>(S.settings.n3=S.settings.n3||{exam:'',subj:'',lim:20});
+const wc=t=>String(t||'').replace(/\s/g,'').length;
+const cut=(t,n)=>{t=String(t||'').trim();return t.length>n?t.slice(0,n)+'…':t};
+let sv=0;const saveLater=()=>{clearTimeout(sv);sv=setTimeout(()=>save('settings'),2500)};
+let tk=0;
+const aiOK=()=>typeof AI!=='undefined'&&!(AI&&AI.local);/* GitHub 版（本機 AI）不顯示；沒 AI 時由 .noai .ai 隱藏 */
+
+/* ---------- 參考答題架構 ---------- */
+function frame(q){
+ const ref=String(q.ref||''),pts=q.points||[];
+ const comp=/作文|為題|命題/.test(q.q)&&q.subj==='國語文能力測驗';
+ const parts=ref.split(/(?=(?:^|[\n。：])?[一二三四五六七八九十]{1,2}、)/).map(s=>s.replace(/^[\n。：]/,'').trim()).filter(Boolean);
+ let lead='',secs=[];
+ parts.forEach(p=>{if(/^[一二三四五六七八九十]{1,2}、/.test(p))secs.push(p);else if(!secs.length)lead+=p});
+ const ttl=s=>cut(s.replace(/^[一二三四五六七八九十]{1,2}、/,'').split(/[：:。；（(]/)[0],26);
+ const sents=ref.replace(/[一二三四五六七八九十]{1,2}、/g,'').split(/[。；\n]/).map(s=>s.replace(/^[（(]\d+[）)]/,'').trim()).filter(s=>s.length>6);
+ const exs=sents.filter(s=>/例如|譬如|舉例|比如|例：|如：/.test(s)).slice(0,3);
+ const aps=sents.filter(s=>!exs.includes(s)&&/應用|影響|啟示|教學上|教師(可|應|宜)|實務|因此|有助|促進|意義/.test(s)).slice(0,3);
+ const H=(n,t,body,gen)=>`<li><b><i>${n}</i>${t}</b>${gen?`<p class="small mute">${body}</p>`:body}</li>`;
+ const ul=a=>'<ul>'+a.map(x=>'<li>'+esc(cut(x,90))+'</li>').join('')+'</ul>';
+ let h;
+ if(comp){h=H(1,'審題立意',secs.length?ul(secs.slice(0,2).map(ttl)):'',!secs.length)+H(2,'起：點出現象或題旨','開頭兩三句就扣題，不要繞圈。',1)+H(3,'承：說明內涵與價值',pts[0]?ul([pts[0]]):'',!pts[0])+H(4,'轉：正反例證','用一兩個具體事例（古今人物、教育現場、生活經驗）。',1)+H(5,'合：回扣自身與期許','結尾具體可行，避免說教口號。',1);
+  if(secs.length)h+=`<li><b><i>＋</i>參考答案的寫作要領</b>${ul(secs.map(ttl))}</li>`}
+ else{
+  h=H(1,'定義・破題',lead?'<p>'+esc(cut(lead,140))+'</p>':'先用一兩句說明關鍵名詞的意思，點出題目要你回答什麼。',!lead)
+  +H(2,'分點論述',secs.length?ul(secs.map(ttl)):pts.length?ul(pts):'',!(secs.length||pts.length))
+  +H(3,'舉例',exs.length?ul(exs):'舉一個教學現場或生活中的具體例子（學生、班級、課堂情境）。',!exs.length)
+  +H(4,'應用・影響',aps.length?ul(aps):'說明對教學、輔導或學生的影響，教師可以怎麼做。',!aps.length)
+  +H(5,'結語','回扣題目，用一句話總結你的看法或做法。',1)}
+ return `<div class="n3-frame"><div class="small mute">參考答題架構（從參考答案整理，灰字是通用提示）</div><ol>${h}</ol></div>`}
+const GEN=`<ol class="n3-gen"><li><b>定義・破題</b>：先說明關鍵名詞，點出題目要問什麼。</li><li><b>分點論述</b>：用「一、二、三」列出理論或做法，每點一句主張＋一句說明。</li><li><b>舉例</b>：放一個教學現場的具體例子。</li><li><b>應用・影響</b>：對教學、輔導或學生的意義，教師可以怎麼做。</li><li><b>結語</b>：回扣題目，一句話總結。</li></ol>`;
+
+/* ---------- 練習頁 ---------- */
+function used(c){return (c.acc||0)+(c.run?Date.now()-c.run:0)}
+V.essay=()=>{clearInterval(tk);const c=CF();if(c.cur&&!QM.get(c.cur.qid))c.cur=null;c.cur?write():setup()};
+function setup(){const c=CF(),all=EQ();
+ const exams=[...new Set(all.map(q=>q.exam))];
+ const subs=[...new Set(all.filter(q=>!c.exam||q.exam===c.exam).map(q=>q.subj))];if(c.subj&&!subs.includes(c.subj))c.subj='';
+ const pool=all.filter(q=>(!c.exam||q.exam===c.exam)&&(!c.subj||q.subj===c.subj));const done=pool.filter(q=>P(q.id).essay).length;
+ const his=S.atts.filter(a=>a.mode==='essay').slice(-30).reverse();
+ $('#app').innerHTML=`<main><div class="wrap n3"><h1>非選題練習</h1><p class="mute">選科目抽一題，限時寫完再對照參考架構、自評${'<span class="ai">、請 AI 批改</span>'}。</p>
+ <div class="card n3-set"><div class="grid2"><div><h3>考試</h3><div class="chips">${[['','全部'],...exams.map(e=>[e,e])].map(([v,t])=>`<button data-n3e="${esc(v)}" class="${c.exam===v?'on':''}">${esc(t)}</button>`).join('')}</div>
+ <h3>科目</h3><select id="n3s" aria-label="科目"><option value="">全部科目</option>${subs.map(s=>`<option ${c.subj===s?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+ <div><h3>作答時間</h3><div class="chips">${[[15,'15 分'],[20,'20 分'],[30,'30 分'],[0,'不計時']].map(([v,t])=>`<button data-lim="${v}" class="${c.lim===v?'on':''}">${t}</button>`).join('')}</div>
+ <p class="small mute">時間到會提醒，但不會強制交卷。</p></div></div>
+ <div class="row" style="margin-top:14px;align-items:center"><button class="pri" id="n3go" ${pool.length?'':'disabled'}>隨機抽一題</button><span class="small mute">共 ${pool.length} 題，寫過 ${done} 題（優先抽沒寫過的）</span></div></div>
+ <details class="card n3-list"><summary>自己挑題目（${pool.length} 題）</summary><div class="list" id="n3l"></div></details>
+ <div class="card"><h2>我寫過的答案</h2>${his.length?`<div class="scroll"><table class="n3-his"><thead><tr><th>日期</th><th>題目</th><th>字數</th><th>自評</th><th class="ai">AI</th></tr></thead><tbody>${his.map(hRow).join('')}</tbody></table></div><p class="small mute">也會列在「作答紀錄」的歷次作答裡。</p>`:'<p class="mute">還沒有紀錄，抽一題開始寫吧。</p>'}</div></div></main>`;
+ $$('[data-n3e]').forEach(b=>b.onclick=()=>{c.exam=b.dataset.n3e;c.subj='';save('settings');setup()});
+ $('#n3s').onchange=e=>{c.subj=e.target.value;save('settings');setup()};
+ $$('[data-lim]').forEach(b=>b.onclick=()=>{c.lim=+b.dataset.lim;save('settings');$$('[data-lim]').forEach(x=>x.classList.toggle('on',x===b))});
+ $('#n3go').onclick=()=>{const fresh=pool.filter(q=>!P(q.id).essay),from=fresh.length?fresh:pool;begin(from[Math.floor(Math.random()*from.length)])};
+ const dl=$('.n3-list');dl.ontoggle=()=>{if(!dl.open||dl.dataset.f)return;dl.dataset.f=1;$('#n3l').innerHTML=pool.map(q=>`<button class="n3-pick" data-q="${esc(q.id)}"><span class="tag">${esc(q.exam)}｜${esc(q.subj)}${q.year?'｜'+q.year:''}</span>${P(q.id).essay?'<span class="tag n3-done">寫過</span>':''}<span>${esc(cut(q.q,70))}</span></button>`).join('');$$('.n3-pick').forEach(b=>b.onclick=()=>begin(QM.get(b.dataset.q)))}}
+function hRow(a){const q=QM.get(a.qids[0]);if(!q)return '';const s=a.self&&a.self[q.id],ai=a.n3ai&&a.n3ai.sc;
+ return `<tr><td>${esc(a.day)}</td><td><a href="#result-${esc(a.id)}">${esc(cut(q.q.replace(/^題目：/,''),34))}</a><div class="small mute">${esc(q.subj)}</div></td><td>${wc(a.ans[0])}</td><td>${s?s[0]+'/'+s[1]:'<span class="mute">—</span>'}</td><td class="ai">${ai!=null?esc(ai)+'/10':'<span class="mute">—</span>'}</td></tr>`}
+function begin(q){if(!q)return;const c=CF();c.cur={qid:q.id,text:'',acc:0,run:Date.now(),lim:c.lim*60,warn:0};save('settings');write()}
+function write(){const c=CF(),cur=c.cur,q=QM.get(cur.qid);
+ const past=S.atts.filter(a=>a.mode==='essay'&&a.qids[0]===q.id);
+ $('#app').innerHTML=`<main><div class="wrap n3"><div class="n3-bar" role="group" aria-label="計時"><span class="n3-t" id="n3t" aria-live="off"></span><span class="small mute" id="n3w"></span><span class="n3-sp"></span><button class="sm" id="n3p"></button><button class="sm" id="n3x">放棄這題</button><button class="sm pri" id="n3done">交卷</button></div>
+ <div class="card"><div class="small mute">${esc(q.exam)}｜${esc(q.subj)}${q.src==='past'?'｜'+esc(pname(q))+' 第 '+esc(q.no)+' 題':''}${past.length?`｜<a href="#result-${esc(past[past.length-1].id)}">這題你寫過 ${past.length} 次</a>`:''}</div>
+ <p class="qt n3-q">${esc(q.q)}</p>${figHTML(q)}</div>
+ <div class="n3-pause" id="n3pz" hidden>已暫停，按「繼續」接著寫。</div>
+ <textarea id="n3a" class="n3-a" aria-label="作答區" placeholder="在這裡作答。建議先列大綱：定義 → 分點論述 → 舉例 → 應用與影響 → 結語。">${esc(cur.text||'')}</textarea>
+ <details class="n3-tip"><summary>通用作答架構提示</summary>${GEN}</details></div></main>`;
+ const ta=$('#n3a'),tt=$('#n3t'),wl=$('#n3w');
+ const paint=()=>{const u=used(cur)/1000,run=!!cur.run;let s;
+  if(cur.lim){const l=cur.lim-u;s=l>=0?'剩 '+fmt(l):'超時 '+fmt(-l);tt.classList.toggle('over',l<0);tt.classList.toggle('low',l>=0&&l<120);
+   if(l<0&&!cur.warn){cur.warn=1;save('settings');beep();toast('時間到了！可以繼續寫完再交卷。')}}else s='已寫 '+fmt(u);
+  tt.textContent=s;$('#n3p').textContent=run?'暫停':'繼續';ta.readOnly=!run;$('#n3pz').hidden=run};
+ const wcp=()=>{wl.textContent=wc(ta.value)+' 字'};
+ ta.oninput=()=>{cur.text=ta.value;wcp();saveLater()};
+ $('#n3p').onclick=()=>{if(cur.run){cur.acc=used(cur);cur.run=0}else cur.run=Date.now();save('settings');paint();if(cur.run)ta.focus()};
+ $('#n3x').onclick=async()=>{const r=await ask('<h3>放棄這題？</h3><p>寫到一半的內容不會保存。</p>',[['取消',''],['放棄','pri']]);if(r!==1)return;clearInterval(tk);c.cur=null;save('settings');setup()};
+ $('#n3done').onclick=async()=>{if(!wc(ta.value)){const r=await ask('<h3>還沒寫任何字</h3><p>確定要交卷嗎？</p>',[['回去寫',''],['交卷','pri']]);if(r!==1)return}submit()};
+ wcp();paint();clearInterval(tk);tk=setInterval(()=>{if(location.hash!=='#essay'||!CF().cur){clearInterval(tk);if(cur.run){cur.acc=used(cur);cur.run=0;save('settings')}return}paint()},1000);
+ if(cur.run)ta.focus()}
+function submit(){const c=CF(),cur=c.cur,q=QM.get(cur.qid);clearInterval(tk);clearTimeout(sv);
+ const text=$('#n3a').value,dur=Math.round(used(cur)/1000);
+ const a={id:'a'+Date.now(),t:Date.now(),day:today(),label:'非選題練習・'+q.subj,paper:'',mode:'essay',qids:[q.id],ans:[text],flag:[false],c:0,m:0,n:1,dur,qt:{0:dur},bys:{},lim:cur.lim||0};
+ if(text.trim())P(q.id).essay=text;
+ S.atts.push(a);c.cur=null;save('settings','prog','att:'+a.id);location.hash='result-'+a.id}
+
+/* ---------- 成績頁（非選題練習） ---------- */
+function aiPrompt(q,a){const t=a.ans[0]||'';return `你是台灣教師檢定與教師甄試的閱卷委員。請依參考要點批改下面這題申論題，評分要嚴謹但具體。\n題目：${q.q}\n參考答案：${q.ref}\n評分要點：${(q.points||[]).map((x,i)=>(i+1)+'. '+x).join('；')}\n作答時間：${fmt(a.dur)}${a.lim?'（限時 '+Math.round(a.lim/60)+' 分）':''}，字數：${wc(t)}\n考生作答：${t}\n\n請用繁體中文、台灣用語回覆，不要用 Markdown 符號（不要 # 或 **），依下面格式：\n分數：X / 10\n要點檢核：每個評分要點一行，寫「・要點 → 有寫到／部分／沒寫到」\n優點：一兩句\n需要加強：用「・」條列缺漏或不精確的地方\n修改建議：具體說怎麼改，並給一到兩句可直接套用的示範句\n架構建議：是否有定義、分點、舉例、應用影響與結語`}
+function enhance(id){const a=S.atts.find(x=>x.id===id);if(!a||a.mode!=='essay')return;const q=QM.get(a.qids[0]);if(!q)return;
+ const st=$$('.hero .stats3>div');if(st[0])st[0].innerHTML=`<div class="small">字數</div><div class="big">${wc(a.ans[0])}</div>`;
+ if(st[1]&&a.lim){const ov=a.dur>a.lim;st[1].insertAdjacentHTML('beforeend',`<div class="small">${ov?'超時 '+fmt(a.dur-a.lim):'限時 '+Math.round(a.lim/60)+' 分內完成'}</div>`)}
+ if(st[2]){const l=st[2].querySelector('.small');if(l)l.textContent='問答題'}
+ const redo=$('#redo');if(redo){redo.textContent='再練一題';redo.onclick=e=>{e.stopImmediatePropagation();location.hash='essay'}}
+ const gh=$('.hero .ghost');if(gh){gh.textContent='換科目';gh.onclick=()=>{location.hash='essay'}}
+ const cd=$('.hero .card');if(cd)cd.classList.add('n3-hc');cd.innerHTML=`<h3>這次練習</h3><div class="small mute">${esc(q.exam)}｜${esc(q.subj)}</div><div class="n3-hq">${esc(cut(q.q,90))}</div><div class="small mute">下方先看參考答題架構，再勾評分要點自評${'<span class="ai">，也可以請 AI 批改</span>'}。</div>`;
+ const flt=$('#flt');if(flt)flt.style.display='none';
+ const it=$('#rl .item');if(!it)return;
+ const lab=[...it.querySelectorAll('.small.mute')].find(x=>/^參考答案/.test(x.textContent));
+ if(lab)lab.insertAdjacentHTML('beforebegin',frame(q));
+ const g=it.querySelector('[data-grade]');if(g)g.closest('.row').style.display='none';
+ if(!aiOK())return;
+ const pts=it.querySelector('.pts');if(!pts)return;
+ pts.insertAdjacentHTML('afterend',`<div class="n3-ai ai"><div class="row"><button class="sm pri" data-n3ai>${a.n3ai?'重新請 AI 批改':'請 AI 批改'}</button><span class="small mute">依參考要點給分數與具體建議</span></div><div class="n3-aiout" aria-live="polite"></div></div>`);
+ const out=it.querySelector('.n3-aiout'),btn=it.querySelector('[data-n3ai]');
+ if(a.n3ai)out.textContent=a.n3ai.text;
+ btn.onclick=async()=>{if(!AI){out.textContent='AI 還沒準備好，等一下再試。';return}if(!String(a.ans[0]||'').trim()){out.textContent='這次沒有寫答案，AI 沒辦法批改。';return}
+  btn.disabled=true;out.textContent='批改中…';
+  try{const r=await AI(aiPrompt(q,a),{onText:({text})=>{out.textContent=text}});const text=r.text||'';out.textContent=text;
+   const m=/分數[：:]\s*(\d+(?:\.\d+)?)/.exec(text);a.n3ai={text,t:Date.now(),sc:m?+m[1]:null};save('att:'+a.id);btn.textContent='重新請 AI 批改'}
+  catch(e){out.textContent=e&&e.code==='rate_limited'?'AI 還在回答上一個問題，等一下再試。':e&&e.code==='not_granted'?'沒有開啟 AI 權限。':'AI 暫時無法回應。'}
+  btn.disabled=false}}
+const _n3Sr=showResult;showResult=function(id){const r=_n3Sr.apply(this,arguments);try{enhance(id)}catch(e){console.error('n3_essay',e)}return r};
+
+MODINIT.push(()=>{NAVG.essay='prac';VT.essay='非選題練習';
+ const st=$('.sn-sub a[data-v="start"]');if(st&&!$('.sn-sub a[data-v="essay"]'))st.insertAdjacentHTML('afterend','<a href="#essay" data-v="essay">非選題練習</a>');
+ if(location.hash==='#essay')navOn('essay')});
+})();
+
+/* ==== tools/mods\n4_social.js ==== */
+/* ===== n4_ 讀書會「一起讀」即時房間＋知識家園好友參觀 =====
+   Firestore：groups/{gid}/presence/{uid}、homes/{uid}、homes/{uid}/notes/{from_日期}（規則見 tools/n4_rules_patch.md） */
+const N4={room:'',pick:'',st:0,last:'',lastW:0,live:false,hb:null,tr:null,un:null,rows:{},tk:null,visit:null,vRoom:'yard',vData:null,hT:null};
+const N4_OFF=180000,N4_HB=60000;
+const n4Ok=()=>!!(typeof FB!=='undefined'&&FB&&FB.db&&fbUser);
+const n4Ms=t=>t&&t.toMillis?t.toMillis():0;
+const n4Name=()=>(myName||'同學').slice(0,20);
+const n4Day=()=>today().replace(/-/g,'');
+const n4Min=ms=>{const m=Math.max(0,Math.floor(ms/60000));return m<1?'剛開始':m<60?m+' 分鐘':Math.floor(m/60)+' 小時 '+(m%60)+' 分'};
+function n4Gate(head,what){
+ if(typeof FB==='undefined'||!FB){$('#app').innerHTML=head+`<main><div class="wrap"><div class="card"><h2>需要登入</h2><p>${what}需要帳號。網站的帳號功能還沒開通，開通後登入就能用。</p></div></div></main>`;return false}
+ if(!fbUser){$('#app').innerHTML=head+`<main><div class="wrap"><div class="card"><h2>需要登入</h2><p>${what}需要帳號，登入後才能使用。</p><button class="pri" id="n4-login">登入／註冊</button></div></div></main>`;$('#n4-login').onclick=doLogin;return false}
+ return true}
+
+/* ---------- 一、讀書會一起讀 ---------- */
+function n4Doing(){const h=(location.hash||'#home').slice(1);let t;
+ if(h.startsWith('book')){const id=h.slice(5);t=id&&SEC.has(id)?'課本・'+SEC.get(id).s.title:'翻課本'}
+ else if(h==='exam')t=E&&!E.done?'練習・'+(E.label||'作答中'):'練習中';
+ else if(h.startsWith('result'))t='看成績與解析';
+ else if(h==='studyroom')t='在一起讀房間';
+ else t=VT[h]?'看'+VT[h]:'在網站上';
+ return t.slice(0,40)}
+const n4Ref=gid=>FB.db.doc('groups/'+gid+'/presence/'+fbUser.uid);
+function n4Write(force){if(!N4.room||!n4Ok())return;if(document.visibilityState!=='visible'&&!force)return;
+ const d=n4Doing(),now=Date.now();if(!force&&N4.live&&d===N4.last&&now-N4.lastW<N4_HB-5000)return;
+ if(!force&&now-N4.lastW<10000){clearTimeout(N4.tr);N4.tr=setTimeout(()=>n4Write(false),10000-(now-N4.lastW));return}
+ N4.last=d;N4.lastW=now;const ref=n4Ref(N4.room),full=()=>ref.set({name:n4Name(),doing:d,at:FB.TS(),st:FB.TS()}).then(()=>{N4.live=true});
+ (N4.live?ref.update({name:n4Name(),doing:d,at:FB.TS()}).catch(full):full()).catch(e=>{console.warn('n4',e);if(e&&e.code==='permission-denied'){toast('沒辦法進入房間：你可能已經不是這個讀書會的成員');n4Leave(true)}})}
+function n4Join(gid){if(!n4Ok()||!S.groups.some(g=>g.id===gid))return;if(N4.room&&N4.room!==gid)n4Leave(true);
+ if(N4.room!==gid){N4.room=gid;N4.live=false;N4.lastW=0;try{sessionStorage.setItem('n4-room',gid)}catch(e){}}
+ n4Write(true);clearInterval(N4.hb);N4.hb=setInterval(()=>n4Write(false),N4_HB);n4Nav()}
+function n4Leave(quiet){const gid=N4.room;clearInterval(N4.hb);clearTimeout(N4.tr);N4.hb=null;N4.room='';N4.live=false;try{sessionStorage.removeItem('n4-room')}catch(e){}
+ if(gid&&n4Ok())n4Ref(gid).delete().catch(()=>{});n4Nav();if(!quiet)toast('已離開房間')}
+function n4Nav(){const a=$('.sn-sub a[data-v="studyroom"]');if(a)a.classList.toggle('n4-in',!!N4.room)}
+function n4Stop(){if(N4.un){N4.un();N4.un=null}clearInterval(N4.tk);N4.tk=null}
+function n4Paint(){const box=$('#n4-ppl');if(!box)return;const now=Date.now(),me=fbUser&&fbUser.uid;
+ const rows=Object.entries(N4.rows).map(([id,p])=>({id,...p})).filter(p=>p.id===me&&N4.room||now-n4Ms(p.at)<N4_OFF).sort((a,b)=>(a.id===me?-1:b.id===me?1:n4Ms(a.st)-n4Ms(b.st)));
+ const c=$('#n4-cnt');if(c)c.textContent=rows.length?'目前 '+rows.length+' 人在線':'';
+ box.innerHTML=rows.map(p=>{const st=n4Ms(p.st)||now;return `<div class="n4-p${p.id===me?' me':''}"><span class="n4-av" aria-hidden="true">${esc((p.name||'同')[0])}</span><div class="n4-pt"><b>${esc(p.name||'同學')}${p.id===me?'（我）':''}</b><span class="n4-do">${esc(p.id===me?n4Doing():p.doing||'在線上')}</span></div><span class="n4-tm"><small>這次讀了</small>${n4Min(now-st)}</span></div>`}).join('')||'<p class="mute small">現在沒有其他人在房間裡。先開始讀，夥伴進來就會看到你。</p>'}
+V.studyroom=()=>{n4Stop();const head=`<section class="band" style="--c:#1f4e5f"><div class="wrap"><h1 style="margin:0 0 8px">一起讀</h1><p>進入讀書會的房間，就能即時看到夥伴正在讀哪一節、練習哪一科，以及這次讀了多久。</p></div></section>`;
+ if(!n4Gate(head,'一起讀'))return;
+ if(!S.groups.length){$('#app').innerHTML=head+`<main><div class="wrap"><div class="card"><p>你還沒加入讀書會。先到<a href="#groups">讀書會</a>建立或加入一個。</p></div></div></main>`;return}
+ if(N4.room&&!S.groups.some(g=>g.id===N4.room))n4Leave(true);
+ const gid=N4.pick&&S.groups.some(g=>g.id===N4.pick)?N4.pick:N4.room;N4.pick='';
+ if(!gid){$('#app').innerHTML=head+`<main><div class="wrap"><h2>選一個讀書會的房間</h2><div class="n4-gl">${S.groups.map(g=>`<button class="n4-g" data-n4in="${esc(g.id)}"><b>${esc(g.name)}</b><span class="small mute">進入房間</span></button>`).join('')}</div></div></main>`;
+  $$('[data-n4in]').forEach(b=>b.onclick=()=>{N4.pick=b.dataset.n4in;V.studyroom()});return}
+ const g=S.groups.find(x=>x.id===gid);n4Join(gid);
+ $('#app').innerHTML=head+`<main><div class="wrap"><div class="card n4-room"><div class="n4-rh"><div><h2 style="margin:0">${esc(g.name)}</h2><span class="small mute" id="n4-cnt"></span></div><div class="row">${S.groups.length>1?'<button class="sm" id="n4-sw">換房間</button>':''}<button class="sm" id="n4-out">離開房間</button></div></div>
+ <div class="n4-ppl" id="n4-ppl"><p class="mute small">連線中…</p></div>
+ <p class="small mute n4-tip">在房間裡時，你在網站上讀的課本小節、練習的科目會讓同組成員看到（不會顯示作答內容）。可以直接去讀書，換頁也會留在房間；按「離開房間」或關掉網頁就會下線。超過 3 分鐘沒有動靜會顯示為離線。</p>
+ <div class="row"><a class="btn pri sm" href="#book">去讀課本</a><a class="btn sm" href="#review">去寫題目</a></div></div></div></main>`;
+ $('#n4-out').onclick=()=>{n4Leave();V.studyroom()};const sw=$('#n4-sw');if(sw)sw.onclick=()=>{n4Leave(true);V.studyroom()};
+ N4.rows={};N4.un=FB.db.collection('groups/'+gid+'/presence').onSnapshot(s=>{s.docChanges().forEach(c=>{if(c.type==='removed')delete N4.rows[c.doc.id];else N4.rows[c.doc.id]=c.doc.data()});n4Paint()},e=>{const b=$('#n4-ppl');if(b)b.innerHTML='<p class="mark small">'+(e.code==='permission-denied'?'讀不到房間：你可能已經不是這個讀書會的成員。':'連線失敗：'+esc(e.message))+'</p>'});
+ N4.tk=setInterval(n4Paint,20000)};
+/* 讀書會頁每張卡片加「一起讀」按鈕 */
+function n4GBtns(){$$('#g-list .card').forEach(d=>{if(d.querySelector('[data-n4g]'))return;const cp=d.querySelector('[data-cp]'),code=d.querySelector('b.hand');if(!cp||!code)return;
+ const b=document.createElement('button');b.className='sm pri';b.dataset.n4g=code.textContent.trim();b.textContent=N4.room===b.dataset.n4g?'回到房間':'一起讀';b.onclick=()=>{N4.pick=b.dataset.n4g;go('studyroom')};cp.parentNode.insertBefore(b,cp)})}
+NAVG.studyroom='me';VT.studyroom='一起讀';
+addEventListener('hashchange',()=>{if(location.hash!=='#studyroom')n4Stop();if(N4.room)n4Write(false)});
+document.addEventListener('visibilitychange',()=>{if(N4.room&&document.visibilityState==='visible')n4Write(true)});
+addEventListener('pagehide',()=>{if(N4.room&&n4Ok()){try{n4Ref(N4.room).delete()}catch(e){}N4.live=false}});
+
+/* ---------- 二、知識家園：同步擺設、好友參觀、留言 ---------- */
+function n4HomeData(){const h=h3H(),d={};H3_FURN.forEach(f=>{const x=h.deco[f.id];if(x&&x.on)d[f.id]=String(x.at||'').slice(0,10)});const g=h3Guest();
+ return {name:n4Name(),d,pts:Math.min(1000000,Math.max(0,treePts().pts|0)),g:g?String(g.id).slice(0,20):''}}
+function n4Hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return String(h)}
+function n4HomeSync(){if(!n4Ok())return;const st=S.settings;if(st.n4homeOff)return;try{const o=n4HomeData(),k=n4Hash(JSON.stringify(o));if(st.n4hs===k)return;
+ FB.db.doc('homes/'+fbUser.uid).set({...o,at:FB.TS()}).then(()=>{st.n4hs=k;save('settings')}).catch(e=>console.warn('n4 home',e))}catch(e){console.warn('n4',e)}}
+const n4HomeSoon=()=>{clearTimeout(N4.hT);N4.hT=setTimeout(n4HomeSync,4000)};
+/* 用自己的 h3 場景函式畫別人的家：暫時換掉 S.settings.home，畫完馬上換回來 */
+function n4With(dt,fn){const st=S.settings,h0=st.home,w=window.__h3||{},p0=w.pts,f0=h3Fresh;
+ const fake={deco:{},met:{},items:{},guest:null};for(const [id,at] of Object.entries(dt.d||{}))fake.deco[id]={at:String(at||''),on:1};
+ if(dt.g&&H3_SCH.some(c=>c.id===dt.g))fake.guest={id:dt.g,in:'',out:'',talk:0,gift:''};
+ st.home=fake;w.pts=Math.max(0,+dt.pts||0);h3Fresh=new Set();
+ try{return fn()}finally{st.home=h0;w.pts=p0;h3Fresh=f0}}
+function n4VPaint(){const dt=N4.vData,pan=$('#n4-pan');if(!dt||!pan)return;let svg='',tabs='';
+ try{n4With(dt,()=>{svg=h3Scene(N4.vRoom);tabs=H3_ROOMS.map(([k,n])=>`<button role="tab" class="${k===N4.vRoom?'on':''}" aria-selected="${k===N4.vRoom}" data-n4r="${k}">${n} <small>${h3Cnt(k)}</small></button>`).join('')})}
+ catch(e){console.error('n4',e);svg='<p class="mark small" style="padding:20px">畫不出這個房間。</p>'}
+ pan.innerHTML=svg;$('#n4-rooms').innerHTML=tabs;const sw=$('#n4-scw');sw.scrollLeft=Math.max(0,(sw.scrollWidth-sw.clientWidth)/2);
+ $$('[data-n4r]').forEach(b=>b.onclick=()=>{N4.vRoom=b.dataset.n4r;n4VPaint();const n=$(`[data-n4r="${N4.vRoom}"]`);n&&n.focus({preventScroll:true})})}
+async function n4MyNotes(fid){const box=$('#n4-mine');if(!box)return;try{const q=await FB.db.collection('homes/'+fid+'/notes').where('from','==',fbUser.uid).get();
+ const xs=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>n4Ms(b.at)-n4Ms(a.at));
+ box.innerHTML=xs.length?'<p class="small mute" style="margin:12px 0 4px">我留過的話</p>'+xs.map(x=>`<div class="n4-n"><p>${esc(x.text)}</p><span class="small mute">${ago(x.at)}</span><button class="sm" data-n4dm="${esc(x.id)}">收回</button></div>`).join(''):'';
+ box.querySelectorAll('[data-n4dm]').forEach(b=>b.onclick=async()=>{try{await FB.db.doc('homes/'+fid+'/notes/'+b.dataset.n4dm).delete();n4MyNotes(fid)}catch(e){toast('收回失敗：'+e.message)}})}catch(e){box.innerHTML=''}}
+V['home-visit']=async()=>{const head=`<section class="band" style="--c:#2f7d3a"><div class="wrap"><h1 style="margin:0 0 8px">參觀好友的家園</h1><p>看看好友讀完課本後擺出來的家具，再留一句話替他加油。</p></div></section>`;
+ if(!n4Gate(head,'參觀好友的家園'))return;
+ const ids=Object.keys(FR.list||{});
+ if(!N4.visit||!FR.list[N4.visit]){N4.visit=null;$('#app').innerHTML=head+`<main><div class="wrap"><h2>想去誰家？</h2>${ids.length?`<div class="n4-gl">${ids.map(id=>`<button class="n4-g" data-n4v="${esc(id)}"><b>${esc((FR.pres[id]&&FR.pres[id].name)||FR.list[id].name||'同學')}</b><span class="small mute">參觀家園</span></button>`).join('')}</div>`:'<div class="card"><p>還沒有好友。先到<a href="#friends">好友</a>頁加好友。</p></div>'}</div></main>`;
+  $$('[data-n4v]').forEach(b=>b.onclick=()=>{N4.visit=b.dataset.n4v;N4.vRoom='yard';V['home-visit']()});return}
+ const fid=N4.visit,nm=(FR.pres[fid]&&FR.pres[fid].name)||FR.list[fid].name||'同學';
+ $('#app').innerHTML=head+`<main><div class="wrap"><div class="row n4-vh"><h2 style="margin:0">${esc(nm)} 的家園</h2><button class="sm" id="n4-back">換一位好友</button></div><div id="n4-vb"><p class="mute">載入中…</p></div></div></main>`;
+ $('#n4-back').onclick=()=>{N4.visit=null;V['home-visit']()};
+ let dt;try{const s=await FB.db.doc('homes/'+fid).get();dt=s.exists?s.data():null}catch(e){$('#n4-vb').innerHTML='<div class="card"><p>'+(e.code==='permission-denied'?'看不到這個家園：你們可能已經不是好友。':'讀取失敗：'+esc(e.message))+'</p></div>';return}
+ if(N4.visit!==fid||!$('#n4-vb'))return;
+ if(!dt){$('#n4-vb').innerHTML=`<div class="card"><p>${esc(nm)} 還沒開放家園。等對方登入後打開一次「知識家園」，這裡就看得到了。</p></div>`;return}
+ N4.vData=dt;const n=Object.keys(dt.d||{}).length;
+ $('#n4-vb').innerHTML=`<div class="h3-rooms" id="n4-rooms" role="tablist" aria-label="房間"></div><div class="card h3-sc"><i class="h3-tape" aria-hidden="true"></i><i class="h3-tape r" aria-hidden="true"></i><div class="h3-scw" id="n4-scw" tabindex="0" aria-label="好友的家園場景，可左右滑動"><div class="h3-pan" id="n4-pan"></div></div><p class="h3-cap">擺出 ${n} 件家具${dt.at?'・更新於 '+ago(dt.at):''}（唯讀，只能看不能動）</p></div>
+ <div class="card n4-note"><h3 style="margin:0 0 8px">留一句話給 ${esc(nm)}</h3><div class="row"><input id="n4-txt" maxlength="50" placeholder="50 字以內，例如：家具好多，一起加油！" style="flex:1;min-width:0"><button class="pri sm" id="n4-send">送出</button></div><p class="small mute" style="margin:6px 0 0">每天可以留一句；只有對方和你看得到，對方可以刪除。</p><div id="n4-mine"></div></div>`;
+ n4VPaint();n4MyNotes(fid);
+ $('#n4-send').onclick=async()=>{const t=$('#n4-txt').value.trim().slice(0,50);if(!t)return;const b=$('#n4-send');b.disabled=true;
+  try{await FB.db.doc('homes/'+fid+'/notes/'+fbUser.uid+'_'+n4Day()).set({from:fbUser.uid,name:n4Name(),text:t,day:n4Day(),at:FB.TS()});$('#n4-txt').value='';toast('已留言');n4MyNotes(fid)}
+  catch(e){toast(e.code==='permission-denied'?'今天已經留過言了（每天一句），或你們已經不是好友':'送出失敗：'+e.message)}b.disabled=false}};
+NAVG['home-visit']='friends';VT['home-visit']='參觀好友家園';
+/* 自己的知識家園：同步擺設＋訪客留言 */
+async function n4MyHome(){const host=$('#h3pn');if(!host||$('#n4-mh'))return;const c=document.createElement('div');c.className='card n4-mh';c.id='n4-mh';
+ if(!n4Ok()){c.innerHTML=`<h3 style="margin:0 0 6px">好友訪客</h3><p class="small mute" style="margin:0">登入後，好友可以來參觀你的家園並留言。</p>`;host.after(c);return}
+ const off=!!S.settings.n4homeOff;c.innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">好友留言</h3><label class="small"><input type="checkbox" id="n4-open"${off?'':' checked'}> 開放好友參觀我的家園</label></div><div id="n4-nl"><p class="small mute">載入中…</p></div><p class="small mute" style="margin:8px 0 0">好友只會看到你擺出來的家具和小樹，看不到筆記和作答。<a href="#home-visit">去好友家逛逛</a></p>`;host.after(c);
+ $('#n4-open').onchange=async e=>{S.settings.n4homeOff=!e.target.checked;S.settings.n4hs='';save('settings');if(e.target.checked){n4HomeSync();toast('已開放好友參觀')}else{try{await FB.db.doc('homes/'+fbUser.uid).delete()}catch(x){}toast('已關閉，好友看不到你的家園了')}};
+ const nl=$('#n4-nl');try{const q=await FB.db.collection('homes/'+fbUser.uid+'/notes').orderBy('at','desc').limit(30).get();const xs=q.docs.map(d=>({id:d.id,...d.data()}));
+  nl.innerHTML=xs.map(x=>`<div class="n4-n"><b>${esc(x.name||'同學')}</b><p>${esc(x.text)}</p><span class="small mute">${ago(x.at)}</span><button class="sm" data-n4del="${esc(x.id)}" aria-label="刪除這則留言">刪除</button></div>`).join('')||'<p class="small mute">還沒有人留言。</p>';
+  nl.querySelectorAll('[data-n4del]').forEach(b=>b.onclick=async()=>{try{await FB.db.doc('homes/'+fbUser.uid+'/notes/'+b.dataset.n4del).delete();b.closest('.n4-n').remove()}catch(e){toast('刪除失敗：'+e.message)}})}
+ catch(e){nl.innerHTML='<p class="small mute">'+(e.code==='permission-denied'?'留言功能還沒開通。':'讀不到留言：'+esc(e.message))+'</p>'}}
+
+/* ---------- 掛勾 ---------- */
+(()=>{const _v=V['home-yard'];if(_v)V['home-yard']=function(){const r=_v.apply(this,arguments);try{n4MyHome();n4HomeSync()}catch(e){console.warn('n4',e)}return r}})();
+if(typeof h3Toggle==='function'){const _t=h3Toggle;h3Toggle=function(){const r=_t.apply(this,arguments);n4HomeSoon();return r}}
+{const _fl=fbLoad;fbLoad=async function(){const r=await _fl.apply(this,arguments);try{n4HomeSoon();let g='';try{g=sessionStorage.getItem('n4-room')||''}catch(e){}if(g&&!N4.room&&S.groups.some(x=>x.id===g))n4Join(g)}catch(e){console.warn('n4',e)}return r}}
+{const _fp=frPaint;frPaint=function(){const r=_fp.apply(this,arguments);try{$$('#fr-box [data-unf]').forEach(b=>{if(b.parentNode.querySelector('[data-n4v]'))return;const x=document.createElement('button');x.className='sm';x.dataset.n4v=b.dataset.unf;x.textContent='家園';x.setAttribute('aria-label','參觀這位好友的家園');x.title='參觀家園';x.onclick=()=>{N4.visit=x.dataset.n4v;N4.vRoom='yard';go('home-visit')};b.before(x)})}catch(e){}return r}}
+MODINIT.push(()=>{
+ const a=$('.sn-sub a[data-v="groups"]');if(a&&!$('.sn-sub a[data-v="studyroom"]'))a.insertAdjacentHTML('afterend','<a href="#studyroom" data-v="studyroom">一起讀</a>');
+ const app=$('#app');if(app)new MutationObserver(()=>{if(location.hash==='#groups')requestAnimationFrame(n4GBtns)}).observe(app,{childList:true,subtree:true})});
+
+/* ==== tools/mods\n5_remind.js ==== */
+/* n5 讀書提醒：網站開著時到點跳系統通知＋加到行事曆（.ics／Google 日曆）。設定存 S.settings.remind */
+const N5_SITE='https://102938374jdk.github.io/teacher-exam-bank/';
+const n5IsClaude=()=>!!document.querySelector('meta[name="claude:search"]')||typeof db!=='undefined'&&!!db;
+const n5Url=()=>!n5IsClaude()&&/^https?:$/.test(location.protocol)?location.origin+location.pathname:N5_SITE;
+function n5R(){const s=S.settings;const r=s.remind=s.remind||{};if(!Array.isArray(r.times))r.times=['20:00'];if(!r.fired)r.fired={};if(r.exam==null)r.exam=true;return r}
+const n5Pad=n=>String(n).padStart(2,'0');
+const n5Perm=()=>typeof Notification==='undefined'?'none':Notification.permission;
+function n5Body(){const due=dueIds().length;const tl=todayLog();let p=null;try{p=planInfo()}catch(e){}
+ const a=['到期複習 '+due+' 題'];
+ if(p&&p.D>0){a.push('今天計畫寫 '+p.tq+' 題（已寫 '+p.dq+'）'+(p.ts?'、讀 '+p.ts+' 節（已讀 '+p.dsn+'）':''));a.push('距離'+p.ex+'還有 '+p.D+' 天')}
+ else a.push('今天已寫 '+tl.q+' 題、讀 '+tl.s+' 節');
+ return {text:a.join('\n'),due}}
+function n5Notify(test){const b=n5Body(),title=test?'測試通知｜讀書提醒':'該讀書囉｜教檢・教甄題庫';
+ if(n5Perm()==='granted'){try{const n=new Notification(title,{body:b.text,tag:'n5-'+today()+(test?'-t':''),lang:'zh-TW'});
+   n.onclick=()=>{try{window.focus()}catch(e){}location.hash=b.due?'#review':'#home';n.close()};return true}catch(e){}}
+ if(!document.hidden)toast(title.split('｜')[0]+'：'+b.text.replace(/\n/g,'；'));return false}
+function n5Check(){if(!S||!S.settings)return;const r=S.settings.remind;if(!r||!r.on||!(r.times||[]).length)return;
+ const now=new Date(),d=today();let hit=false;
+ for(const t of r.times){const [h,m]=t.split(':').map(Number);const g=new Date();g.setHours(h,m,0,0);const df=now-g;
+  if(df>=0&&df<30*60e3&&(r.fired||{})[t]!==d){r.fired=r.fired||{};r.fired[t]=d;hit=true}}
+ if(hit){save('settings');n5Notify(false)}}
+
+/* ---- 行事曆 ---- */
+const n5Ymd=d=>d.getFullYear()+n5Pad(d.getMonth()+1)+n5Pad(d.getDate());
+const n5Stamp=(d,t)=>n5Ymd(d)+'T'+t.replace(':','')+'00';
+const n5Add15=t=>{const [h,m]=t.split(':').map(Number);const x=h*60+m+15;return n5Pad(Math.floor(x/60)%24)+':'+n5Pad(x%60)};
+const N5_DESC='打開網站看今天要複習幾題、計畫寫幾題：';
+function n5ExamEvents(){const ds=S.settings.dates||{},r=n5R(),t=(r.times[0]||'09:00'),out=[];const t0=new Date();t0.setHours(0,0,0,0);
+ for(const ex of ['教檢','教甄']){if(!ds[ex])continue;const D=new Date(ds[ex]+'T00:00');if(isNaN(D))continue;
+  for(const n of [30,7,1]){const d=new Date(D);d.setDate(D.getDate()-n);if(d<t0)continue;
+   out.push({ex,n,d,t,title:n===1?'明天就是'+ex+'！':'距離'+ex+'還有 '+n+' 天',desc:(n===1?'早點睡，備好證件與文具。':n===7?'最後一週：複習錯題、寫一份整份模擬考。':'進入最後一個月：照每日計畫走，開始穩定寫整份歷屆。')+'\n'+N5_DESC+n5Url()})}}
+ return out}
+function n5GLink(o){const q=new URLSearchParams({action:'TEMPLATE',text:o.title,dates:n5Stamp(o.d,o.t)+'/'+n5Stamp(o.d,n5Add15(o.t)),details:o.desc});
+ try{q.set('ctz',Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Taipei')}catch(e){q.set('ctz','Asia/Taipei')}
+ if(o.daily)q.set('recur','RRULE:FREQ=DAILY');return 'https://calendar.google.com/calendar/render?'+q.toString()}
+const n5Daily=t=>({title:'讀書時間（教檢・教甄）',d:new Date(),t,daily:1,desc:N5_DESC+n5Url()});
+function n5Esc(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+function n5Fold(l){const e=new TextEncoder();if(e.encode(l).length<=73)return l;const out=[];let cur='',n=0;
+ for(const ch of l){const b=e.encode(ch).length;if(n+b>(out.length?72:73)){out.push(cur);cur='';n=0}cur+=ch;n+=b}out.push(cur);return out.join('\r\n ')}
+function n5Ics(withExam){const r=n5R(),now=new Date(),st=n5Ymd(now)+'T'+n5Pad(now.getHours())+n5Pad(now.getMinutes())+'00';
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//texam//study-remind//ZH-TW','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:教檢教甄讀書提醒'];
+ const ev=(uid,o)=>{L.push('BEGIN:VEVENT','UID:'+uid+'@texam','DTSTAMP:'+st,'DTSTART:'+n5Stamp(o.d,o.t),'DURATION:PT15M');if(o.daily)L.push('RRULE:FREQ=DAILY');
+  L.push('SUMMARY:'+n5Esc(o.title),'DESCRIPTION:'+n5Esc(o.desc),'URL:'+n5Url(),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+n5Esc(o.title),'TRIGGER:PT0M','END:VALARM','END:VEVENT')};
+ r.times.forEach(t=>ev('daily-'+t.replace(':',''),n5Daily(t)));
+ if(withExam)n5ExamEvents().forEach(o=>ev('exam-'+(o.ex==='教檢'?'jj':'jz')+'-'+o.n+'-'+n5Ymd(o.d),o));
+ L.push('END:VCALENDAR');return L.map(n5Fold).join('\r\n')+'\r\n'}
+function n5Download(){const r=n5R();try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([n5Ics(r.exam)],{type:'text/calendar;charset=utf-8'}));a.download='讀書提醒.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('已下載 讀書提醒.ics')}catch(e){toast('下載失敗，請改用 Google 日曆連結')}}
+
+/* ---- 對話框 ---- */
+function n5PermTxt(){const p=n5Perm();
+ return p==='none'?'這個瀏覽器不支援網頁通知（iPhone 要先「加入主畫面」再從主畫面打開）。請改用下面的行事曆提醒。'
+  :p==='denied'?'通知被封鎖了：點網址列左邊的圖示 → 通知 → 允許，再重新整理。沒開的話只會在網頁上跳小提示。'
+  :p==='granted'?'通知已允許。網站開著（放在背景分頁也可以）時，到時間會跳系統通知。':'開啟時瀏覽器會詢問是否允許通知，請按「允許」。'}
+function n5Html(){const r=n5R(),cl=n5IsClaude(),ex=n5ExamEvents();
+ return `<h3 id="dlg-t">讀書提醒</h3>
+ <label class="n5-sw"><input type="checkbox" id="n5on" ${r.on?'checked':''}> 開啟通知提醒</label>
+ <p class="small mute n5-st" id="n5st">${n5PermTxt()}</p>
+ <div class="n5-sec"><b>每天提醒時間</b><div class="n5-times">${r.times.map((t,i)=>`<span class="n5-t"><input type="time" value="${esc(t)}" data-n5t="${i}" aria-label="提醒時間 ${i+1}"><button type="button" class="sm" data-n5del="${i}" aria-label="刪除 ${esc(t)}" ${r.times.length<2?'disabled':''}>刪除</button></span>`).join('')}
+  ${r.times.length<4?'<button type="button" class="sm" id="n5add">＋ 加一個時間</button>':''}</div>
+  <p class="small mute">通知內容是今天的數字：到期複習幾題、今天計畫寫幾題、讀幾節。</p>
+  <button type="button" class="sm" id="n5test">試發一則</button></div>
+ <div class="n5-sec"><b>加到行事曆</b><p class="small mute">網站沒開就收不到通知；加到手機行事曆，每天時間到一定會響。</p>
+  <label class="n5-sw small"><input type="checkbox" id="n5ex" ${r.exam?'checked':''}> 一併加入考試前 30／7／1 天提醒${ex.length?'':'（要先在首頁填考試日期）'}</label>
+  <div class="n5-g"><span class="small">Google 日曆（一鍵新增，每個時間各按一次）：</span>${r.times.map(t=>`<a class="n5-a" target="_blank" rel="noopener" href="${esc(n5GLink(n5Daily(t)))}">每天 ${esc(t)}</a>`).join('')}
+  ${r.exam&&ex.length?ex.map(o=>`<a class="n5-a" target="_blank" rel="noopener" href="${esc(n5GLink(o))}">${esc(o.title)}（${o.d.getMonth()+1}/${o.d.getDate()}）</a>`).join(''):''}</div>
+  ${cl?'<p class="small mute">這個版本不能下載檔案，請用上面的 Google 日曆連結。</p>':`<div class="n5-ics"><button type="button" class="sm" id="n5dl">下載 .ics 行事曆檔</button>
+  <details class="small"><summary>手機怎麼加入？</summary><ul>
+   <li><b>iPhone</b>：用 Safari 按「下載 .ics」→ 點下載好的檔案 → 「加入全部」。</li>
+   <li><b>Android</b>：直接按上面的 Google 日曆連結最簡單；或用電腦打開 Google 日曆 → 設定 → 匯入，選這個 .ics 檔。</li>
+   <li><b>電腦</b>：Outlook、Apple 行事曆點兩下 .ics 就能加入。</li></ul>
+   <p class="mute">之後改了時間，要刪掉舊的行事曆事件再重新加入。</p></details></div>`}</div>
+ <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="pri" data-ok>完成</button></div>`}
+function n5Dlg(){const {box,close}=openDlg(n5Html());box.classList.add('n5-dlg');
+ const re=fid=>{box.innerHTML=n5Html();bind();const f=fid&&box.querySelector(fid);(f||box.querySelector('[data-ok]')).focus()};
+ const bind=()=>{const r=n5R();
+  box.querySelector('[data-ok]').onclick=close;
+  box.querySelector('#n5on').onchange=async e=>{r.on=e.target.checked;save('settings');
+   if(r.on&&n5Perm()==='default'){try{await Notification.requestPermission()}catch(x){}}
+   box.querySelector('#n5st').textContent=n5PermTxt();toast(r.on?'已開啟讀書提醒':'已關閉讀書提醒')};
+  box.querySelectorAll('[data-n5t]').forEach(i=>i.onchange=()=>{if(!/^\d\d:\d\d$/.test(i.value))return;r.times[+i.dataset.n5t]=i.value;r.times=[...new Set(r.times)].sort();save('settings');re('#n5add')});
+  box.querySelectorAll('[data-n5del]').forEach(b=>b.onclick=()=>{r.times.splice(+b.dataset.n5del,1);save('settings');re('#n5add')});
+  const ad=box.querySelector('#n5add');if(ad)ad.onclick=()=>{const last=r.times[r.times.length-1]||'19:00';let [h,m]=last.split(':').map(Number);h=(h+2)%24;let t=n5Pad(h)+':'+n5Pad(m);while(r.times.includes(t)){h=(h+1)%24;t=n5Pad(h)+':'+n5Pad(m)}r.times.push(t);r.times.sort();save('settings');re('[data-n5t="'+r.times.indexOf(t)+'"]')};
+  box.querySelector('#n5test').onclick=async()=>{if(n5Perm()==='default'){try{await Notification.requestPermission()}catch(x){}box.querySelector('#n5st').textContent=n5PermTxt()}if(n5Notify(true))toast('已送出測試通知')};
+  box.querySelector('#n5ex').onchange=e=>{r.exam=e.target.checked;save('settings');re('#n5ex')};
+  const dl=box.querySelector('#n5dl');if(dl)dl.onclick=n5Download};
+ bind();box.addEventListener('cancel',close);box.querySelector('#n5on').focus()}
+
+/* ---- 入口：設定（網站風格）對話框、首頁每日進度 ---- */
+{const _sd=skinDlg;skinDlg=function(){const r=_sd.apply(this,arguments);
+ const box=document.querySelector('#dlg [role=dialog]');if(!box||box.querySelector('.n5-in'))return r;const R=n5R();
+ const ok=box.querySelector('[data-ok]');(ok?ok.parentElement:box).insertAdjacentHTML('beforebegin',`<div class="n5-in"><h4>讀書提醒</h4><div class="row"><span class="small mute">${R.on?'每天 '+esc(R.times.join('、'))+' 提醒':'還沒開啟'}</span><button type="button" class="sm" id="n5open">設定提醒、加到行事曆</button></div></div>`);
+ box.querySelector('#n5open').onclick=n5Dlg;return r}}
+function n5Home(){const a=document.querySelector('#app .plan .pl-act');if(!a||a.querySelector('.n5-hb'))return;
+ a.insertAdjacentHTML('beforeend','<button type="button" class="sm n5-hb" title="讀書提醒">'+(n5R().on?'提醒：'+esc(n5R().times[0])+(n5R().times.length>1?' 等':''):'設定讀書提醒')+'</button>');a.querySelector('.n5-hb').onclick=n5Dlg}
+MODINIT.push(()=>{const app=document.getElementById('app')||document.body;let t=0;
+ new MutationObserver(()=>{cancelAnimationFrame(t);t=requestAnimationFrame(()=>{try{n5Home()}catch(e){}})}).observe(app,{childList:true,subtree:true});
+ setInterval(n5Check,20000);document.addEventListener('visibilitychange',n5Check);setTimeout(n5Check,3000)});
+
 /* ==== tools/mods\s_bkdone.js ==== */
 /* 書頁最後放「讀完這一節」按鈕：筆記欄收起或專注模式時也按得到（原本的「標成已讀」在右側筆記欄裡） */
 function bkDone(){const sp=document.getElementById('spread'),r=document.getElementById('b-r');if(!sp||!r)return;
@@ -6296,11 +6908,26 @@ MODINIT.push(()=>{const app=document.getElementById('app')||document.body;let t=
 function sAcw(){const a=document.getElementById('acct'),r=document.documentElement;if(!a)return;const w=a.offsetWidth||0;r.style.setProperty('--acw',w+'px');
  const b=document.querySelector('.top .brand');if(!b)return;const bw=b.getBoundingClientRect().width;
  /* 直書框在中心 ±300px、寬約 36px；右側按鈕群約佔 acw+170px */
- r.classList.toggle('retro-narrow',bw/2<300+36+w+170+12)}
+ r.classList.toggle('retro-narrow',bw/2<300+36+w+214+12)}
 MODINIT.push(()=>{sAcw();const a=document.getElementById('acct');if(window.ResizeObserver){const ro=new ResizeObserver(sAcw);a&&ro.observe(a);const b=document.querySelector('.top .brand');b&&ro.observe(b)}
  addEventListener('resize',sAcw);new MutationObserver(sAcw).observe(document.documentElement,{attributes:true,attributeFilter:['data-skin']})});
 /* 量維修倒數條高度，給 CSS 讓固定按鈕避開 */
 MODINIT.push(()=>{const f=()=>{const b=document.getElementById('mtbar');document.documentElement.style.setProperty('--mtbar-h',(b?b.offsetHeight:0)+'px')};new MutationObserver(f).observe(document.body,{childList:true});addEventListener('resize',f)});
+
+/* ==== tools/mods\z_simple.js ==== */
+/* z_ 簡潔模式（關掉花裡胡哨）：只留下計時寫題、看答案、看詳解；其他頁面、裝飾、音樂、番茄鐘、課本與社群都收起來。存在 S.settings.simple */
+const ZS_OK=/^(jj|jz|start|exam|essay|result-.*|wrong|review|bank|stats|report|about|privacy|terms|law.*)$/;
+const zsOn=()=>!!(S.settings&&S.settings.simple);
+function zsApply(){const on=zsOn(),de=document.documentElement;de.classList.toggle('simple',on);
+ if(on){if(de.dataset.skin!=='minimal')de.dataset.skin='minimal'}else if(de.dataset.skin==='minimal'&&zsApply.was){let k='';try{k=localStorage.getItem('texam-skin')||''}catch(e){}applySkin(k)}
+ zsApply.was=on;const b=document.getElementById('zsbtn');if(b){b.setAttribute('aria-pressed',on);const t=on?'恢復完整版（目前是簡潔模式）':'簡潔模式（只留做題）';b.title=t;b.setAttribute('aria-label',t)}
+ if(on)zsGuard()}
+function zsGuard(){if(!zsOn())return;const h=(location.hash||'#home').slice(1);if(!ZS_OK.test(h))location.replace('#jj')}
+function zsToggle(){S.settings.simple=!zsOn();save('settings');zsApply();toast(zsOn()?'已切換成簡潔模式：只留做題、答案和詳解。再按一次右上角同一個按鈕就能恢復完整版。':'已恢復完整版')}
+MODINIT.push(()=>{const ref=document.getElementById('focusbtn');if(ref&&!document.getElementById('zsbtn')){
+  ref.insertAdjacentHTML('beforebegin','<button class="ibtn zsbtn" id="zsbtn" aria-pressed="false" aria-label="簡潔模式（只留做題）" title="簡潔模式（只留做題）"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h5"/></svg></button>');
+  document.getElementById('zsbtn').onclick=zsToggle}
+ zsApply();addEventListener('hashchange',zsGuard)});
 
 $('#skipb').onclick=()=>{const m=$('#app main')||$('#app');m.setAttribute('tabindex','-1');m.focus()};document.body.insertAdjacentHTML('beforeend','<div id="live" class="sr" aria-live="polite"></div>');$('#acct').onclick=acctMenu;$('#skin').onclick=skinDlg;snInit();pomoInit();musicInit();dockInit();fsInit();focusInit();maintInit();fbInit();
 route();
