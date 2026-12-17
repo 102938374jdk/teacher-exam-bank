@@ -2237,6 +2237,7 @@ body.focus .nightnote,body.focus .h4-sky{display:none}
 :root[data-skin="retro"] #fsbtn{right:calc(72px + var(--acw,64px))!important}
 :root[data-skin="retro"] #focusbtn{right:calc(116px + var(--acw,64px))!important}
 :root[data-skin="retro"] #fsbtn[hidden]~#skin{right:calc(28px + var(--acw,64px))!important}
+:root.retro-narrow[data-skin="retro"] .brand::before,:root.retro-narrow[data-skin="retro"] .brand::after{display:none!important}
 
 </style>
 </head>
@@ -3052,7 +3053,7 @@ function passResult(a){if(!a.bys)return '';const sc={};let any=0;
  return `<p class="ps-1 small">${any===1?`${esc(s)} ${v} 分：${v>=60?'達平均線':v>=50?'未滿 60，要靠其他科拉平均':'未滿 50，四科只能有一科這樣'}。`:'四科都寫完才能判定及格。'}<a href="#stats">看及格預估</a></p>`}
 
 /* ---------- 維修公告・新版本提示（讀網站根目錄的 status.json） ---------- */
-const BUILD='a485332f0f';
+const BUILD='af7e94c76f';
 function maintInit(){if(!/^https?:/.test(location.protocol)||BUILD.startsWith('__'))return;
  let st=null,tk=null,timer=null,shown='';
  const bar=()=>$('#mtbar'),ov=()=>$('#mtov');
@@ -5176,10 +5177,13 @@ review=function(el,q,mine,o){const r=_rv.apply(this,arguments);
 })();
 
 /* ==== tools/mods\s_retrofix.js ==== */
-/* 復古報紙風：量登入／帳號按鈕寬度，讓圖示按鈕排在它左邊 */
-function sAcw(){const a=document.getElementById('acct');if(!a)return;const w=a.offsetWidth;document.documentElement.style.setProperty('--acw',(w||0)+'px')}
-MODINIT.push(()=>{sAcw();const a=document.getElementById('acct');if(a&&window.ResizeObserver)new ResizeObserver(sAcw).observe(a);
- new MutationObserver(sAcw).observe(document.documentElement,{attributes:true,attributeFilter:['data-skin']})});
+/* 復古報紙風：量登入／帳號按鈕寬度，讓圖示按鈕排在它左邊；報頭兩側直書小框放不下時隱藏，避免壓到按鈕 */
+function sAcw(){const a=document.getElementById('acct'),r=document.documentElement;if(!a)return;const w=a.offsetWidth||0;r.style.setProperty('--acw',w+'px');
+ const b=document.querySelector('.top .brand');if(!b)return;const bw=b.getBoundingClientRect().width;
+ /* 直書框在中心 ±300px、寬約 36px；右側按鈕群約佔 acw+170px */
+ r.classList.toggle('retro-narrow',bw/2<300+36+w+170+12)}
+MODINIT.push(()=>{sAcw();const a=document.getElementById('acct');if(window.ResizeObserver){const ro=new ResizeObserver(sAcw);a&&ro.observe(a);const b=document.querySelector('.top .brand');b&&ro.observe(b)}
+ addEventListener('resize',sAcw);new MutationObserver(sAcw).observe(document.documentElement,{attributes:true,attributeFilter:['data-skin']})});
 
 $('#skipb').onclick=()=>{const m=$('#app main')||$('#app');m.setAttribute('tabindex','-1');m.focus()};document.body.insertAdjacentHTML('beforeend','<div id="live" class="sr" aria-live="polite"></div>');$('#acct').onclick=acctMenu;$('#skin').onclick=skinDlg;snInit();pomoInit();musicInit();dockInit();fsInit();focusInit();maintInit();fbInit();
 route();
