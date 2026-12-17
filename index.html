@@ -2341,6 +2341,12 @@ body.focus .bk-lcol{display:none!important}
 :root[data-skin="retro"] #focusx:hover{background:var(--ink)!important;color:var(--paper)!important}
 /* 賽博：滑過時底色變半透明，深色字會看不到，改用亮色字 */
 :root[data-skin="cyber"] button:hover:not(:disabled):not(.pri):not(.h3-rooms button):not(.h3-tabs button){color:var(--ink)!important}
+/* 維修倒數條出現時，「離開專注模式」等右上角固定按鈕往下移，不被擋住 */
+body:has(#mtbar) #focusx{top:calc(var(--mtbar-h,44px) + 10px)!important}
+/* 維修完成按鈕 */
+#mtov .mt-done{display:block;width:100%;min-height:48px;font-size:17px;margin:0 0 16px}
+body:has(#mtbar) .top{top:var(--mtbar-h,44px)}
+body:has(#mtbar) .bk-lcol{top:calc(76px + var(--mtbar-h,44px))}
 
 </style>
 </head>
@@ -3156,7 +3162,8 @@ function passResult(a){if(!a.bys)return '';const sc={};let any=0;
  return `<p class="ps-1 small">${any===1?`${esc(s)} ${v} 分：${v>=60?'達平均線':v>=50?'未滿 60，要靠其他科拉平均':'未滿 50，四科只能有一科這樣'}。`:'四科都寫完才能判定及格。'}<a href="#stats">看及格預估</a></p>`}
 
 /* ---------- 維修公告・新版本提示（讀網站根目錄的 status.json） ---------- */
-const BUILD='04d5b8dbb7';
+const BUILD='aa4b9d12fe';
+const freshReload=v=>{try{const u=new URL(location.href);u.searchParams.set('v',v||Date.now());location.replace(u.toString())}catch(e){location.reload()}};
 function maintInit(){if(!/^https?:/.test(location.protocol)||BUILD.startsWith('__'))return;
  let st=null,tk=null,timer=null,shown='';
  const bar=()=>$('#mtbar'),ov=()=>$('#mtov');
@@ -3169,10 +3176,10 @@ function maintInit(){if(!/^https?:/.test(location.protocol)||BUILD.startsWith('_
    else{clearInterval(tk);bar()&&bar().remove();if(!ov())document.body.insertAdjacentHTML('beforeend',`<div id="mtov" role="alertdialog" aria-live="assertive"><div class="mt-box"><div class="mt-gear" aria-hidden="true">⚙</div><h2>網站維修中</h2><p>${esc(st.msg||'正在更新功能，大約幾分鐘就好。')}</p><p class="small mute">你的作答與筆記都已保存在這台裝置／帳號。維修結束會自動重新整理。</p></div></div>`)}
    return}
   clearInterval(tk);bar()&&bar().remove();
-  if(st.v&&st.v!==BUILD){if(ov()){ov().querySelector('h2').textContent='維修完成';ov().querySelector('p').textContent='正在載入新版本…';setTimeout(()=>location.reload(),1500);return}
+  if(st.v&&st.v!==BUILD){if(ov()){const o=ov();if(!o.dataset.done){o.dataset.done=1;o.querySelector('h2').textContent='維修完成';o.querySelector('p').textContent='新版本已經準備好了。你可以先把手上的題目或小活動做完，再按下面的按鈕進入新版。';const bx=o.querySelector('.mt-box');bx&&bx.insertAdjacentHTML('afterbegin','<button type="button" class="pri mt-done" id="mtdone">維修完成，進入新版</button>');const d=$('#mtdone');if(d){d.onclick=()=>freshReload(st.v);d.focus()}}return}
    if(shown!==st.v){shown=st.v;toastNew()}}};
  const toastNew=()=>{if($('#mtnew'))return;document.body.insertAdjacentHTML('beforeend','<div id="mtnew" role="status"><span>網站有新版本</span><button class="pri sm" id="mtre">重新整理</button><button class="ghost sm" id="mtx" aria-label="稍後">稍後</button></div>');
-  $('#mtre').onclick=()=>location.reload();$('#mtx').onclick=()=>$('#mtnew').remove()};
+  $('#mtre').onclick=()=>freshReload(st&&st.v);$('#mtx').onclick=()=>$('#mtnew').remove()};
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});poll()}
 
 /* ---------- 互動小元件：今天的一句・形音義小測驗・讀書日曆・讀書會加油 ---------- */
@@ -5842,6 +5849,8 @@ function sAcw(){const a=document.getElementById('acct'),r=document.documentEleme
  r.classList.toggle('retro-narrow',bw/2<300+36+w+170+12)}
 MODINIT.push(()=>{sAcw();const a=document.getElementById('acct');if(window.ResizeObserver){const ro=new ResizeObserver(sAcw);a&&ro.observe(a);const b=document.querySelector('.top .brand');b&&ro.observe(b)}
  addEventListener('resize',sAcw);new MutationObserver(sAcw).observe(document.documentElement,{attributes:true,attributeFilter:['data-skin']})});
+/* 量維修倒數條高度，給 CSS 讓固定按鈕避開 */
+MODINIT.push(()=>{const f=()=>{const b=document.getElementById('mtbar');document.documentElement.style.setProperty('--mtbar-h',(b?b.offsetHeight:0)+'px')};new MutationObserver(f).observe(document.body,{childList:true});addEventListener('resize',f)});
 
 $('#skipb').onclick=()=>{const m=$('#app main')||$('#app');m.setAttribute('tabindex','-1');m.focus()};document.body.insertAdjacentHTML('beforeend','<div id="live" class="sr" aria-live="polite"></div>');$('#acct').onclick=acctMenu;$('#skin').onclick=skinDlg;snInit();pomoInit();musicInit();dockInit();fsInit();focusInit();maintInit();fbInit();
 route();
