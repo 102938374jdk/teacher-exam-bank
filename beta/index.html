@@ -3686,7 +3686,7 @@ V.book=sid=>{
   ${S.settings.notePos==='end'?'<section class="bk-note">'+noteHTML+'</section>':''}
   <nav class="bk-pager" aria-label="翻頁">${pv?`<a href="#book-${pv}" data-flip="-1"><small>← 上一頁</small>${esc(SEC.get(pv).s.title)}</a>`:'<span></span>'}${nx?`<a href="#book-${nx}" data-flip="1" class="nx"><small>下一頁 →</small>${esc(SEC.get(nx).s.title)}</a>`:''}</nav>
   <div class="bk-pno">${li+1}</div>${b.bm?'<div class="ribbon" aria-hidden="true"></div>':''}`;
- const rail=(nf&&nside?`<button class="nt-tab" data-nfold aria-expanded="false" title="展開筆記欄（N）">筆記${b.n?' ●':''}</button><div hidden>`:'<div>')+`<div class="row rail-x"><button class="sm ${b.r?'pri':''}" id="b-r">${b.r?'✓ 已讀':'標成已讀'}</button><button class="sm star ${b.bm?'on':''}" id="b-bm">${b.bm?'▼ 已夾書籤':'夾書籤'}</button>${nside?foldB.replace('class="sm"','class="sm nf-r"'):''}</div>
+ const rail=(nf&&nside?`<button class="nt-tab" data-nfold aria-expanded="false" title="展開筆記欄（N）">筆記${b.n?' ●':''}</button><div hidden>`:'<div>')+`<div class="row rail-x"><button class="sm ${b.r?'pri':''}" id="b-r" hidden>${b.r?'✓ 已讀':'標成已讀'}</button><button class="sm star ${b.bm?'on':''}" id="b-bm">${b.bm?'▼ 已夾書籤':'夾書籤'}</button>${nside?foldB.replace('class="sm"','class="sm nf-r"'):''}</div>
   ${S.settings.notePos==='end'?'<p class="small mute" style="margin:14px 0 0">筆記在書頁最後面。</p>':'<div style="margin-top:14px">'+noteHTML+'</div>'}
   ${(b.h||[]).length?`<div class="small mute" style="margin-top:14px">我畫的線</div><div class="hls">${b.h.map((h,i)=>`<div><span class="hlx h-${esc(h.c)}">${esc(h.t)}</span><button class="sm" data-rmh="${i}" aria-label="刪除這段畫線">×</button></div>`).join('')}</div>`:'<p class="small mute" style="margin-top:14px">選取書頁上的文字就能畫線。</p>'}</div>`;
  const qsec=`<div class="sec"><h2 style="margin:0">這一節的題目（${qs.length}）</h2>${qs.filter(q=>q.type==='mc'&&q.ans!=null).length?`<button class="pri sm" id="b-drill">練這節的選擇題</button>`:''}</div><div class="list" id="b-qs"></div>${mine.length?`<h3 style="margin-top:22px">我標到這節的題目</h3><div class="list" id="b-mine"></div>`:''}`;
@@ -6027,18 +6027,19 @@ const kStage=(bg,cast)=>{const b=K_BG[bg]||K_BG['class'],s=1.12;
 /* 課本活化：把 KB 的小劇場、互動小實驗、學者對談、家具記憶線索插進書頁；知識家園裡點家具可以看記憶線索並跳回那一節 */
 const kOpen=(()=>{let o;try{o=JSON.parse(localStorage.getItem('kbClosed')||'{}')}catch(e){o={}}return{is:k=>!o[k],set:(k,v)=>{o[k]=!v;try{localStorage.setItem('kbClosed',JSON.stringify(o))}catch(e){}}}})();
 const kPpl=(id,pose,sz)=>typeof kPerson==='function'?kPerson(id,pose,sz):`<span class="kb-ph" style="width:${sz}px;height:${sz}px">${esc((K_NAME[id]||'?')[0])}</span>`;
-const kSch=(id,sz)=>typeof kScholar==='function'?kScholar(id,sz):`<span class="kb-ph r" style="width:${sz}px;height:${sz}px">${esc((K_NAME[id]||'?')[0])}</span>`;
+const kSch=(id,sz)=>typeof K_SCH!=='undefined'&&K_SCH[id]&&typeof kScholar==='function'?kScholar(id,sz):typeof h3Face==='function'&&typeof H3_SCH!=='undefined'&&H3_SCH.some(c=>c.id===id)?h3Face(id,sz):`<span class="kb-ph r" style="width:${sz}px;height:${sz}px">${esc((K_NAME[id]||'?')[0])}</span>`;
 const kBox=(k,tag,title,body)=>`<details class="kb kb-${k}" data-kb="${k}"${kOpen.is(k)?' open':''}><summary><span class="kb-tag">${tag}</span><b>${esc(title)}</b></summary><div class="kb-bd">${body}</div></details>`;
 /* 小劇場：一句一句看，上方舞台的角色跟著換表情 */
 function kStory(st){const cast=[...new Set(st.lines.map(l=>l[0]))];
- return kBox('story','小劇場',st.t,`<div class="kb-stage" aria-hidden="true"></div><ol class="kb-lines">${st.lines.map((l,i)=>`<li class="kb-ln" data-i="${i}"><span class="kb-av">${kPpl(l[0],l[1],44)}</span><div><b>${esc(K_NAME[l[0]])}</b><p>${esc(l[2])}</p></div></li>`).join('')}</ol>
+ return kBox('story','小劇場',st.t,`<div class="kb-stage" aria-hidden="true"></div><ol class="kb-lines">${st.lines.map((l,i)=>`<li class="kb-ln" data-i="${i}"><span class="kb-av">${kPpl(l[0],l[1],44)}</span><div><b>${esc(kNm(l[0]))}</b><p>${esc(l[2])}</p></div></li>`).join('')}</ol>
  <p class="kb-keys small">這一段出現：${st.keys.map(k=>`<span>${esc(k)}</span>`).join('')}</p>`)}
 function kStageArt(el,st,n){if(!el)return;if(typeof kStage!=='function'){el.remove();return}const cast=[...new Set(st.lines.map(l=>l[0]))],pose={};
  st.lines.slice(0,n).forEach(l=>pose[l[0]]=l[1]);const W=320,gap=W/(cast.length+1);el.innerHTML=kStage(st.bg,cast.map((id,i)=>({id,pose:pose[id]||'talk',x:Math.round(gap*(i+1))})))}
 /* 學者對談：左右輪流 */
 function kTalk(tk){const who=[...new Set(tk.lines.map(l=>l[0]))];
- return kBox('talk','學者對談',tk.t,`<ol class="kb-lines kb-chat">${tk.lines.map((l,i)=>`<li class="kb-ln ${who.indexOf(l[0])%2?'rt':''}" data-i="${i}"><span class="kb-av">${kSch(l[0],46)}</span><div><b>${esc(K_NAME[l[0]])}</b><p>${esc(l[1])}</p></div></li>`).join('')}</ol>`)}
+ return kBox('talk','學者對談',tk.t,`<ol class="kb-lines kb-chat">${tk.lines.map((l,i)=>`<li class="kb-ln ${who.indexOf(l[0])%2?'rt':''}" data-i="${i}"><span class="kb-av">${kSch(l[0],46)}</span><div><b>${esc(kNm(l[0]))}</b><p>${esc(l[1])}</p></div></li>`).join('')}</ol>`)}
 function kStep(box,st){if(st)kStageArt(box.querySelector('.kb-stage'),st,st.lines.length)}
+const kNm=id=>K_NAME[id]||((typeof H3_SCH!=='undefined'&&H3_SCH.find(c=>c.id===id))||{}).n||id;
 /* ===== 互動小實驗 ===== */
 const KSIM={
 water:{t:'倒倒看：果汁有沒有變多？',html:()=>`<p class="small mute">先選一個人，再按「倒過去」，聽聽他怎麼說。</p>
@@ -6055,11 +6056,11 @@ water:{t:'倒倒看：果汁有沒有變多？',html:()=>`<p class="small mute">
   const tell=()=>{const a=A[age];say.innerHTML=`<b>${a[0]}</b><span>${a[1]}</span>`};
   p.onclick=()=>{sv.classList.add('pour');p.hidden=true;bk.hidden=false;setTimeout(tell,700)};bk.onclick=()=>{sv.classList.remove('pour');p.hidden=false;bk.hidden=true;say.innerHTML=''}}},
 sort:{t:'分分看：這句話是哪一種？',html:()=>`<div class="kb-q"></div><div class="row kb-opts" role="group" aria-label="選項"></div><div class="kb-say" aria-live="polite"></div>`,
- init(b){const O=['想像觀眾','個人神話','明顯偽善','假性愚蠢'],Q=[['今天穿錯襪子，全班一定都發現了。',0],['抽菸傷身是別人，我體質好沒差。',1],['爸媽不可以偷看我手機，但我可以翻妹妹的日記。',2],['我的痛苦你們根本不懂，沒有人經歷過。',1],['明天上台報告，台下每個人都會注意到我手在抖。',0],['「要不要帶傘」想成一大堆可能，最後反而忘了帶。',3],['我那麼小心，被抓到的一定是別人。',1],['罵老師說話不算話很虛偽，可是我答應的事也常忘記做。',2]].sort(()=>Math.random()-.5);
+ init(b,D){const O=D?D.opts:['想像觀眾','個人神話','明顯偽善','假性愚蠢'],Q=D?D.items.map(x=>x.slice()):[['今天穿錯襪子，全班一定都發現了。',0],['抽菸傷身是別人，我體質好沒差。',1],['爸媽不可以偷看我手機，但我可以翻妹妹的日記。',2],['我的痛苦你們根本不懂，沒有人經歷過。',1],['明天上台報告，台下每個人都會注意到我手在抖。',0],['「要不要帶傘」想成一大堆可能，最後反而忘了帶。',3],['我那麼小心，被抓到的一定是別人。',1],['罵老師說話不算話很虛偽，可是我答應的事也常忘記做。',2]];Q.sort(()=>Math.random()-.5);
   let i=0,ok=0;const q=b.querySelector('.kb-q'),os=b.querySelector('.kb-opts'),say=b.querySelector('.kb-say');
   const go=()=>{if(i>=Q.length){q.innerHTML=`<b>答對 ${ok} / ${Q.length}</b>`;os.innerHTML=`<button type="button" class="sm" data-re>再玩一次</button>`;os.querySelector('[data-re]').onclick=()=>{i=0;ok=0;Q.sort(()=>Math.random()-.5);say.innerHTML='';go()};return}
-   q.innerHTML=`<span class="small mute">第 ${i+1} / ${Q.length} 句</span><p>「${esc(Q[i][0])}」</p>`;os.innerHTML=O.map((o,k)=>`<button type="button" class="sm" data-o="${k}">${o}</button>`).join('');
-   os.querySelectorAll('[data-o]').forEach(x=>x.onclick=()=>{const r=+x.dataset.o===Q[i][1];if(r)ok++;say.innerHTML=r?`<b class="ok">✓ 對，是${O[Q[i][1]]}</b>`:`<b class="bad">✗ 這句是${O[Q[i][1]]}</b>`;i++;os.querySelectorAll('button').forEach(y=>y.disabled=true);setTimeout(go,r?900:1700)})};go()}},
+   q.innerHTML=`<span class="small mute">第 ${i+1} / ${Q.length} 句</span><p>「${esc(Q[i][0])}」</p>`;os.innerHTML=O.map((o,k)=>`<button type="button" class="sm" data-o="${k}">${esc(o)}</button>`).join('');
+   os.querySelectorAll('[data-o]').forEach(x=>x.onclick=()=>{const r=+x.dataset.o===Q[i][1];if(r)ok++;const why=Q[i][2]?`<span>${esc(Q[i][2])}</span>`:'';say.innerHTML=(r?`<b class="ok">✓ 對，是${esc(O[Q[i][1]])}</b>`:`<b class="bad">✗ 這句是${esc(O[Q[i][1]])}</b>`)+why;i++;os.querySelectorAll('button').forEach(y=>y.disabled=true);if(why){os.insertAdjacentHTML('beforeend','<button type="button" class="pri sm" data-nx>下一句 ▸</button>');os.querySelector('[data-nx]').onclick=go}else setTimeout(go,r?900:1700)})};go()}},
 zpd:{t:'拉拉看：題目多難才學得到東西？',html:()=>`<div class="kb-zbar" aria-hidden="true"><i class="z1"></i><i class="z2"></i><i class="z3"></i><span class="kb-zme"></span></div>
  <div class="kb-zlab small" aria-hidden="true"><span>自己就會</span><span>近側發展區</span><span>太難</span></div>
  <label class="small kb-zrow">題目難度 <input type="range" min="1" max="10" value="6" data-lv></label>
@@ -6079,7 +6080,7 @@ gf:{t:'拉拉看：年紀變大，智力怎麼變？',html:()=>`<svg class="kb-g
    say.innerHTML=a<25?'<b>流體智力正在快速上升</b><span>解新問題、找規則的能力和腦神經成熟有關，成年早期左右到高峰。</span>':a<45?'<b>流體開始慢慢下降，晶體還在增加</b><span>累積的知識、語文能力會隨經驗持續成長。</span>':'<b>晶體智力超過流體智力</b><span>新問題反應變慢，但經驗與知識讓判斷更穩。考題常問：哪一種會隨年齡增長？答案是晶體。</span>'};
   r.oninput=draw;draw()}}
 };
-function kSim(id){const m=KSIM[id];return m?kBox('sim','動手玩',m.t,m.html()):''}
+function kSim(id){if(id&&typeof id==='object')return kBox('sim','動手玩',id.t||'分分看',KSIM.sort.html());const m=KSIM[id];return m?kBox('sim','動手玩',m.t,m.html()):''}
 /* 家具記憶線索：這一節對應的家具 */
 function kFurnOf(sid){return typeof H3_FURN!=='undefined'?H3_FURN.filter(f=>(f.secs||[]).includes(sid)):[]}
 function kMemCard(sid){const fs=kFurnOf(sid);if(!fs.length)return'';const k=KB[sid];
@@ -6092,7 +6093,7 @@ function kBook(){const sp=document.getElementById('spread');if(!sp)return;const 
   if(k.talk)after('.bk-tip',kTalk(k.talk))||after('.bk-points',kTalk(k.talk))}
  const mem=kMemCard(sid);if(mem){const ky=sp.querySelector('.bk-keys'),dn=sp.querySelector('.bk-done');ky?ky.insertAdjacentHTML('afterend',mem):dn?dn.insertAdjacentHTML('beforebegin',mem):sp.insertAdjacentHTML('beforeend',mem)}
  sp.querySelectorAll('details.kb').forEach(d=>{d.addEventListener('toggle',()=>kOpen.set(d.dataset.kb,d.open));const t=d.dataset.kb;
-  if(t==='story')kStep(d,k.story);else if(t==='talk')kStep(d);else if(t==='sim')KSIM[k.sim].init(d.querySelector('.kb-bd'))})}
+  if(t==='story')kStep(d,k.story);else if(t==='talk')kStep(d);else if(t==='sim')(typeof k.sim==='object'?KSIM.sort.init(d.querySelector('.kb-bd'),k.sim):KSIM[k.sim].init(d.querySelector('.kb-bd')))})}
 /* 知識家園：點場景裡的家具，跳出小卡（記憶線索＋去讀這一節） */
 function kHomeTip(e){const g=e.target.closest&&e.target.closest('[data-kf]');const old=document.querySelector('.kb-pop');
  if(!g){if(old&&!e.target.closest('.kb-pop'))old.remove();return}const f=(typeof H3_FURN!=='undefined'?H3_FURN:[]).find(x=>x.id===g.dataset.kf);if(!f)return;old&&old.remove();
