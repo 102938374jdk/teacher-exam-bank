@@ -356,6 +356,14 @@ main>.wrap>.seg{margin-top:4px}
 @media(max-width:1359px){.bk,.bk.toc-off{grid-template-columns:minmax(0,1fr) 290px}.bk-toc{display:none!important}}
 @media(max-width:1099px){.bk,.bk.toc-off{grid-template-columns:minmax(0,1fr)}.bk-rail{position:static!important;max-height:none;max-width:760px!important;margin:0 auto!important;width:100%}}
 .bk:not(.toc-off) .bk-stage{grid-template-columns:40px minmax(0,1fr) 40px;gap:12px}
+/* 筆記欄收起 */
+.nt-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}.nt-h label{margin:0}
+.bk.note-off{grid-template-columns:250px minmax(0,1fr) 52px}.bk.note-off.toc-off{grid-template-columns:minmax(0,1fr) 52px}
+@media(max-width:1359px){.bk.note-off,.bk.note-off.toc-off{grid-template-columns:minmax(0,1fr) 52px}}
+@media(max-width:1099px){.bk.note-off,.bk.note-off.toc-off{grid-template-columns:minmax(0,1fr)}}
+.bk.note-off .bk-rail{padding:6px;overflow:visible}
+.nt-tab{writing-mode:vertical-rl;letter-spacing:.25em;min-height:132px;width:100%;padding:14px 0}
+@media(max-width:1099px){.nt-tab{writing-mode:horizontal-tb;min-height:44px;letter-spacing:0}}
 /* 讀書音樂 */
 #music{position:fixed;right:152px;bottom:16px;z-index:15}
 .mubtn{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
@@ -389,9 +397,12 @@ main>.wrap>.seg{margin-top:4px}
 #ytmini.dock{width:200px!important}#ytmini.dock iframe{width:200px;height:200px;aspect-ratio:auto}#ytmini.dock .ytbar{padding:3px 4px;flex-wrap:wrap}#ytmini.dock .ytbar>:first-child{display:none}#ytmini.dock .ytbar .sm{padding:2px 7px;font-size:12px}#ytmini.dock [data-ytsz]{display:none}#ytmini.min{width:auto}
 @media(max-width:760px){#ytmini{width:min(356px,calc(100vw - 24px))}}
 /* 專注模式 */
-body.focus :is(.top,.tabbar,.foot,#dock,.dktab,.band,.seg,.tool,.bk-bar,.bk-rail,.bk-toc,.bk-stage .pg,.bk-qsec,.ehead,.exam>aside,.cxs,.ai,[data-star],[data-note],[data-report],#fl,#pv,#nx,.skip){display:none!important}
+body.focus :is(.top,.tabbar,.foot,#dock,.dktab,.band,.seg,.tool,.bk-bar,.bk-toc,.bk-stage .pg,.bk-qsec,.ehead,.exam>aside,.cxs,.ai,[data-star],[data-report],#fl,#pv,#nx,.skip,.bk-rail .rail-x){display:none!important}
 body.focus main{padding-top:40px}
-body.focus .bk,body.focus .bk.toc-off{grid-template-columns:minmax(0,1fr)!important}
+body.focus .bk,body.focus .bk.toc-off{grid-template-columns:minmax(0,1fr) 300px!important}
+body.focus .bk.note-off{grid-template-columns:minmax(0,1fr) 52px!important}
+body.focus .bk-rail{top:72px!important;max-height:calc(100vh - 96px)}
+@media(max-width:1099px){body.focus .bk,body.focus .bk.toc-off,body.focus .bk.note-off{grid-template-columns:minmax(0,1fr)!important}}
 body.focus .bk-stage{grid-template-columns:minmax(0,820px)!important}
 body.focus .exam{grid-template-columns:minmax(0,860px)!important;justify-content:center}
 #focusx{position:fixed;top:12px;right:12px;z-index:60;opacity:0;transition:opacity .25s;background:var(--paper);box-shadow:var(--sh)}
@@ -1855,7 +1866,7 @@ html:root[data-skin="retro"] .vchip.on{background:var(--ink)!important;color:var
 <nav class="tabbar" aria-label="主要頁面（手機）"><a href="#home" data-nav="home"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a><a href="#book" data-nav="book"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7h6"/></svg><span>課本</span></a><a href="#jj" data-nav="past"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><span>歷屆試題</span></a><a href="#wrong" data-nav="prac"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg><span>練習</span></a><a href="#stats" data-nav="me"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>我的</span></a><a href="#friends" data-nav="friends"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span>好友</span></a></nav>
 <footer class="foot"><div class="wrap">歷屆試題來源：教育部教師資格考試（tqa.rcpet.edu.tw）、臺北市國民中學教師聯合甄選公告。依著作權法第 9 條，依法令舉行之考試試題不受著作權保護。解析、參考答案與課本為本站自編並使用 AI 協助撰寫，未逐題人工審校，僅供參考，請以官方公告為準。<span id="foot-store">不登入時，作答紀錄只存在你這台裝置的瀏覽器。</span><nav class="flinks" aria-label="網站資訊"><a href="#privacy">隱私權政策</a><a href="#terms">服務條款</a><a href="#about">關於本站</a><a href="#report">問題回報</a></nav></div></footer>
 <div id="dlg"></div>
-<script src="data.js?v=c1914d44"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script>window.FB_CONFIG={"apiKey": "AIzaSyAZhjkwVemO-h-n4-wwdevlUFTMlxr1yxE", "authDomain": "teacher-exam-bank.firebaseapp.com", "projectId": "teacher-exam-bank", "storageBucket": "teacher-exam-bank.firebasestorage.app", "messagingSenderId": "335687954778", "appId": "1:335687954778:web:760e739292893e1754c363"}</script>
+<script src="data.js?v=90b17450"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script>window.FB_CONFIG={"apiKey": "AIzaSyAZhjkwVemO-h-n4-wwdevlUFTMlxr1yxE", "authDomain": "teacher-exam-bank.firebaseapp.com", "projectId": "teacher-exam-bank", "storageBucket": "teacher-exam-bank.firebasestorage.app", "messagingSenderId": "335687954778", "appId": "1:335687954778:web:760e739292893e1754c363"}</script>
 <script id="qdata" type="application/json">[]</script>
 <script id="bookdata" type="application/json">[]</script>
 <script id="skindata" type="application/json">[{"id":"cyber","name":"賽博龐克","sw":["#05060a","#00e5ff","#ff2a6d"]},{"id":"pixel","name":"像素風","sw":["#3b3fa0","#ffd400","#d4e6b5"]},{"id":"sweet","name":"可愛甜美","sw":["#ffd3e2","#fffaf4","#b6e8d4"]},{"id":"forest","name":"森林手帳","sw":["#35573d","#ebe1cb","#d9b44a"]},{"id":"night","name":"深夜護眼","sw":["#17130f","#e0a458","#e9dcc6"]},{"id":"retro","name":"復古報紙","sw":["#f2ecdc","#16130f","#b3261e"]},{"id":"glass","name":"玻璃透感","sw":["#ffc2dc","#b7c9ff","#5b3fd6"]},{"id":"lofi","name":"咖啡廳夜讀","sw":["#1b1025","#ff8fa3","#ffb36b"]},{"id":"zen","name":"和風","sw":["#f3eee2","#1d1b18","#c4361b"]},{"id":"minimal","name":"極簡專注","sw":["#ffffff","#111111","#0b57d0"]}]</script>
@@ -2656,7 +2667,7 @@ function passResult(a){if(!a.bys)return '';const sc={};let any=0;
  return `<p class="ps-1 small">${any===1?`${esc(s)} ${v} 分：${v>=60?'達平均線':v>=50?'未滿 60，要靠其他科拉平均':'未滿 50，四科只能有一科這樣'}。`:'四科都寫完才能判定及格。'}<a href="#stats">看及格預估</a></p>`}
 
 /* ---------- 維修公告・新版本提示（讀網站根目錄的 status.json） ---------- */
-const BUILD='382cccb2e6';
+const BUILD='6da3608be1';
 function maintInit(){if(!/^https?:/.test(location.protocol)||BUILD.startsWith('__'))return;
  let st=null,tk=null,timer=null,shown='';
  const bar=()=>$('#mtbar'),ov=()=>$('#mtov');
@@ -3060,8 +3071,9 @@ V.book=sid=>{
  const {s,c}=SEC.get(sid);const gi=SORD.indexOf(sid);const pv=SORD[gi-1],nx=SORD[gi+1];const b=BN(sid);const qs=secQs(sid).sort((x,y)=>(y.year||0)-(x.year||0));const a=secAcc(sid);
  const mine=Object.entries(S.prog).filter(([id,p])=>(p.cx||[]).includes(sid)&&QM.has(id)).map(([id])=>QM.get(id));
  const li=secs.findIndex(x=>x.id===sid);const fs=S.settings.bfs||17,rc=!!S.settings.recall;
- const noteHTML=`<label class="small mute" for="b-note" style="display:block;margin:0 0 6px">我的筆記</label><textarea id="b-note" placeholder="寫下自己的整理、口訣、例子…" style="min-height:120px">${esc(b.n||'')}</textarea>
-  <div class="row" style="margin-top:8px"><button class="sm" id="b-share">${b.sh?'更新分享':'分享這則筆記'}</button><a class="btn sm" href="#notes">筆記專區</a></div>`;
+ const nf=!!S.settings.noteFold,nside=S.settings.notePos!=='end';
+ const noteHTML=`<div class="nt-h"><label class="small mute" for="b-note">我的筆記${nf&&!nside&&b.n?'（有內容）':''}</label><button class="sm" data-nfold aria-expanded="${!nf}" title="快捷鍵 N">${nf?'展開筆記':'收起筆記'}</button></div><div ${nf&&!nside?'hidden':''}><textarea id="b-note" placeholder="寫下自己的整理、口訣、例子…" style="min-height:120px">${esc(b.n||'')}</textarea>
+  <div class="row rail-x" style="margin-top:8px"><button class="sm" id="b-share">${b.sh?'更新分享':'分享這則筆記'}</button><a class="btn sm" href="#notes">筆記專區</a></div></div>`;
  const page=`<div class="bk-eyebrow">${esc(c.title)}<span>第 ${li+1} / ${secs.length} 節</span></div>
   <h1 class="bk-title" tabindex="-1">${esc(s.title)}</h1>
   <div class="bk-meta">${s.freq?`<span class="tag">歷屆考過 ${s.freq} 題</span>`:''}${a?`<span class="tag ${a.r<60?'bad':''}">你的正確率 ${a.r}%</span>`:''}${b.r?'<span class="tag ok">已讀</span>':''}</div>
@@ -3073,9 +3085,9 @@ V.book=sid=>{
   ${S.settings.notePos==='end'?'<section class="bk-note">'+noteHTML+'</section>':''}
   <nav class="bk-pager" aria-label="翻頁">${pv?`<a href="#book-${pv}" data-flip="-1"><small>← 上一頁</small>${esc(SEC.get(pv).s.title)}</a>`:'<span></span>'}${nx?`<a href="#book-${nx}" data-flip="1" class="nx"><small>下一頁 →</small>${esc(SEC.get(nx).s.title)}</a>`:''}</nav>
   <div class="bk-pno">${li+1}</div>${b.bm?'<div class="ribbon" aria-hidden="true"></div>':''}`;
- const rail=`<div class="row"><button class="sm ${b.r?'pri':''}" id="b-r">${b.r?'✓ 已讀':'標成已讀'}</button><button class="sm star ${b.bm?'on':''}" id="b-bm">${b.bm?'▼ 已夾書籤':'夾書籤'}</button></div>
+ const rail=(nf&&nside?`<button class="nt-tab" data-nfold aria-expanded="false" title="展開筆記欄（N）">筆記${b.n?' ●':''}</button><div hidden>`:'<div>')+`<div class="row rail-x"><button class="sm ${b.r?'pri':''}" id="b-r">${b.r?'✓ 已讀':'標成已讀'}</button><button class="sm star ${b.bm?'on':''}" id="b-bm">${b.bm?'▼ 已夾書籤':'夾書籤'}</button></div>
   ${S.settings.notePos==='end'?'<p class="small mute" style="margin:14px 0 0">筆記在書頁最後面。</p>':'<div style="margin-top:14px">'+noteHTML+'</div>'}
-  ${(b.h||[]).length?`<div class="small mute" style="margin-top:14px">我畫的線</div><div class="hls">${b.h.map((h,i)=>`<div><span class="hlx h-${esc(h.c)}">${esc(h.t)}</span><button class="sm" data-rmh="${i}" aria-label="刪除這段畫線">×</button></div>`).join('')}</div>`:'<p class="small mute" style="margin-top:14px">選取書頁上的文字就能畫線。</p>'}`;
+  ${(b.h||[]).length?`<div class="small mute" style="margin-top:14px">我畫的線</div><div class="hls">${b.h.map((h,i)=>`<div><span class="hlx h-${esc(h.c)}">${esc(h.t)}</span><button class="sm" data-rmh="${i}" aria-label="刪除這段畫線">×</button></div>`).join('')}</div>`:'<p class="small mute" style="margin-top:14px">選取書頁上的文字就能畫線。</p>'}</div>`;
  const qsec=`<div class="sec"><h2 style="margin:0">這一節的題目（${qs.length}）</h2>${qs.filter(q=>q.type==='mc'&&q.ans!=null).length?`<button class="pri sm" id="b-drill">練這節的選擇題</button>`:''}</div><div class="list" id="b-qs"></div>${mine.length?`<h3 style="margin-top:22px">我標到這節的題目</h3><div class="list" id="b-mine"></div>`:''}`;
  const root=$('#bookroot');const inplace=!!(root&&root.dataset.subj===subj);
  if(!inplace){$('#app').innerHTML=head+`<main style="--c:${col(subj)};padding-top:22px"><div class="wrap"><div class="bk ${S.settings.tocOpen?'':'toc-off'}" id="bookroot" data-subj="${esc(subj)}">
@@ -3089,6 +3101,8 @@ V.book=sid=>{
  const sp=$('#spread');sp.style.setProperty('--bfs',fs+'px');sp.classList.toggle('recall',rc);sp.innerHTML=page;$('#brail').innerHTML=rail;$('#bqs').innerHTML=qsec;$('#dtoc').innerHTML=tocHTML(bk,sid);
  $('#b-rc').textContent=rc?'背誦模式：開':'背誦模式';$('#b-rc').classList.toggle('pri',rc);
  $('#bpos').textContent='第 '+(li+1)+' / '+secs.length+' 節・'+s.title;$('#b-np').textContent=S.settings.notePos==='end'?'筆記：放在最後':'筆記：放在旁邊';
+ $('#bookroot').classList.toggle('note-off',nf&&nside);
+ $$('[data-nfold]').forEach(x=>x.onclick=()=>noteFold());
  $('#b-share').onclick=()=>shareNote({type:'book',sid,title:s.title,subj,text:b.n||'',hl:[],sh:b.sh||''});
  $('#pgp').disabled=!pv;$('#pgn').disabled=!nx;V.book.sid=sid;V.book.pv=pv;V.book.nx=nx;
  (b.h||[]).forEach((h,i)=>{const blk=sp.querySelector('[data-bk="'+h.b+'"]');if(blk)wrapText(blk,h.s,h.e,'hlx h-'+h.c,i)});
@@ -3104,6 +3118,7 @@ V.book=sid=>{
  ql($('#b-qs'),qs.slice(0,40));if($('#b-mine'))ql($('#b-mine'),mine);
  $('#b-drill')&&($('#b-drill').onclick=()=>{const ids=qs.filter(q=>q.type==='mc'&&q.ans!=null).map(q=>q.id);startIds(ids,'practice','課本｜'+s.title)});
  return inplace};
+function noteFold(){S.settings.noteFold=!S.settings.noteFold;save('settings');V.book(V.book.sid);const t=$('[data-nfold]');t&&t.focus({preventScroll:true});toast(S.settings.noteFold?'筆記已收起':'筆記已展開')}
 /* 只在建立骨架時綁一次的事件 */
 function bookStatic(){const sp=$('#spread');
  const flip=(to,dir)=>{if(!to)return;V.book.dir=dir;sp.classList.remove('in-nx','in-pv');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){sp.classList.add('out-'+dir);setTimeout(()=>{sp.classList.remove('out-'+dir);location.hash='book-'+to},150)}else location.hash='book-'+to};
@@ -3137,7 +3152,7 @@ function hlPick(sid){const sel=getSelection();const bar=$('#hlbar');if(!sel||sel
  el.querySelector('[data-n]').onclick=()=>{const b=BN(sid);b.n=(b.n?b.n+'\n':'')+'「'+txt.trim()+'」';save('bnotes');el.remove();sel.removeAllRanges();V.book(sid)}}
 async function hlMenu(sid,i,el){const b=BN(sid);const h=b.h&&b.h[i];if(!h)return;const k=await ask('<h3>這段畫線</h3><p><span class="hlx h-'+esc(h.c)+'">'+esc(h.t)+'</span></p>',[['關閉'],['加到筆記'],['刪除畫線','red']]);
  if(k===1){b.n=(b.n?b.n+'\n':'')+'「'+h.t+'」';save('bnotes');V.book(sid)}if(k===2){b.h.splice(i,1);save('bnotes');V.book(sid)}}
-addEventListener('keydown',e=>{if(!location.hash.startsWith('#book-')||$('#dlg').innerHTML||/TEXTAREA|INPUT/.test(e.target.tagName))return;if(e.key==='ArrowRight'&&V.book.flip){V.book.flip(1);e.preventDefault()}if(e.key==='ArrowLeft'&&V.book.flip){V.book.flip(-1);e.preventDefault()}if(e.key==='Escape'){const d=$('#drawer');if(d)d.hidden=true}});
+addEventListener('keydown',e=>{if(!location.hash.startsWith('#book-')||$('#dlg').innerHTML||/TEXTAREA|INPUT/.test(e.target.tagName))return;if(e.key==='ArrowRight'&&V.book.flip){V.book.flip(1);e.preventDefault()}if(e.key==='ArrowLeft'&&V.book.flip){V.book.flip(-1);e.preventDefault()}if((e.key==='n'||e.key==='N')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&V.book.sid){noteFold();e.preventDefault()}if(e.key==='Escape'){const d=$('#drawer');if(d)d.hidden=true}});
 document.addEventListener('mousedown',e=>{const b=$('#hlbar');if(b&&!b.contains(e.target))b.remove()});
 
 /* ---------- 筆記專區：我的筆記＋大家分享的筆記 ---------- */
@@ -3251,12 +3266,13 @@ function review(el,q,mine,o={}){
  h+=`<div class="cxw"></div><div class="row" style="margin-top:12px"><button class="sm star ${p.star?'on':''}" data-star>${p.star?'★ 已收藏':'☆ 收藏'}</button>
  <button class="sm" data-note>${p.note?'編輯筆記':'寫筆記'}</button>
  <button class="sm ai" data-ex>${q.type==='mc'?'AI 再講一次':'AI 示範高分寫法'}</button><button class="sm ai" data-sim>出一題類似的</button><button class="sm" data-report="${esc(q.id)}" data-rtype="q">回報這題有問題</button></div>
- <div class="note" ${p.note?'':'hidden'}><textarea placeholder="記下口訣、易混淆處…" style="min-height:80px">${esc(p.note||'')}</textarea></div>
+ <div class="note" ${p.note?'':'hidden'}><div class="nt-h"><span class="small mute">我的筆記</span><button class="sm" data-nclose>收起筆記</button></div><textarea placeholder="記下口訣、易混淆處…" style="min-height:80px">${esc(p.note||'')}</textarea></div>
  <div class="ai-out"></div><div class="sim"></div>`;
  el.insertAdjacentHTML('beforeend',h);
  const out=el.querySelector('.ai-out');cxBlock(el.querySelector('.cxw'),q);
  el.querySelector('[data-star]').onclick=e=>{p.star=!p.star;save('prog');e.target.classList.toggle('on',p.star);e.target.textContent=p.star?'★ 已收藏':'☆ 收藏'};
  const nt=el.querySelector('.note');el.querySelector('[data-note]').onclick=()=>{nt.hidden=false;nt.querySelector('textarea').focus()};
+ nt.querySelector('[data-nclose]').onclick=()=>{nt.hidden=true;el.querySelector('[data-note]').focus()};
  nt.querySelector('textarea').oninput=e=>{p.note=e.target.value;save('prog')};
  const ptsum=el.querySelector('[data-ptsum]');
  if(ptsum){const upd=()=>{const c=[...el.querySelectorAll('[data-pt]')].filter(x=>x.checked).map(x=>+x.dataset.pt);p.pts=c;ptsum.textContent='自評：寫到 '+c.length+'/'+(q.points||[]).length+' 個要點';save('prog')};
