@@ -2849,10 +2849,6 @@ a.p4c:hover,a.p4c:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 .hero a.p5-stk{color:inherit;text-decoration:none}
 .p5-stk .big{display:flex;align-items:center;gap:4px}
 .p5-fl{color:#b9a89a;flex:none}.p5-fl.on{color:#ff8a3d;filter:drop-shadow(0 0 4px rgba(255,150,60,.55))}
-.p5-mk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.12);border:1px dashed rgba(255,255,255,.35);font-size:14px;max-width:640px}
-.p5-mk small{flex-basis:100%;opacity:.82;font-size:12px;line-height:1.5}
-.p5-mk .sm{background:#fff;color:#7a3d1c;border-color:transparent}
-.p5-mkno{opacity:.85}
 /* 週報提示 */
 .p5-wkn{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px 16px;border-radius:16px;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-decoration:none;box-shadow:var(--sh)}
 .p5-wkn span:nth-child(2){flex:1;display:flex;flex-direction:column}.p5-wkn small{color:var(--mute);font-size:13px}
@@ -2901,6 +2897,60 @@ main.p5wk>.wrap>*:not(.planwrap):not(.p5-wkbar):not(.p5-wkweak):not(.p5-mood):no
 .p5-cmp{font-size:15px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--ok) 12%,transparent)}
 .p5-mk.p5-mk-in{background:var(--paper);border-color:var(--line);color:var(--ink);margin:0 0 14px;max-width:none}
 .p5-mk.p5-mk-in .sm{background:var(--ink);color:var(--paper)}
+
+/* 補簽條（重新設計：跟主題一致） */
+.p5-mk{--p5mk-bg:var(--paper);position:relative;display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 12px 10px 14px;max-width:640px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.22);font-size:14px;line-height:1.4}
+.p5-mk-ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.12);color:#ff9a3c;filter:grayscale(.55);opacity:.9}
+.p5-mk-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.p5-mk-tx b{font-weight:700}
+.p5-mk-tx small{font-size:12px;opacity:.75}
+.p5-mk .p5-mk-go{flex:none;background:#fff;color:#7a3d1c;border-color:transparent;font-weight:700}
+.p5-mkno{flex:none;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12);opacity:.9;white-space:nowrap}
+.p5-mk-rule{flex:none;position:relative}
+.p5-mk-rule summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid currentColor;font-size:12px;font-weight:700;opacity:.7}
+.p5-mk-rule summary::-webkit-details-marker{display:none}
+.p5-mk-rule[open] summary{opacity:1}
+.p5-mk-rule p{position:absolute;right:0;top:32px;z-index:20;width:min(280px,72vw);margin:0;padding:10px 12px;border-radius:10px;background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:12.5px;line-height:1.6}
+@media (max-width:560px){.p5-mk{flex-wrap:wrap}.p5-mk-tx{flex-basis:calc(100% - 90px)}.p5-mk .p5-mk-go,.p5-mkno{margin-left:48px}}
+/* 收進首頁卡片區時 */
+.p5-mk.p5-mk-in{background:var(--paper);border-color:var(--line);color:var(--ink);margin:0 0 14px;max-width:none}
+.p5-mk.p5-mk-in .p5-mk-ic,.p5-mk.p5-mk-in .p5-mkno{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.p5-mk.p5-mk-in .p5-mk-go{background:var(--ink);color:var(--paper)}
+/* 像素 */
+:root[data-skin="pixel"] .p5-mk{--p5mk-bg:#1b1b1b;border-radius:0;background:rgba(0,0,0,.35);border:3px solid currentColor;box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+:root[data-skin="pixel"] .p5-mk-ic{border-radius:0;background:#000;color:#ff7a1a;filter:none;box-shadow:inset 0 0 0 2px #555}
+:root[data-skin="pixel"] .p5-mk-tx b::before{content:"▼ ";color:#ffd400}
+:root[data-skin="pixel"] .p5-mk .p5-mk-go{border-radius:0;background:#ffd400;color:#000;border:3px solid #000;box-shadow:3px 3px 0 #000}
+:root[data-skin="pixel"] .p5-mkno{border-radius:0;background:#000;color:#ffd400;border:2px solid #ffd400}
+:root[data-skin="pixel"] .p5-mk-rule summary{border-radius:0;border-width:2px}
+:root[data-skin="pixel"] .p5-mk-rule p{border-radius:0;border:3px solid #000;box-shadow:4px 4px 0 #000}
+/* 復古報紙 */
+:root[data-skin="retro"] .p5-mk{--p5mk-bg:var(--paper);border-radius:0;background:transparent;border:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);font-family:"Noto Serif TC",serif;max-width:none}
+:root[data-skin="retro"] .p5-mk-ic{border-radius:0;background:var(--ink);color:var(--paper);filter:none}
+:root[data-skin="retro"] .p5-mk-tx b::before{content:"【快訊】";color:var(--red)}
+:root[data-skin="retro"] .p5-mk .p5-mk-go{border-radius:0;background:var(--ink);color:var(--paper)}
+:root[data-skin="retro"] .p5-mkno{border-radius:0;background:transparent;border:1px solid var(--ink)}
+:root[data-skin="retro"] .p5-mk-rule p{border-radius:0}
+/* 賽博 */
+:root[data-skin="cyber"] .p5-mk{border-radius:4px;background:rgba(0,0,0,.4);border:1px solid var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 40%,transparent)}
+:root[data-skin="cyber"] .p5-mk-ic{border-radius:4px;filter:none;color:var(--c)}
+:root[data-skin="cyber"] .p5-mk .p5-mk-go{border-radius:4px;background:var(--c);color:#000}
+/* 極簡、禪 */
+:root:is([data-skin="minimal"],[data-skin="zen"]) .p5-mk{background:transparent;border-color:currentColor;border-style:solid;opacity:.95}
+:root:is([data-skin="minimal"],[data-skin="zen"]) .p5-mk-ic{filter:grayscale(1)}
+.p5-mk-tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:560px){.p5-mk-tx b{white-space:normal}}
+:root[data-skin="pixel"] .p5-mk-rule p{background:#000;color:#fff;border:3px solid #ffd400;box-shadow:4px 4px 0 rgba(0,0,0,.6)}
+.p5-mk{box-sizing:border-box;max-width:min(640px,100%)}.p5-mk-tx{overflow:hidden}
+.p5-mk .p5-mk-rule summary{box-sizing:border-box;padding:0;margin:0;line-height:1;min-height:0;width:26px;height:26px;flex:none}
+.p5-mk-rule{align-self:center}
+.hero .p5-mk-rule p{max-width:none;columns:auto;text-align:left;font-family:inherit}
+.hero .p5-mk-rule p::before{content:none!important}
+:root[data-skin="retro"] .p5-mk .p5-mk-rule summary{border-radius:0;font-family:"Noto Serif TC",serif}
+:root[data-skin="retro"] .hero .p5-mk-rule p{font:500 13px/1.7 "Noto Serif TC",serif;border:1px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+@media (max-width:560px){.p5-mk-rule{margin-left:auto}}
+.hero .p5-mk-rule p{columns:auto!important;column-rule:none!important;text-align:left!important}
+.p5-mk-tx b{white-space:normal;overflow:visible;text-overflow:clip}
 
 /* ==== tools/mods\p6_ui.css ==== */
 /* p6_ 快捷鍵說明、閱讀設定組、備份提醒 */
@@ -3838,7 +3888,7 @@ function passResult(a){if(!a.bys)return '';const sc={};let any=0;
  return `<p class="ps-1 small">${any===1?`${esc(s)} ${v} 分：${v>=60?'達平均線':v>=50?'未滿 60，要靠其他科拉平均':'未滿 50，四科只能有一科這樣'}。`:'四科都寫完才能判定及格。'}<a href="#stats">看及格預估</a></p>`}
 
 /* ---------- 維修公告・新版本提示（讀網站根目錄的 status.json） ---------- */
-const BUILD='29a9fb330c';
+const BUILD='8f793f518c';
 const freshReload=v=>{try{const u=new URL(location.href);u.searchParams.set('v',v||Date.now());location.replace(u.toString())}catch(e){location.reload()}};
 function maintInit(){if(!/^https?:/.test(location.protocol)||BUILD.startsWith('__'))return;
  let st=null,tk=null,timer=null,shown='';
@@ -8012,13 +8062,13 @@ function p5Streak(){const set=p5Days(),t=today();let d=set.has(t)?t:p5Add(t,-1),
 const p5Avail=()=>Math.max(0,treePts().pts-(P5().spent||0));
 function p5MkInfo(){const st=p5Streak(),y=p5Add(today(),-1);if(st.set.has(y)||!st.set.has(p5Add(today(),-2)))return null;
  const used=(P5().mk||[]).filter(d=>d.slice(0,7)===y.slice(0,7)).length,pts=p5Avail();
- return {d:y,used,pts,ok:used<P5_MK_MAX&&pts>=P5_MK_COST,why:used>=P5_MK_MAX?'這個月的 2 次補簽已經用完了':pts<P5_MK_COST?'可用養分不夠（還差 '+(P5_MK_COST-pts)+'）':''}}
+ return {d:y,used,pts,ok:used<P5_MK_MAX&&pts>=P5_MK_COST,why:used>=P5_MK_MAX?'本月補簽已用完':pts<P5_MK_COST?'養分還差 '+(P5_MK_COST-pts):''}}
 function p5MkDo(){const m=p5MkInfo();if(!m||!m.ok)return;const o=P5();o.mk=(o.mk||[]).concat(m.d).slice(-24);o.spent=(o.spent||0)+P5_MK_COST;save('settings');toast('補簽成功！連續紀錄接回來了。');p5Badges();V.home()}
 const p5Flame=(sz,on)=>`<svg class="p5-fl${on?' on':''}" viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true"><path d="M12 2.2c.9 3.4 5.4 5.6 5.4 11.2a5.4 5.4 0 0 1-10.8 0c0-2.6 1.3-4.3 2.7-5.5.2 1.9 1 3 2.1 3.4-.5-3.4.1-6.4.6-9.1z" fill="currentColor"/><path d="M12 12.6c.7 1.5 2.2 2.4 2.2 4.3a2.2 2.2 0 0 1-4.4 0c0-1.3.9-2.2 2.2-4.3z" fill="#fff3c4"/></svg>`;
 function p5StreakUI(){const hero=document.querySelector('.hero .pills');if(!hero||hero.querySelector('.p5-stk'))return;const st=p5Streak();
  hero.insertAdjacentHTML('beforeend',`<a class="pill p5-stk" href="#p5-badge" title="連續讀書天數：寫題或讀完一節課本都算。最長紀錄 ${st.best} 天。"><div class="small">連續讀書</div><div class="big">${p5Flame(24,st.n>0&&st.on)}${st.n}<small> 天</small></div></a>`);
  const m=p5MkInfo();if(!m)return;
- hero.insertAdjacentHTML('afterend',`<div class="p5-mk"><span>昨天（${p5Md(m.d)}）沒讀到，連續紀錄斷了。</span>${m.ok?`<button class="sm" data-p5mk>用 ${P5_MK_COST} 養分補簽昨天</button>`:`<span class="p5-mkno">${m.why}</span>`}<small>本月已補 ${m.used}/${P5_MK_MAX} 次・可用養分 ${m.pts}。${P5_MK_RULE}</small></div>`);
+ hero.insertAdjacentHTML('afterend',`<div class="p5-mk" role="status"><span class="p5-mk-ic" aria-hidden="true"><svg viewBox="0 0 16 16" width="22" height="22" shape-rendering="crispEdges"><path fill="currentColor" d="M7 1h2v2h1v2h1v1h1v2h1v4h-1v2h-1v1H5v-1H4v-2H3V8h1V6h1V4h1V3h1z"/><path fill="var(--p5mk-bg,#222)" d="M7 9h2v1h1v3H6v-3h1z"/></svg></span><span class="p5-mk-tx"><b>昨天 ${p5Md(m.d)} 沒讀到，連續中斷了</b><small>本月補簽 ${m.used}/${P5_MK_MAX} 次・可用養分 ${m.pts}</small></span>${m.ok?`<button class="sm p5-mk-go" data-p5mk>用 ${P5_MK_COST} 養分補簽</button>`:`<span class="p5-mkno">${m.why}</span>`}<details class="p5-mk-rule"><summary aria-label="補簽規則">?</summary><p>${P5_MK_RULE}</p></details></div>`);
  const b=document.querySelector('[data-p5mk]');if(b)b.onclick=p5MkDo}
 
 /* ---------- 讀過的節（記日期，給週報用） ---------- */
