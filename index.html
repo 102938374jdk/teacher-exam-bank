@@ -2238,6 +2238,11 @@ body.focus .nightnote,body.focus .h4-sky{display:none}
 :root[data-skin="retro"] #focusbtn{right:calc(116px + var(--acw,64px))!important}
 :root[data-skin="retro"] #fsbtn[hidden]~#skin{right:calc(28px + var(--acw,64px))!important}
 :root.retro-narrow[data-skin="retro"] .brand::before,:root.retro-narrow[data-skin="retro"] .brand::after{display:none!important}
+/* 直角系風格（復古報紙、和風）：編輯／預覽切換鈕外框也改直角，選中的按鈕才不會凸出圓框 */
+:root[data-skin="retro"] .amsw,:root[data-skin="zen"] .amsw{border-radius:2px}
+:root[data-skin="retro"] .amsw button,:root[data-skin="zen"] .amsw button{border-radius:0}
+/* 森林手帳：卡片標頭的色條跟著卡片圓角 */
+:root[data-skin="forest"] .scard>.hd{border-top-left-radius:inherit}
 
 </style>
 </head>
@@ -3053,7 +3058,7 @@ function passResult(a){if(!a.bys)return '';const sc={};let any=0;
  return `<p class="ps-1 small">${any===1?`${esc(s)} ${v} 分：${v>=60?'達平均線':v>=50?'未滿 60，要靠其他科拉平均':'未滿 50，四科只能有一科這樣'}。`:'四科都寫完才能判定及格。'}<a href="#stats">看及格預估</a></p>`}
 
 /* ---------- 維修公告・新版本提示（讀網站根目錄的 status.json） ---------- */
-const BUILD='af7e94c76f';
+const BUILD='daff288c26';
 function maintInit(){if(!/^https?:/.test(location.protocol)||BUILD.startsWith('__'))return;
  let st=null,tk=null,timer=null,shown='';
  const bar=()=>$('#mtbar'),ov=()=>$('#mtov');
