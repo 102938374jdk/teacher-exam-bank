@@ -5538,7 +5538,7 @@ const h3Grass=(w,y0,st,seed)=>{let s=seed,d=`M-8 ${y0+40}V${y0}`;const r=()=>(s=
 /* 把一個房間擺出來的家具畫到版位上。回傳 {flat:地毯, wall:牆上＋小物, back:大型, front:中型} */
 function h3Put(room,sh){const P=h3Placed(room),SL=H3_SLOT[room],SC=room==='yard'?H3_SCLY:H3_SCL;
  const one=(f,k,i)=>{const p=SL[k][i],s=SC[k];if(!p)return'';const x=+(p[0]-32*s).toFixed(1),y=+(k==='W'?p[1]-32*s:k==='R'?p[1]-48*s:p[1]-59*s).toFixed(1);
-  return (k==='L'||k==='M'?`<ellipse cx="${p[0]}" cy="${p[1]+1}" rx="${(24*s).toFixed(1)}" ry="${(3.4*s).toFixed(1)}" fill="${sh}" opacity=".2"/>`:'')+`<g data-kf="${f.id}" tabindex="0" role="button" aria-label="${esc(f.n)}：看記憶線索"><title>${esc(f.n)}</title>${h3FurnG(f,x,y,s,h3Fresh.has(f.id)?'h3-pop':'')}</g>`};
+  return (k==='L'||k==='M'?`<ellipse cx="${p[0]}" cy="${p[1]+1}" rx="${(24*s).toFixed(1)}" ry="${(3.4*s).toFixed(1)}" fill="${sh}" opacity=".2"/>`:'')+`<g data-kf="${f.id}" tabindex="0" role="button" aria-label="${esc(f.n)}：看聯想口訣"><title>${esc(f.n)}</title>${h3FurnG(f,x,y,s,h3Fresh.has(f.id)?'h3-pop':'')}</g>`};
  const grp=k=>P[k].map((f,i)=>one(f,k,i)).join('');return {flat:grp('R'),wall:grp('W')+grp('S'),back:grp('L'),front:grp('M'),P}}
 /* 室內四個房間的紙舞台佈景參數 */
 const H3_RM={study:{wall:'#fbf0d8',dot:'#efdcb8',wain:'#ecce9f',wl:'#d3a976',floor:'#e0b383',fl:'#c79763',trim:'#b98356',trim2:'#a9754d',led:'#c9925f',win:'sq',cur:'#f6b9c1',mat:'#e28b73',mat2:'#eda28d',val:'#cfa772',val2:'#b98c58'},
@@ -5621,7 +5621,7 @@ function h3Yard(T,tod){const lv=treeLv(h3Dbg('pts')!=null?h3Dbg('pts'):treePts()
  if(nt)o+=h3Hang(668,30,C(`<path d="M672 34A20 20 0 1 0 680 66A16 16 0 1 1 672 34Z" fill="#fff5cf"/>`,4.4,.6),-1)+[[60,46],[214,70],[420,34],[548,58]].map((p,k)=>h3Hang(p[0],p[1]-7,C(`<path d="M${p[0]} ${p[1]-8}l2.4 5.6l5.6 2.4l-5.6 2.4l-2.4 5.6l-2.4 -5.6l-5.6 -2.4l5.6 -2.4z" fill="#fff1b0"/>`,3,.4),-k*1.3,k%2?'h3-hang2':'')).join('')+`<g fill="#fff8dc">${[[120,26],[150,96],[330,74],[380,20],[500,92],[700,116],[20,96],[250,128]].map((p,k)=>`<circle class="h3-tw" style="animation-delay:${(k%5)*.6}s" cx="${p[0]}" cy="${p[1]}" r="1.3"/>`).join('')}</g>`+h3Val(720,9,36)+`<rect width="720" height="14" fill="#35438a" opacity=".5" style="mix-blend-mode:multiply"/><rect x="630" y="249" width="22" height="16" rx="1" fill="#ffe7a3" opacity=".9"/><circle cx="641" cy="257" r="22" fill="#ffe7a3" opacity=".2"/><g fill="#fff3a8">${[[176,300],[250,352],[60,340],[600,380],[330,392]].map((p,k)=>`<circle class="h3-tw" style="animation-delay:${k*.8}s" cx="${p[0]}" cy="${p[1]}" r="1.8"/>`).join('')}</g>`;
  return o+`</svg>`}
 /* 只畫某一類、某一段版位（庭院的展示台要分層疊） */
-function h3PutK(put,room,k,a,b){const SL=H3_SLOT[room],SC=room==='yard'?H3_SCLY:H3_SCL,s=SC[k];return put.P[k].map((f,i)=>{if(i<a||i>=b)return'';const p=SL[k][i],x=+(p[0]-32*s).toFixed(1),y=+(k==='W'?p[1]-32*s:p[1]-59*s).toFixed(1);return `<g data-kf="${f.id}" tabindex="0" role="button" aria-label="${esc(f.n)}：看記憶線索"><title>${esc(f.n)}</title>${h3FurnG(f,x,y,s,h3Fresh.has(f.id)?'h3-pop':'')}</g>`}).join('')}
+function h3PutK(put,room,k,a,b){const SL=H3_SLOT[room],SC=room==='yard'?H3_SCLY:H3_SCL,s=SC[k];return put.P[k].map((f,i)=>{if(i<a||i>=b)return'';const p=SL[k][i],x=+(p[0]-32*s).toFixed(1),y=+(k==='W'?p[1]-32*s:p[1]-59*s).toFixed(1);return `<g data-kf="${f.id}" tabindex="0" role="button" aria-label="${esc(f.n)}：看聯想口訣"><title>${esc(f.n)}</title>${h3FurnG(f,x,y,s,h3Fresh.has(f.id)?'h3-pop':'')}</g>`}).join('')}
 function h3Scene(room){room=H3_RN[room]?room:h3Room;const tod=h3Tod(),T=H3_TOD[tod];if(room==='yard')return h3Yard(T,tod);
  const g=h3Guest(),here=g&&h3GuestRoom(g)===room,sc=here&&H3_SCH.find(c=>c.id===g.id);return h3Indoor(room,T,tod,here?g:null,sc,here?h3Act(g):'')}
 function h3Thumb(lv){if(h3Dbg('pts')!=null)lv=treeLv(h3Dbg('pts'));const g=h3Guest(),n=H3_FURN.filter(f=>(h3H().deco[f.id]||{}).on).length,tod=h3Tod(),T=H3_TOD[tod],nt=tod==='night';
@@ -5833,7 +5833,7 @@ const KB={
   ['piaget','小孩看到會飛的都叫「鳥」，這是同化：用舊的基模理解新東西。'],
   ['piaget','後來發現飛機不是鳥，只好修改基模，這是調適。'],
   ['piaget','同化和調適來回拉扯，最後達到平衡，認知就往前走一步。孩子是主動建構知識的人。']]},
- mem:'積木從寬盤倒進高塔，數量不變＝保留概念；天平兩邊平衡＝同化和調適達到平衡。'},
+ mem:'同一堆積木換個排法，數量還是一樣＝保留概念；天平兩邊放平＝同化和調適達到平衡。'},
 'dev-2-2':{
  story:{bg:'hall',t:'走廊上的三個煩惱',lines:[
   ['qing','worry','我瀏海剪壞了，等一下進教室，大家一定都盯著我看……'],
@@ -5868,7 +5868,7 @@ const KB={
   ['vygotsky','我認為那是私語：孩子在用語言指揮自己思考，之後會內化成內在語言。'],
   ['vygotsky','所以教學應該走在發展前面一點點，落在近側發展區裡。'],
   ['piaget','發展先於學習，還是學習引導發展……這題考試很愛考。']]},
- mem:'一層一層往上爬，爬上去就拆掉下面那層＝鷹架要逐步撤除。'},
+ mem:'書架一層一層撐著你往上；等你自己會了，鷹架就要慢慢撤掉。'},
 'dev-2-4':{
  story:{bg:'yard',t:'放學後，誰比較聰明？',lines:[
   ['kai','happy','我國文很爛，可是投籃、運球一學就會。'],
@@ -6031,18 +6031,14 @@ const kSch=(id,sz)=>typeof kScholar==='function'?kScholar(id,sz):`<span class="k
 const kBox=(k,tag,title,body)=>`<details class="kb kb-${k}" data-kb="${k}"${kOpen.is(k)?' open':''}><summary><span class="kb-tag">${tag}</span><b>${esc(title)}</b></summary><div class="kb-bd">${body}</div></details>`;
 /* 小劇場：一句一句看，上方舞台的角色跟著換表情 */
 function kStory(st){const cast=[...new Set(st.lines.map(l=>l[0]))];
- return kBox('story','小劇場',st.t,`<div class="kb-stage" aria-hidden="true"></div><ol class="kb-lines">${st.lines.map((l,i)=>`<li class="kb-ln" data-i="${i}"${i?' hidden':''}><span class="kb-av">${kPpl(l[0],l[1],44)}</span><div><b>${esc(K_NAME[l[0]])}</b><p>${esc(l[2])}</p></div></li>`).join('')}</ol>
- <div class="row kb-ctl"><button type="button" class="pri sm" data-knext>繼續看 ▸</button><button type="button" class="sm" data-kall>全部展開</button><span class="small mute" data-kcnt></span></div>
- <p class="kb-keys small" hidden>這一段出現：${st.keys.map(k=>`<span>${esc(k)}</span>`).join('')}</p>`)}
+ return kBox('story','小劇場',st.t,`<div class="kb-stage" aria-hidden="true"></div><ol class="kb-lines">${st.lines.map((l,i)=>`<li class="kb-ln" data-i="${i}"><span class="kb-av">${kPpl(l[0],l[1],44)}</span><div><b>${esc(K_NAME[l[0]])}</b><p>${esc(l[2])}</p></div></li>`).join('')}</ol>
+ <p class="kb-keys small">這一段出現：${st.keys.map(k=>`<span>${esc(k)}</span>`).join('')}</p>`)}
 function kStageArt(el,st,n){if(!el)return;if(typeof kStage!=='function'){el.remove();return}const cast=[...new Set(st.lines.map(l=>l[0]))],pose={};
  st.lines.slice(0,n).forEach(l=>pose[l[0]]=l[1]);const W=320,gap=W/(cast.length+1);el.innerHTML=kStage(st.bg,cast.map((id,i)=>({id,pose:pose[id]||'talk',x:Math.round(gap*(i+1))})))}
 /* 學者對談：左右輪流 */
 function kTalk(tk){const who=[...new Set(tk.lines.map(l=>l[0]))];
- return kBox('talk','學者對談',tk.t,`<ol class="kb-lines kb-chat">${tk.lines.map((l,i)=>`<li class="kb-ln ${who.indexOf(l[0])%2?'rt':''}" data-i="${i}"${i?' hidden':''}><span class="kb-av">${kSch(l[0],46)}</span><div><b>${esc(K_NAME[l[0]])}</b><p>${esc(l[1])}</p></div></li>`).join('')}</ol>
- <div class="row kb-ctl"><button type="button" class="pri sm" data-knext>下一句 ▸</button><button type="button" class="sm" data-kall>全部展開</button><span class="small mute" data-kcnt></span></div>`)}
-function kStep(box,st){const L=[...box.querySelectorAll('.kb-ln')],nx=box.querySelector('[data-knext]'),al=box.querySelector('[data-kall]'),cn=box.querySelector('[data-kcnt]'),ky=box.querySelector('.kb-keys');
- const show=n=>{L.forEach((l,i)=>l.hidden=i>=n);const done=n>=L.length;nx.hidden=al.hidden=done;if(ky)ky.hidden=!done;cn.textContent=done?'':`${n} / ${L.length}`;if(st)kStageArt(box.querySelector('.kb-stage'),st,n)};
- let n=1;show(n);nx.onclick=()=>{n++;show(n);const l=L[n-1];l&&l.classList.add('in')};al.onclick=()=>{n=L.length;show(n)}}
+ return kBox('talk','學者對談',tk.t,`<ol class="kb-lines kb-chat">${tk.lines.map((l,i)=>`<li class="kb-ln ${who.indexOf(l[0])%2?'rt':''}" data-i="${i}"><span class="kb-av">${kSch(l[0],46)}</span><div><b>${esc(K_NAME[l[0]])}</b><p>${esc(l[1])}</p></div></li>`).join('')}</ol>`)}
+function kStep(box,st){if(st)kStageArt(box.querySelector('.kb-stage'),st,st.lines.length)}
 /* ===== 互動小實驗 ===== */
 const KSIM={
 water:{t:'倒倒看：果汁有沒有變多？',html:()=>`<p class="small mute">先選一個人，再按「倒過去」，聽聽他怎麼說。</p>
@@ -6087,7 +6083,7 @@ function kSim(id){const m=KSIM[id];return m?kBox('sim','動手玩',m.t,m.html())
 /* 家具記憶線索：這一節對應的家具 */
 function kFurnOf(sid){return typeof H3_FURN!=='undefined'?H3_FURN.filter(f=>(f.secs||[]).includes(sid)):[]}
 function kMemCard(sid){const fs=kFurnOf(sid);if(!fs.length)return'';const k=KB[sid];
- return `<aside class="kb-mem" data-kb="mem">${fs.slice(0,2).map(f=>{const un=(f.secs||[]).every(s=>BN(s).r);return `<div class="kb-mf${un?'':' lock'}"><span class="kb-mic">${typeof h3Furn==='function'?h3Furn(f,56):''}</span><div><b>這一節的家具：${esc(f.n)}</b>${k&&k.mem?`<p><span class="kb-tag">記憶線索</span>${esc(k.mem)}</p>`:`<p class="small mute">${esc(f.d||'')}</p>`}<p class="small mute">${un?'已經在知識家園裡了，擺出來就能看到它。':'讀完這一節按下最底下的按鈕，就會得到它。'}</p></div></div>`}).join('')}</aside>`}
+ return `<aside class="kb-mem" data-kb="mem">${fs.slice(0,2).map(f=>{const un=(f.secs||[]).every(s=>BN(s).r);return `<div class="kb-mf${un?'':' lock'}"><span class="kb-mic">${typeof h3Furn==='function'?h3Furn(f,56):''}</span><div><b>這一節的家具：${esc(f.n)}</b>${k&&k.mem?`<p><span class="kb-tag">聯想口訣</span>${esc(k.mem)}</p>`:`<p class="small mute">${esc(f.d||'')}</p>`}<p class="small mute">${un?'已經在知識家園裡了，擺出來就能看到它。':'讀完這一節按下最底下的按鈕，就會得到它。'}</p></div></div>`}).join('')}</aside>`}
 function kBook(){const sp=document.getElementById('spread');if(!sp)return;const sid=(typeof V!=='undefined'&&V.book&&V.book.sid)||'';if(!sid)return;
  if(sp.dataset.kb===sid&&sp.querySelector('[data-kb]'))return;sp.querySelectorAll('[data-kb]').forEach(e=>e.remove());sp.dataset.kb=sid;const k=KB[sid];
  const after=(sel,html)=>{const a=sp.querySelector(sel);if(a&&html)a.insertAdjacentHTML('afterend',html);return a};
@@ -6102,7 +6098,7 @@ function kHomeTip(e){const g=e.target.closest&&e.target.closest('[data-kf]');con
  if(!g){if(old&&!e.target.closest('.kb-pop'))old.remove();return}const f=(typeof H3_FURN!=='undefined'?H3_FURN:[]).find(x=>x.id===g.dataset.kf);if(!f)return;old&&old.remove();
  const s0=(f.secs||[])[0],k=s0&&KB[s0],nm=s0&&typeof h3Sec==='function'?h3Sec(s0):s0;
  const p=document.createElement('div');p.className='kb-pop';p.setAttribute('role','dialog');p.setAttribute('aria-label',f.n);
- p.innerHTML=`<button type="button" class="kb-x" aria-label="關閉">×</button><b>${esc(f.n)}</b>${k&&k.mem?`<p><span class="kb-tag">記憶線索</span>${esc(k.mem)}</p>`:`<p class="small">${esc(f.d||'')}</p>`}${s0?`<a class="btn sm pri" href="#book-${s0}">去讀「${esc(nm)}」</a>`:''}`;
+ p.innerHTML=`<button type="button" class="kb-x" aria-label="關閉">×</button><b>${esc(f.n)}</b>${k&&k.mem?`<p><span class="kb-tag">聯想口訣</span>${esc(k.mem)}</p>`:`<p class="small">${esc(f.d||'')}</p>`}${s0?`<a class="btn sm pri" href="#book-${s0}">去讀「${esc(nm)}」</a>`:''}`;
  const sc=g.closest('svg').parentElement;sc.style.position||(sc.style.position='relative');sc.appendChild(p);
  const r=g.getBoundingClientRect(),R=sc.getBoundingClientRect();p.style.left=Math.max(6,Math.min(R.width-p.offsetWidth-6,r.left-R.left+r.width/2-p.offsetWidth/2))+'px';{let y=r.top-R.top-p.offsetHeight-6;if(y<6)y=r.bottom-R.top+6;p.style.top=y+'px'}
  p.querySelector('.kb-x').onclick=()=>p.remove()}
