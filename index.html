@@ -2289,6 +2289,13 @@ body.focus .nightnote,body.focus .h4-sky{display:none}
 @keyframes mtsoon{50%{filter:brightness(1.18)}}
 @media(prefers-reduced-motion:reduce){#mtbar.mt-soon{animation:none}}
 
+/* ==== tools/mods\s_bkdone.css ==== */
+.bk-done{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin:34px 0 0;padding:18px 12px;border-top:1px dashed var(--line);text-align:center}
+.bk-done .pri{min-height:44px;padding:8px 22px;font-size:16px}
+.bk-done .small{flex-basis:100%}
+.bk-done-ok{font-weight:700;color:#2f8a4f}
+:root[data-skin="cyber"] .bk-done-ok,:root[data-skin="night"] .bk-done-ok{color:#6fdc8c}
+
 /* ==== tools/mods\s_bkside.css ==== */
 /* 窄螢幕：工具列放回上方，但不再黏著跟隨捲動 */
 .bk-bar{position:static!important;backdrop-filter:none!important;background:none!important}
@@ -2308,6 +2315,10 @@ body.focus .nightnote,body.focus .h4-sky{display:none}
 }
 :root[data-skin="retro"] .bk-lcol .bk-bar,:root[data-skin="zen"] .bk-lcol .bk-bar,:root[data-skin="pixel"] .bk-lcol .bk-bar,:root[data-skin="cyber"] .bk-lcol .bk-bar,:root[data-skin="minimal"] .bk-lcol .bk-bar{border-radius:2px}
 :root[data-skin="retro"] .bk-lcol .bk-bar{box-shadow:none;border-color:var(--ink)}
+/* 專注模式：只留書頁一欄置中，左側工具欄隱藏 */
+body.focus .bk-lcol{display:none!important}
+.bk-side body.focus .bk-stage{grid-template-columns:minmax(0,820px)!important;justify-content:center}
+.bk-side body.focus .bk-stage>#spread{grid-column:1!important}
 
 /* ==== tools/mods\s_retrofix.css ==== */
 /* 復古報紙風：登入按鈕和其他風格一樣放最右邊，圖示按鈕往左排（--acw 由 JS 量登入按鈕寬度） */
@@ -3143,7 +3154,7 @@ function passResult(a){if(!a.bys)return '';const sc={};let any=0;
  return `<p class="ps-1 small">${any===1?`${esc(s)} ${v} 分：${v>=60?'達平均線':v>=50?'未滿 60，要靠其他科拉平均':'未滿 50，四科只能有一科這樣'}。`:'四科都寫完才能判定及格。'}<a href="#stats">看及格預估</a></p>`}
 
 /* ---------- 維修公告・新版本提示（讀網站根目錄的 status.json） ---------- */
-const BUILD='bfbec454c8';
+const BUILD='1230768cb6';
 function maintInit(){if(!/^https?:/.test(location.protocol)||BUILD.startsWith('__'))return;
  let st=null,tk=null,timer=null,shown='';
  const bar=()=>$('#mtbar'),ov=()=>$('#mtov');
@@ -5793,6 +5804,18 @@ function enhance(ov){const box=ov.querySelector('.mt-box');if(!box||box.dataset.
  box.querySelectorAll('.mt-tabs [role=tab]').forEach(b=>b.onclick=()=>show(box,b.dataset.t));show(box,tab)}
 MODINIT.push(()=>{setInterval(()=>{const b=document.getElementById('mtbar'),l=document.getElementById('mtleft');if(b&&l){const m=l.textContent.match(/(\d+) 分/),sec=m?99:parseInt(l.textContent);b.classList.toggle('mt-soon',!m&&sec<=30)}},1000);new MutationObserver(()=>{const o=document.getElementById('mtov');if(o)enhance(o);else window.h1Stop&&h1Stop()}).observe(document.body,{childList:true})});
 })();
+
+/* ==== tools/mods\s_bkdone.js ==== */
+/* 書頁最後放「讀完這一節」按鈕：筆記欄收起或專注模式時也按得到（原本的「標成已讀」在右側筆記欄裡） */
+function bkDone(){const sp=document.getElementById('spread'),r=document.getElementById('b-r');if(!sp||!r)return;
+ const read=r.textContent.includes('✓');let el=sp.querySelector('.bk-done');
+ const html=read?`<span class="bk-done-ok">✓ 這一節讀完了</span><button type="button" class="sm" data-undo>取消</button>`
+  :`<button type="button" class="pri" data-done>✓ 讀完這一節</button><span class="small mute">按下去才算讀完，會解鎖知識家園裡這一節的家具。</span>`;
+ if(el&&el.dataset.st===String(read))return;
+ if(!el){el=document.createElement('div');el.className='bk-done';const pg=sp.querySelector('.bk-pager');pg?sp.insertBefore(el,pg):sp.appendChild(el)}
+ el.dataset.st=String(read);el.innerHTML=html;
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const y=scrollY;document.getElementById('b-r')?.click();requestAnimationFrame(()=>scrollTo({top:y,behavior:'instant'}))})}
+MODINIT.push(()=>{const app=document.getElementById('app')||document.body;let t=0;new MutationObserver(()=>{cancelAnimationFrame(t);t=requestAnimationFrame(()=>{try{bkDone()}catch(e){}})}).observe(app,{childList:true,subtree:true});bkDone()});
 
 /* ==== tools/mods\s_bkside.js ==== */
 /* 課本頁工具列：寬螢幕（>1000px）改成內文左側的直排工具欄（和「上一頁」同一欄），不再浮在內文上方；窄螢幕放回內文上方、不跟著捲動 */
