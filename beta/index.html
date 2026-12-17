@@ -397,7 +397,8 @@ main>.wrap>.seg{margin-top:4px}
 #ytmini.dock{width:200px!important}#ytmini.dock iframe{width:200px;height:200px;aspect-ratio:auto}#ytmini.dock .ytbar{padding:3px 4px;flex-wrap:wrap}#ytmini.dock .ytbar>:first-child{display:none}#ytmini.dock .ytbar .sm{padding:2px 7px;font-size:12px}#ytmini.dock [data-ytsz]{display:none}#ytmini.min{width:auto}
 @media(max-width:760px){#ytmini{width:min(356px,calc(100vw - 24px))}}
 /* 專注模式 */
-body.focus :is(.top,.tabbar,.foot,#dock,.dktab,.band,.seg,.tool,.bk-bar,.bk-toc,.bk-stage .pg,.bk-qsec,.ehead,.exam>aside,.cxs,.ai,[data-star],[data-report],#fl,#pv,#nx,.skip,.bk-rail .rail-x){display:none!important}
+body.focus :is(.top,.tabbar,.foot,#dock,.dktab,.band,.seg,.tool,.bk-bar,.bk-toc,.bk-stage .pg,.bk-qsec,.ehead,.exam>aside,.cxs,.ai,[data-star],[data-report],#fl,#pv,#nx,.skip,.bk-rail .rail-x>:not([data-nfold])){display:none!important}
+.rail-x .nf-r{margin-left:auto}
 body.focus main{padding-top:40px}
 body.focus .bk,body.focus .bk.toc-off{grid-template-columns:minmax(0,1fr) 300px!important}
 body.focus .bk.note-off{grid-template-columns:minmax(0,1fr) 52px!important}
@@ -3581,7 +3582,8 @@ V.book=sid=>{
  const mine=Object.entries(S.prog).filter(([id,p])=>(p.cx||[]).includes(sid)&&QM.has(id)).map(([id])=>QM.get(id));
  const li=secs.findIndex(x=>x.id===sid);const fs=S.settings.bfs||17,rc=!!S.settings.recall;
  const nf=!!S.settings.noteFold,nside=S.settings.notePos!=='end';
- const noteHTML=`<div class="nt-h"><label class="small mute" for="b-note">我的筆記${nf&&!nside&&b.n?'（有內容）':''}</label><button class="sm" data-nfold aria-expanded="${!nf}" title="快捷鍵 N">${nf?'展開筆記':'收起筆記'}</button></div><div ${nf&&!nside?'hidden':''}><textarea id="b-note" placeholder="寫下自己的整理、口訣、例子…" style="min-height:120px">${esc(b.n||'')}</textarea>
+ const foldB=`<button class="sm" data-nfold aria-expanded="${!nf}" title="快捷鍵 N">${nf?'展開筆記':'收起筆記'}</button>`;
+ const noteHTML=`<div class="nt-h"><label class="small mute" for="b-note">我的筆記${nf&&!nside&&b.n?'（有內容）':''}</label>${nside?'':foldB}</div><div ${nf&&!nside?'hidden':''}><textarea id="b-note" placeholder="寫下自己的整理、口訣、例子…" style="min-height:120px">${esc(b.n||'')}</textarea>
   <div class="row rail-x" style="margin-top:8px"><button class="sm" id="b-share">${b.sh?'更新分享':'分享這則筆記'}</button><a class="btn sm" href="#notes">筆記專區</a></div></div>`;
  const page=`<div class="bk-eyebrow">${esc(c.title)}<span>第 ${li+1} / ${secs.length} 節</span></div>
   <h1 class="bk-title" tabindex="-1">${esc(s.title)}</h1>
@@ -3594,7 +3596,7 @@ V.book=sid=>{
   ${S.settings.notePos==='end'?'<section class="bk-note">'+noteHTML+'</section>':''}
   <nav class="bk-pager" aria-label="翻頁">${pv?`<a href="#book-${pv}" data-flip="-1"><small>← 上一頁</small>${esc(SEC.get(pv).s.title)}</a>`:'<span></span>'}${nx?`<a href="#book-${nx}" data-flip="1" class="nx"><small>下一頁 →</small>${esc(SEC.get(nx).s.title)}</a>`:''}</nav>
   <div class="bk-pno">${li+1}</div>${b.bm?'<div class="ribbon" aria-hidden="true"></div>':''}`;
- const rail=(nf&&nside?`<button class="nt-tab" data-nfold aria-expanded="false" title="展開筆記欄（N）">筆記${b.n?' ●':''}</button><div hidden>`:'<div>')+`<div class="row rail-x"><button class="sm ${b.r?'pri':''}" id="b-r">${b.r?'✓ 已讀':'標成已讀'}</button><button class="sm star ${b.bm?'on':''}" id="b-bm">${b.bm?'▼ 已夾書籤':'夾書籤'}</button></div>
+ const rail=(nf&&nside?`<button class="nt-tab" data-nfold aria-expanded="false" title="展開筆記欄（N）">筆記${b.n?' ●':''}</button><div hidden>`:'<div>')+`<div class="row rail-x"><button class="sm ${b.r?'pri':''}" id="b-r">${b.r?'✓ 已讀':'標成已讀'}</button><button class="sm star ${b.bm?'on':''}" id="b-bm">${b.bm?'▼ 已夾書籤':'夾書籤'}</button>${nside?foldB.replace('class="sm"','class="sm nf-r"'):''}</div>
   ${S.settings.notePos==='end'?'<p class="small mute" style="margin:14px 0 0">筆記在書頁最後面。</p>':'<div style="margin-top:14px">'+noteHTML+'</div>'}
   ${(b.h||[]).length?`<div class="small mute" style="margin-top:14px">我畫的線</div><div class="hls">${b.h.map((h,i)=>`<div><span class="hlx h-${esc(h.c)}">${esc(h.t)}</span><button class="sm" data-rmh="${i}" aria-label="刪除這段畫線">×</button></div>`).join('')}</div>`:'<p class="small mute" style="margin-top:14px">選取書頁上的文字就能畫線。</p>'}</div>`;
  const qsec=`<div class="sec"><h2 style="margin:0">這一節的題目（${qs.length}）</h2>${qs.filter(q=>q.type==='mc'&&q.ans!=null).length?`<button class="pri sm" id="b-drill">練這節的選擇題</button>`:''}</div><div class="list" id="b-qs"></div>${mine.length?`<h3 style="margin-top:22px">我標到這節的題目</h3><div class="list" id="b-mine"></div>`:''}`;
