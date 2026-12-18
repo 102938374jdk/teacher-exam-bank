@@ -3054,6 +3054,160 @@ body:has(#mtbar) #focusx{top:calc(var(--mtbar-h,44px) + 10px)!important}
 #mtov .mt-done{display:block;width:100%;min-height:48px;font-size:17px;margin:14px 0 0}
 body:has(#mtbar) .top{top:var(--mtbar-h,44px)}
 body:has(#mtbar) .bk-lcol{top:calc(76px + var(--mtbar-h,44px))}
+:root[data-skin="retro"] #snmenu{position:relative;z-index:6}
+
+/* ==== tools/mods\y1_home.css ==== */
+/* y1_ 首頁整理：今天卡＋更多區 */
+#app main .wrap>.y1-today{display:block!important;margin:8px 0 36px}
+#app main .wrap>.y1-today.y1-off{display:none!important}
+.y1-th{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.y1-th h2{margin:0}
+.y1-s{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+.y1-s.y1-off{display:none}
+.y1-s[data-h]::before{content:attr(data-h);display:block;margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--mute)}
+.y1-today.y1-nodate .y1-s-plan::before{content:none}
+/* 卡中卡攤平：分區只靠細線分開 */
+.y1-today .planwrap{margin:0}
+.y1-today .y1-s .card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0!important;outline:0!important}
+.y1-today .y1-s .card::before,.y1-today .y1-s .card::after{display:none!important}
+.y1-today .planwrap>.n2{border-top:1px dashed var(--line)!important;margin-top:16px!important;padding-top:16px!important}
+.y1-today .y1-s h2{font-size:17px;margin:0 0 4px}
+.y1-today .p5-mood .p5-mdh{margin-bottom:4px}
+.y1-today .p5-wkweak .wk h2{margin:0}
+/* 提醒區：補簽、考前一週、週報各一列 */
+.y1-s-al{display:flex;flex-direction:column;gap:8px}
+.y1-s-al>*{margin:0!important;max-width:none!important}
+.y1-s-al .p5-wkn{box-shadow:none;background:color-mix(in srgb,var(--ink) 4%,transparent);border-color:transparent}
+.y1-s-al .p5-mk.p5-mk-in{background:color-mix(in srgb,var(--ink) 4%,transparent);border-color:transparent}
+.y1-s-al .p5-wkbar{background:none}
+/* 沒填考試日期：一行提示＋展開 */
+.y1-today .plan.pl-empty{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.y1-today .plan.pl-empty>div:not(.h2-row){display:none}
+.y1-nd{flex:1 1 260px;margin:0;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.y1-nd span{font-size:14px}
+.y1-today .pl-empty .plset{flex:0 1 auto}
+.y1-today .pl-empty .plset[open]{flex:1 1 100%}
+.y1-today .pl-empty .plset>summary{display:inline-block;cursor:pointer;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:700}
+/* 更多 */
+.homeduo.y1-shut{grid-template-columns:minmax(0,1fr)}
+.homeduo.y1-shut>.hside{display:none}
+.y1-mbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.y1-mbar:empty{display:none}
+.y1-ml{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--mute);margin-right:4px}
+.y1-mbar .y1-mt{margin-left:auto}
+@media(max-width:560px){.y1-mbar .y1-mt{margin-left:0}.y1-today .y1-th{flex-wrap:wrap}}
+.simple .y1-mbar{display:none!important}
+@media(min-width:1000px){.y1-today .n2-l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px}}
+
+/* ==== tools/mods\y2_tidy.css ==== */
+/* y2_ 版面整理 */
+/* ---- A 解析區頁籤 ---- */
+.y2-x{margin-top:12px}
+.y2-x.y2-none{display:none!important}
+.y2-tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.y2-tab{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--paper);color:var(--ink);font:inherit;font-size:14px;line-height:1.2;cursor:pointer;white-space:nowrap}
+.y2-tab:hover{border-color:var(--ink)}
+.y2-tab:focus-visible{outline:2px solid var(--c,var(--ink));outline-offset:2px}
+.y2-tab[data-k]::after{content:"▸";font-size:11px;opacity:.6;transition:transform .15s}
+.y2-tab[aria-expanded="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.y2-tab[aria-expanded="true"]::after{transform:rotate(90deg);opacity:1}
+.y2-tab small{font-size:12px;padding:1px 7px;border-radius:99px;background:var(--red);color:#fff;font-weight:600}
+.y2-tab.y2-dlg::after{content:"↗";font-size:12px;opacity:.6}
+.y2-tab.a_conf.on{border-color:var(--c,var(--ink));font-weight:700}
+.y2-tab.y2-empty{display:none!important}
+.y2-pan:not(:has(.y2-p:not([hidden]))){display:none}
+.y2-pan{margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.y2-p>*{margin-top:0!important}
+.y2-p>*+*{margin-top:8px!important}
+.y2-p>.p1-sim,.y2-p>.p1-hist,.y2-p>.a_bn{border:0;padding:0;background:none;border-radius:0}
+.y2-p>.p1-hist>summary{display:none}
+.y2-p>.p1-why{margin:0}
+.y2-p>.p1-why>.small.mute:first-child{display:none}
+.y2-p>.n1-go{margin:0}
+.p1-more[hidden]{display:none!important}
+/* 簡潔模式：沿用原本規則（課本連結類隱藏） */
+.simple .y2-tab:is([data-k="back"],[data-k="bnote"]){display:none!important}
+@media(max-width:600px){.y2-tab{padding:5px 10px;font-size:13.5px}.y2-pan{padding:10px}}
+/* 夜間／深色主題：選中頁籤用反色已足夠；像素、復古主題方角 */
+:root:is([data-skin="pixel"],[data-skin="retro"]) .y2-tab,:root:is([data-skin="pixel"],[data-skin="retro"]) .y2-pan{border-radius:0}
+:root[data-skin="pixel"] .y2-tab{border-width:2px}
+
+/* ---- B 課本工具列「⋯ 工具」 ---- */
+.y2-more{position:relative;display:inline-flex}
+.y2-more.y2-none{display:none!important}
+.y2-mbtn[aria-expanded="true"]{background:color-mix(in srgb,var(--ink) 12%,var(--paper))!important;text-decoration:underline 2px;text-underline-offset:5px}
+.y2-mp{position:absolute;top:calc(100% + 6px);left:0;z-index:40;min-width:210px;display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.y2-mp[hidden]{display:none!important}
+.y2-mp .p3-bar,.y2-mp .d-tts{display:contents}
+.y2-mp button,.y2-mp a[href]{width:100%;justify-content:flex-start;text-align:left}
+.y2-mp>button,.y2-mp>span>button,.y2-mp>a{border-color:transparent;background:none;box-shadow:none}
+.y2-mp>button:hover,.y2-mp>span>button:hover,.y2-mp>a:hover,.y2-mp button:focus-visible{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.y2-mp button.pri{background:var(--ink);color:var(--paper)}
+.y2-fs{display:flex;align-items:center;gap:6px;padding:2px 4px 6px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.y2-fs>span{flex:1}
+.y2-fs button{width:auto!important;min-width:44px;justify-content:center!important}
+.y2-fs:not(:has(button)){display:none}
+/* 寬螢幕左側直排欄：選單往右彈出，項目恢復正常字（覆蓋 s_bkside 的縮寫樣式） */
+.bk-lcol .y2-more{display:flex;width:100%}
+.bk-lcol .y2-mp{top:0;left:calc(100% + 12px)}
+.bk-lcol .bk-bar .y2-mp button[data-s],.bk-lcol .bk-bar .y2-mp button{font-size:14px!important;min-height:34px;padding:6px 12px!important;width:100%}
+.bk-lcol .bk-bar .y2-mp .y2-fs button{width:auto!important}
+.bk-lcol .bk-bar .y2-mp button[data-s]::before{content:none!important}
+:root:is([data-skin="pixel"],[data-skin="retro"]) .y2-mp{border-radius:0;box-shadow:4px 4px 0 var(--ink);border:2px solid var(--ink)}
+
+/* ---- 錄音背誦：收合時只剩一行 ---- */
+.p4rec.y2-rec>summary::after{content:"▸";margin-left:auto;font-size:13px;opacity:.6;transition:transform .15s}
+.p4rec.y2-rec[open]>summary::after{transform:rotate(90deg)}
+.p4rec.y2-rec:not([open]){margin-top:16px}
+.p4rec.y2-rec:not([open])>summary{padding:8px 14px}
+.p4rec.y2-rec:not([open])>summary b{font-weight:400;font-size:14px;color:var(--mute)}
+
+/* ---- 大家的筆記：預設收合 ---- */
+.y2-fold{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;border-radius:8px}
+.y2-fold:focus-visible{outline:2px solid var(--c,var(--ink));outline-offset:3px}
+.y2-car::before{content:"▾";font-size:.6em;opacity:.6;display:inline-block}
+.y2-fw.y2-shut .y2-car::before{content:"▸"}
+.y2-fw.y2-shut>:not(.sec){display:none!important}
+.y2-fw.y2-shut{padding-top:14px;padding-bottom:14px}
+
+/* ==== tools/mods\y3_tidy.css ==== */
+/* y3_ 版面整理 */
+/* 分段頁籤：不換行，太多就橫向捲動 */
+.seg{display:flex;flex-wrap:nowrap;width:max-content;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.seg::-webkit-scrollbar{display:none}
+.seg a{flex:none;white-space:nowrap}
+@media(max-width:640px){.seg a{padding:6px 12px;font-size:13.5px}}
+/* 重複入口：選單和分段頁籤已經有了，頁面裡的捷徑收起來 */
+#app .p3-tools,#app .p1-ql,#app .p5-me,
+.p4mini a[href="#p4-fav"],.p4mini a[href="#p4-recs"],
+[data-y3r="p4-forget"] #app .row:has(>a[href="#p4-sleep"]){display:none!important}
+.simple .y3-nz{display:none!important}
+/* 功能關掉時的特殊處理 */
+.yoff-kterm .kt{border-bottom:0!important;cursor:inherit!important;background:none!important;pointer-events:none}
+/* y2_ 解析區頁籤：對應功能關掉就連頁籤一起收 */
+.yoff-why .y2-tab[data-k="why"],.yoff-sim .y2-tab[data-k="sim"],.yoff-hist .y2-tab[data-k="hist"],.yoff-back .y2-tab[data-k="back"]{display:none!important}
+.yoff-elim .p1-out>.opt{opacity:1!important}.yoff-elim .p1-out>.opt span{text-decoration:none!important}
+/* 入口 */
+body.sn-min .y3-fbtn{display:none}
+.y3-st{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.y3-st>button{display:inline-flex;align-items:center;gap:6px;flex:none}
+.y3-skrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.y3-skrow span{display:flex;flex-direction:column;gap:2px}.y3-skrow small{font-size:12.5px}
+/* 對話框 */
+#dlg .y3-dlg{max-width:760px;width:100%;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:520px){#dlg .y3-dlg{padding:20px 16px}}
+.y3-quick{gap:8px;margin:0 0 12px}
+.y3-sbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,#f3cd6e 30%,var(--paper));color:var(--ink);font-size:14px}
+.y3-gs{columns:2 300px;column-gap:14px}
+.y3-g{break-inside:avoid;margin:0 0 12px;padding:8px 12px 6px;border:1px solid var(--line);border-radius:12px;min-width:0}
+.y3-g legend{padding:0 6px;font-weight:700;font-size:14px}
+.y3-it{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;border-top:1px dashed var(--line)}
+.y3-g legend+.y3-it{border-top:0}
+.y3-it input{margin:3px 0 0;width:18px;height:18px;flex:none;accent-color:var(--c,#2453c7)}
+.y3-it span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.y3-it b{font-size:14.5px}.y3-it small{font-size:12.5px;color:var(--mute);line-height:1.45}
+.y3-it.dep{opacity:.5;cursor:default}
+@media(max-width:520px){.y3-sbar{flex-direction:column;align-items:flex-start}}
 
 /* ==== tools/mods\z_simple.css ==== */
 /* 簡潔模式 */
@@ -3888,7 +4042,7 @@ function passResult(a){if(!a.bys)return '';const sc={};let any=0;
  return `<p class="ps-1 small">${any===1?`${esc(s)} ${v} 分：${v>=60?'達平均線':v>=50?'未滿 60，要靠其他科拉平均':'未滿 50，四科只能有一科這樣'}。`:'四科都寫完才能判定及格。'}<a href="#stats">看及格預估</a></p>`}
 
 /* ---------- 維修公告・新版本提示（讀網站根目錄的 status.json） ---------- */
-const BUILD='8f793f518c';
+const BUILD='cc6da70002';
 const freshReload=v=>{try{const u=new URL(location.href);u.searchParams.set('v',v||Date.now());location.replace(u.toString())}catch(e){location.reload()}};
 function maintInit(){if(!/^https?:/.test(location.protocol)||BUILD.startsWith('__'))return;
  let st=null,tk=null,timer=null,shown='';
@@ -8372,6 +8526,299 @@ MODINIT.push(()=>{sAcw();const a=document.getElementById('acct');if(window.Resiz
  addEventListener('resize',sAcw);new MutationObserver(sAcw).observe(document.documentElement,{attributes:true,attributeFilter:['data-skin']})});
 /* 量維修倒數條高度，給 CSS 讓固定按鈕避開 */
 MODINIT.push(()=>{const f=()=>{const b=document.getElementById('mtbar');document.documentElement.style.setProperty('--mtbar-h',(b?b.offsetHeight:0)+'px')};new MutationObserver(f).observe(document.body,{childList:true});addEventListener('resize',f)});
+
+/* ==== tools/mods\y1_home.js ==== */
+/* y1_ 首頁整理：把「今天要處理的事」（倒數與進度、今天的待辦、補簽、週報、考前一週、考後心情、弱點練習）收進同一張「今天」卡；
+   每日一題以外的卡片（小樹/家園、今天的一句、形音義小測驗、其他 mod 卡）收進「更多」，展開狀態存 S.settings.y1more。
+   只搬移節點（保留別人綁的事件），不複製 innerHTML；不改別人的檔。簡潔模式不動作。 */
+const Y1_KEEP=/(^|\s)(sec|sgrid|homeduo|y1-today|y1-mbar|seg)(\s|$)/;
+const Y1_NAME={tree:'小樹與家園',qflip:'今天的一句',vq:'形音義小測驗'};
+function y1Md(){const d=new Date();return (d.getMonth()+1)+'/'+d.getDate()+'（'+'日一二三四五六'[d.getDay()]+'）'}
+function y1Open(){return !!(S.settings&&S.settings.y1more)}
+function y1Put(el,box){if(el&&box&&el.parentElement!==box)box.appendChild(el)}
+function y1Name(el){if(Y1_NAME[el.id])return Y1_NAME[el.id];const h=el.querySelector('h2,h3,b');return ((h&&h.textContent)||'其他').trim().slice(0,10)}
+function y1SetOpen(on,target){S.settings.y1more=on?1:0;save('settings');y1Arrange();
+ if(target)requestAnimationFrame(()=>{target.scrollIntoView({behavior:'smooth',block:'center'});const f=target.matches('button,a')?target:target.querySelector('button,a,input');f&&f.focus({preventScroll:true})})}
+function y1Arrange(){const de=document.documentElement;if(de.classList.contains('simple'))return;
+ const app=document.getElementById('app'),hero=app&&app.querySelector('.hero'),w=app&&app.querySelector('main .wrap');if(!hero||!w)return;
+ const pw=w.querySelector('.planwrap');if(!pw)return;
+ /* ---- 今天卡 ---- */
+ let tc=w.querySelector(':scope>.y1-today');
+ if(!tc){tc=document.createElement('section');tc.className='card y1-today';tc.setAttribute('aria-labelledby','y1-th');
+  tc.innerHTML=`<div class="y1-th"><h2 id="y1-th">今天</h2><span class="small mute">${y1Md()}</span></div>`
+   +'<div class="y1-s y1-s-al" data-h="提醒"></div><div class="y1-s y1-s-mood"></div><div class="y1-s y1-s-plan" data-h="考試倒數"></div><div class="y1-s y1-s-wk"></div>';
+  w.insertBefore(tc,w.firstChild)}
+ const al=tc.querySelector('.y1-s-al');
+ app.querySelectorAll('.p5-mk').forEach(e=>{e.classList.add('p5-mk-in');y1Put(e,al)});
+ y1Put(w.querySelector('.p5-wkbar'),al);y1Put(w.querySelector('.p5-wkn'),al);
+ y1Put(pw,tc.querySelector('.y1-s-plan'));
+ y1Put(w.querySelector('.p5-wkweak'),tc.querySelector('.y1-s-wk'));
+ w.querySelectorAll('.p5-mood').forEach(e=>y1Put(e,tc.querySelector('.y1-s-mood')));
+ /* 沒填日期：只留一行提示＋可展開的日期欄 */
+ const em=pw.querySelector('.pl-empty');tc.classList.toggle('y1-nodate',!!em);
+ if(em&&!em.dataset.y1){em.dataset.y1='1';const d=em.querySelector('details.plset');
+  em.insertAdjacentHTML('afterbegin','<p class="y1-nd"><b>還沒填考試日期</b><span class="mute">填好後，每天幫你排要寫幾題、讀幾節。</span></p>');
+  if(d){d.removeAttribute('open');const s=d.querySelector('summary');if(s)s.textContent='填考試日期'}}
+ /* ---- 更多 ---- */
+ const hd=w.querySelector(':scope>.homeduo'),hs=hd&&hd.querySelector('.hside');
+ if(hd&&hs){
+  [...w.children].forEach(c=>{if(c===tc||Y1_KEEP.test(c.className||'')||/^(P|NAV|SCRIPT|STYLE)$/.test(c.tagName))return;hs.appendChild(c)});
+  const open=y1Open(),cards=[...hs.children].filter(c=>c.getClientRects().length||!open&&getComputedStyle(c).display!=='none');
+  hd.classList.toggle('y1-shut',!open);
+  let bar=w.querySelector(':scope>.y1-mbar');if(!bar){bar=document.createElement('div');bar.className='y1-mbar';}
+  if(bar.previousElementSibling!==hd)hd.after(bar);
+  const sig=(open?'1':'0')+cards.map(y1Name).join('|');
+  if(bar.dataset.sig!==sig){bar.dataset.sig=sig;
+   bar.innerHTML=open?'<button type="button" class="sm y1-mt" aria-expanded="true" aria-controls="y1-hside">收起 ▴</button>'
+    :(cards.length?'<span class="y1-ml">更多</span>'+cards.map((c,i)=>`<button type="button" class="sm y1-mc" data-y1i="${i}">${esc(y1Name(c))}</button>`).join('')+'<button type="button" class="sm y1-mt" aria-expanded="false" aria-controls="y1-hside">展開更多 ▾</button>':'');
+   hs.id='y1-hside';
+   bar.querySelectorAll('.y1-mc').forEach(b=>b.onclick=()=>y1SetOpen(true,cards[+b.dataset.y1i]));
+   const t=bar.querySelector('.y1-mt');if(t)t.onclick=()=>y1SetOpen(!y1Open(),open?bar:hs.firstElementChild)}}
+ /* ---- 分區：沒有可見內容就不顯示（含功能開關 yoff-* 隱藏時） ---- */
+ tc.classList.remove('y1-off');let any=0;
+ tc.querySelectorAll(':scope>.y1-s').forEach(s=>{s.classList.remove('y1-off');const v=[...s.children].some(c=>c.getClientRects().length);s.classList.toggle('y1-off',!v);if(v)any=1});
+ tc.classList.toggle('y1-off',!any)}
+MODINIT.push(()=>{const _vh=V.home;V.home=function(){const r=_vh.apply(this,arguments);try{y1Arrange()}catch(e){console.error('y1',e)}return r};
+ const app=document.getElementById('app')||document.body;let t=0;const sch=()=>{cancelAnimationFrame(t);t=requestAnimationFrame(()=>{try{y1Arrange()}catch(e){}})};
+ new MutationObserver(sch).observe(app,{childList:true,subtree:true});
+ new MutationObserver(sch).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+ try{y1Arrange()}catch(e){}});
+
+/* ==== tools/mods\y2_tidy.js ==== */
+/* y2_ 版面整理：
+   A 解析區：p1 為什麼錯／相似題／歷屆、n1 回課本、a_qext 課本筆記與容易混淆、c_feat 大家怎麼選 → 收成一排頁籤，點一個才展開
+   B 課本工具列（含寬螢幕左側直排欄）：只留 目錄、背誦、朗讀，其餘收進「⋯ 工具」選單；錄音背誦、大家的筆記預設收合
+   只搬節點（保留事件），不改別人的檔 */
+const Y2={p2open:false};
+/* 是否看得見（沿祖先檢查 display:none／hidden，直到 root） */
+const y2Vis=(x,root)=>{for(let n=x;n&&n!==root;n=n.parentElement){if(n.hidden||getComputedStyle(n).display==='none')return false}return true};
+
+/* ---------- A 解析區頁籤 ---------- */
+/* [鍵, 按鈕字, 找節點（傳回陣列）] */
+const Y2_TABS=[
+ ['why','為什麼錯',el=>[...el.querySelectorAll(':scope>.p1-why')]],
+ ['sim','相似題',el=>[...el.querySelectorAll(':scope>.p1-more>.p1-sim')]],
+ ['hist','歷屆',el=>[...el.querySelectorAll(':scope>.p1-more>.p1-hist')]],
+ ['back','回課本',el=>[...el.querySelectorAll(':scope>.n1-go')]],
+ ['bnote','課本筆記',el=>[...el.querySelectorAll(':scope>.a_bn')]],
+ ['stat','大家怎麼選',el=>[...el.querySelectorAll(':scope>.c-qs')]]];
+function y2Org(el,q){if(!el||!el.isConnected&&!el.parentNode)return;
+ let x=el.querySelector(':scope>.y2-x');
+ if(!x){x=document.createElement('div');x.className='y2-x';
+  x.innerHTML='<div class="y2-tabs" role="group" aria-label="延伸學習"></div><div class="y2-pan"></div>';
+  const cw=el.querySelector(':scope>.cxw');cw?el.insertBefore(x,cw):el.appendChild(x)}
+ const tabs=x.querySelector('.y2-tabs'),pan=x.querySelector('.y2-pan');
+ Y2_TABS.forEach(([k,t,find])=>{const nodes=find(el);if(!nodes.length)return;
+  let p=pan.querySelector(':scope>[data-k="'+k+'"]');
+  if(!p){p=document.createElement('div');p.className='y2-p';p.dataset.k=k;p.hidden=true;p.id='y2p-'+Math.random().toString(36).slice(2,9);pan.appendChild(p);
+   const b=document.createElement('button');b.type='button';b.className='y2-tab';b.dataset.k=k;b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',p.id);
+   b.innerHTML='<span>'+esc(t)+'</span>';const i=Y2_TABS.findIndex(z=>z[0]===k);
+   const nx=[...tabs.children].find(c=>Y2_TABS.findIndex(z=>z[0]===c.dataset.k)>i);tabs.insertBefore(b,nx||tabs.querySelector('.a_conf'));
+   b.onclick=()=>y2Open(x,b.getAttribute('aria-expanded')==='true'?'':k)}
+  nodes.forEach(n=>p.appendChild(n))});
+ /* 大家怎麼選：資料是非同步載入，有內容才顯示按鈕 */
+ const st=pan.querySelector('[data-k="stat"]');if(st&&!st._y2){st._y2=1;const sync=()=>y2Sync(x);new MutationObserver(sync).observe(st,{childList:true,subtree:true})}
+ /* 容易混淆：本來就是開對話框，直接把按鈕搬來（保留事件） */
+ const cf=el.querySelector('.a_conf');if(cf&&cf.parentElement!==tabs){cf.classList.add('y2-tab','y2-dlg');cf.classList.remove('sm');tabs.appendChild(cf)}
+ /* 為什麼錯：按鈕上顯示選的原因 */
+ const wp=pan.querySelector('[data-k="why"]');if(wp&&!wp._y2){wp._y2=1;wp.addEventListener('click',e=>{if(e.target.closest('[data-why]'))y2Why(x,q)})}
+ y2Why(x,q);
+ const more=el.querySelector(':scope>.p1-more');if(more&&!more.children.length)more.hidden=true;
+ y2Sync(x)}
+function y2Why(x,q){const b=x.querySelector('.y2-tab[data-k="why"]');if(!b||!q)return;const w=(S.prog[q.id]||{}).why;
+ let s=b.querySelector('small');const t=w&&typeof p1WhyT==='function'?p1WhyT(w):'';
+ if(t){if(!s){s=document.createElement('small');b.appendChild(s)}s.textContent=t}else if(s)s.remove();
+ b.classList.toggle('y2-set',!!t)}
+function y2Open(x,k){x.querySelectorAll('.y2-tab[data-k]').forEach(b=>{const on=b.dataset.k===k;b.setAttribute('aria-expanded',String(on));b.classList.toggle('on',on)});
+ x.querySelectorAll('.y2-p').forEach(p=>{const on=p.dataset.k===k;p.hidden=!on;
+  if(on)p.querySelectorAll(':scope>details').forEach(d=>{if(!d.open)d.open=true})});
+ x.classList.toggle('y2-open',!!k)}
+/* 沒內容或被功能開關藏起來的頁籤不顯示；全空就整條藏起來 */
+function y2Sync(x){if(!x.isConnected)return;let n=0;
+ x.querySelectorAll('.y2-tab').forEach(b=>{const k=b.dataset.k;let ok=true;
+  if(k){const p=x.querySelector('.y2-p[data-k="'+k+'"]');ok=!!p&&[...p.children].some(c=>c.textContent.trim()&&getComputedStyle(c).display!=='none')}
+  b.classList.toggle('y2-empty',!ok);
+  const v=ok&&y2Vis(b,x);if(v)n++;else if(k&&b.getAttribute('aria-expanded')==='true')y2Open(x,'')});
+ x.classList.toggle('y2-none',!n)}
+{const _y2Rv=review;review=function(el,q,mine,o){const r=_y2Rv.apply(this,arguments);
+ try{y2Org(el,q);requestAnimationFrame(()=>{try{y2Org(el,q)}catch(e){}})}catch(e){console.error('y2',e)}return r}}
+
+/* ---------- B 課本工具列 ---------- */
+const Y2_KEEP=new Set(['b-toc','b-rc','d-tts','bpos']);
+function y2Bar(){const bar=document.querySelector('.bk-bar');if(!bar)return;
+ let m=bar.querySelector('.y2-more');
+ if(!m){m=document.createElement('div');m.className='y2-more';
+  m.innerHTML='<button type="button" class="sm y2-mbtn" aria-haspopup="true" aria-expanded="false" aria-controls="y2-mp" data-s="⋯工具">⋯ 工具</button><div class="y2-mp" id="y2-mp" role="group" aria-label="更多課本工具" hidden><div class="y2-fs"><span class="small mute">字級</span></div></div>';
+  const pos=bar.querySelector(':scope>#bpos');bar.insertBefore(m,pos||null);y2MBind(m)}
+ else if(m.parentElement===bar&&m.nextElementSibling&&m.nextElementSibling.id!=='bpos'){const pos=bar.querySelector(':scope>#bpos');if(pos)bar.insertBefore(m,pos)}
+ const mp=m.querySelector('.y2-mp'),fs=mp.querySelector('.y2-fs');
+ ['b-fm','b-fp'].forEach(id=>{const b=document.getElementById(id);if(b&&b.parentElement!==fs)fs.appendChild(b)});
+ [...bar.children].forEach(c=>{if(c===m||Y2_KEEP.has(c.id))return;mp.appendChild(c)});
+ y2MSync(m)}
+function y2MSync(m){const mp=m.querySelector('.y2-mp');const its=[...mp.querySelectorAll('button,select,a[href]')];
+ const n=its.filter(x=>y2Vis(x,mp)).length;m.classList.toggle('y2-none',!n);if(!n&&!mp.hidden)y2MClose(m,false)}
+function y2MItems(m){const mp=m.querySelector('.y2-mp');return [...mp.querySelectorAll('button,select,a[href]')].filter(x=>!x.disabled&&y2Vis(x,mp))}
+function y2MClose(m,focus){const mp=m.querySelector('.y2-mp'),b=m.querySelector('.y2-mbtn');if(mp.hidden)return;mp.hidden=true;b.setAttribute('aria-expanded','false');m.classList.remove('on');if(focus)b.focus({preventScroll:true})}
+function y2MOpen(m){const mp=m.querySelector('.y2-mp'),b=m.querySelector('.y2-mbtn');mp.hidden=false;b.setAttribute('aria-expanded','true');m.classList.add('on');
+ mp.style.left='';mp.style.right='';const side=!!m.closest('.bk-lcol');
+ if(!side){const r=mp.getBoundingClientRect();if(r.right>innerWidth-8){mp.style.left='auto';mp.style.right='0'}}
+ const f=y2MItems(m)[0];f&&f.focus({preventScroll:true})}
+function y2MBind(m){const b=m.querySelector('.y2-mbtn'),mp=m.querySelector('.y2-mp');
+ b.onclick=()=>mp.hidden?y2MOpen(m):y2MClose(m,false);
+ b.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&mp.hidden){e.preventDefault();y2MOpen(m)}});
+ m.addEventListener('keydown',e=>{if(mp.hidden)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();y2MClose(m,true);return}
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&e.target.tagName!=='SELECT'){const it=y2MItems(m);if(!it.length)return;e.preventDefault();
+   let i=it.indexOf(document.activeElement);i=e.key==='ArrowDown'?(i+1)%it.length:(i<=0?it.length-1:i-1);it[i].focus({preventScroll:true})}});
+ m.addEventListener('focusout',e=>{if(e.relatedTarget&&!m.contains(e.relatedTarget))y2MClose(m,false)});
+ /* 按了選單裡的功能就收起（字級除外，方便連按） */
+ mp.addEventListener('click',e=>{const t=e.target.closest('button');if(t&&!t.closest('.y2-fs'))setTimeout(()=>y2MClose(m,false),0)})}
+document.addEventListener('pointerdown',e=>{const m=document.querySelector('.y2-more.on');if(m&&!m.contains(e.target))y2MClose(m,false)},true);
+
+/* 錄音背誦：每次進新的一節都先收起（正在錄音時不動） */
+function y2Rec(){const el=document.querySelector('#spread .p4rec');if(!el||el._y2===el.dataset.sid)return;el._y2=el.dataset.sid;el.classList.add('y2-rec');
+ const busy=typeof P4R!=='undefined'&&P4R.mr&&P4R.mr.state==='recording';if(el.open&&!busy)el.open=false}
+/* 大家的筆記：預設收合，標題列可點 */
+function y2Wall(){const w=document.getElementById('p2wall');if(!w)return;const h=w.querySelector(':scope>.sec>h2');if(!h)return;
+ let b=h.querySelector('.y2-fold');
+ if(!b){w.classList.add('y2-fw');b=document.createElement('button');b.type='button';b.className='y2-fold';b.setAttribute('aria-controls','p2wall');
+  while(h.firstChild)b.appendChild(h.firstChild);b.insertAdjacentHTML('beforeend','<span class="y2-car" aria-hidden="true"></span>');h.appendChild(b);
+  b.onclick=()=>{Y2.p2open=!Y2.p2open;y2WallSet(w)}}
+ y2WallSet(w)}
+function y2WallSet(w){const b=w.querySelector('.y2-fold');w.classList.toggle('y2-shut',!Y2.p2open);b&&b.setAttribute('aria-expanded',String(Y2.p2open))}
+
+function y2Book(){if(!location.hash.startsWith('#book-'))return;y2Bar();y2Rec();y2Wall()}
+MODINIT.push(()=>{const app=document.getElementById('app')||document.body;let t=0;
+ const run=()=>{cancelAnimationFrame(t);t=requestAnimationFrame(()=>{try{y2Book()}catch(e){console.error('y2',e)}})};
+ new MutationObserver(run).observe(app,{childList:true,subtree:true});run();
+ /* 功能開關（html.yoff-*）、簡潔模式切換時重算空洞 */
+ new MutationObserver(()=>requestAnimationFrame(()=>{try{document.querySelectorAll('.y2-x').forEach(y2Sync);const m=document.querySelector('.y2-more');m&&y2MSync(m)}catch(e){}}))
+  .observe(document.documentElement,{attributes:true,attributeFilter:['class']})});
+
+/* ==== tools/mods\y3_tidy.js ==== */
+/* y3_ 版面整理：1 選單重新分組（側欄、手機分頁、各區分段頁籤），同一頁只留一個主要入口
+   2 功能開關：把用不到的功能收起來。存 S.settings.yoff=['key',...]，html 加 class yoff-<key>。做題、答案、詳解不能關。 */
+/* ---------- 1 選單分組 ---------- */
+const Y3_NAV={
+ past:[['jj','教檢'],['jz','教甄']],
+ prac:[['review','今日複習'],['wrong','錯題本'],['quick','快問快答'],['essay','非選題'],['start','自訂組卷'],['bank','題庫搜尋'],['p4-sleep','睡前 5 分鐘'],['self','自編題'],['import','匯入題目']],
+ book:[['book','四科課本'],['p3map','章節心智圖'],['p3sch','學者時間軸'],['p3cmp','易混淆對照'],['laws','教育法規'],['vocab','形音義總表'],['p4-fav','口訣收藏'],['p4-forget','遺忘熱圖']],
+ me:[['stats','作答紀錄'],['p5-week','每週回顧'],['p5-badge','成就徽章'],['notes','筆記專區'],['p4-recs','我的錄音'],['home-yard','知識家園']],
+ friends:[['friends','好友'],['groups','讀書會'],['studyroom','一起讀'],['fplay','好友挑戰']]};
+const Y3_ORDER=['home','past','prac','book','me','friends'];
+(()=>{for(const g in Y3_NAV){Y3_NAV[g]=Y3_NAV[g].filter(([r])=>V[r]);Y3_NAV[g].forEach(([r])=>{NAVG[r]=g});SEG[g]=Y3_NAV[g].map(x=>x.slice())}
+ NAVG['home-visit']='friends';
+ const sn=document.querySelector('#sidenav>nav');if(!sn)return;
+ Y3_ORDER.forEach(g=>{const it=sn.querySelector(':scope>.sn-grp>.sn-item[data-nav="'+g+'"]');if(!it)return;const grp=it.parentNode;
+  if(Y3_NAV[g]&&Y3_NAV[g].length>1){let sub=grp.querySelector('.sn-sub');if(!sub){sub=document.createElement('div');sub.className='sn-sub';grp.appendChild(sub)}
+   sub.innerHTML=Y3_NAV[g].map(([r,t])=>`<a href="#${r}" data-v="${r}">${t}</a>`).join('')}
+  const ft=sn.querySelector(':scope>.sn-foot');ft?sn.insertBefore(grp,ft):sn.appendChild(grp)});
+ /* 「好友」那一區改叫「一起」：好友、讀書會、一起讀、好友挑戰 */
+ $$('[data-nav="friends"]').forEach(a=>{const s=a.querySelector('span');if(s)s.textContent='一起';else a.textContent='一起'});
+ const it=sn.querySelector('.sn-item[data-nav="friends"]');if(it)it.title='一起（好友、讀書會）'})();
+/* 課本節頁不放分段頁籤（route 對 #book-xxx 也是用 'book' 呼叫 afterRoute） */
+{const _ar=afterRoute;afterRoute=function(v){const r=_ar.apply(this,arguments);try{const h=location.hash;
+ const sg=$('#app nav.seg');if(sg){if(/^#book-/.test(h)&&sg.querySelector('a[href="#book"]'))sg.remove();else{const on=sg.querySelector('a.on');if(on&&sg.scrollWidth>sg.clientWidth)sg.scrollLeft=Math.max(0,on.offsetLeft-sg.offsetLeft-24)}}
+ document.documentElement.dataset.y3r=(h||'#home').slice(1).replace(/^book-.*/,'book-sec').replace(/^result-.*/,'result');
+ y3Tag(document.getElementById('app'));y3Guard()}catch(e){console.error('y3',e)}return r}}
+
+/* ---------- 2 功能開關 ---------- */
+/* [key, 名稱, 說明, 要藏的選擇器, 相關路由] */
+const Y3F=[
+ ['首頁小物',[
+  ['quote','每日一句','首頁「今天的一句」翻牌卡','#qflip'],
+  ['vocab','形音義','形音義小測驗、總表和課本上的連結','#vq,#vlink',['vocab']],
+  ['yard','知識家園與小樹','小樹、家園家具、家具記憶線索、參觀好友家園','#tree,.h3-enter,.kb-mem,[data-n4v]',['home-yard','home-visit']],
+  ['fortune','今日讀書籤','倒數卡上的抽籤筒','#h2-row,.h2-card'],
+  ['sky','天空動畫與夜間小語','首頁上方依時間變化的天空、星星和一句話','.h4-sky,.h4-glow,.h4-cloud,.h4-moon,.h4-rays,.h4-star,.h4-sun,.h4-z,.h4-ic,.nightnote']]],
+ ['課本',[
+  ['kb','課本活化','書頁裡的小劇場、互動小實驗、學者對話、記憶口訣','.kb,.kb-mem'],
+  ['kterm','名詞串聯','別節才有解釋的名詞畫虛線，點了跳小卡','.kt-pop,.kt-back'],
+  ['fav','口訣收藏','書頁上的小星星和口訣收藏夾','.p4star',['p4-fav']],
+  ['forget','遺忘熱圖','每一節多久沒讀、該複習的熱圖','.p4mini',['p4-forget']],
+  ['rec','錄音背誦','在書頁錄自己念課本','.p4rec',['p4-recs']],
+  ['p3quiz','讀完小測','按「讀完」前先做 3 題（這項本來就預設不開）','#p3-qzt'],
+  ['sleep','睡前 5 分鐘','睡前翻 5 張最該複習的卡','#p4slent',['p4-sleep']]]],
+ ['做題輔助（題目、答案、詳解一定會留著）',[
+  ['why','為什麼錯','答錯時標記原因，錯題本可依原因篩選','.p1-why,.p1-wf,.p1-wt'],
+  ['sim','相似題','答錯後推薦同觀念再練','.p1-sim'],
+  ['hist','歷屆同觀念','同觀念的歷屆題依年份並排','.p1-hist'],
+  ['diff','難度標籤','題目旁的易／中／難','.p1-dif'],
+  ['elim','刪去法','選項旁的 ✕，先劃掉不可能的','.p1-xb'],
+  ['back','回課本','答錯時「回課本讀這段」','.n1-go,.n1-qd,.n1-after']]],
+ ['動機與陪伴',[
+  ['streak','連續天數與補簽','火焰天數和補簽卡','.p5-stk,.p5-mk'],
+  ['week','每週回顧','每週的讀書報告','.p5-wkn',['p5-week']],
+  ['badge','成就徽章','收集徽章和解鎖通知','.p5-toast',['p5-badge']],
+  ['scene','讀書場景音','音樂面板裡的一鍵場景','.p5-sc'],
+  ['wk7','考前一週模式','考前 7 天首頁只留重點卡片','.p5-wkbar,.p5-wkweak'],
+  ['mood','考後心情','考完記下感覺和預估分數','.p5-mood']]],
+ ['一起讀書',[
+  ['social','好友與讀書會','好友、聊天、讀書會（關掉也會收起下面三項）','.sidenav .sn-grp:has(>[data-nav="friends"]),.tabbar [data-nav="friends"],.navl [data-nav="friends"],#fcfab,#fcw,.p2-goal',['friends','groups']],
+  ['studyroom','一起讀','讀書會的即時共讀房間','[data-n4g]',['studyroom']],
+  ['fplay','好友挑戰','出題給好友、好友對戰','.p2-cbtn,.p2-self',['fplay']],
+  ['wall','大家的筆記','書頁下方大家分享的筆記牆','.p2-wall,.p2-wl']]],
+ ['提醒與聲音',[
+  ['backup','備份提醒','每 30 天提醒下載備份','#p6bk'],
+  ['remind','讀書提醒','到點跳通知、加到行事曆','.n5-in,.n5-hb'],
+  ['music','讀書音樂','右下角的白噪音和音樂','#music,#mubtn,#mupanel,.p5-sc'],
+  ['pomo','番茄鐘','右下角的番茄鐘','#pomo'],
+  ['calm','冷靜小角','右下角的麻糬、紙飛機、呼吸光球','#h1btn,#h1box']]]];
+const Y3K={},Y3R={};Y3F.forEach(([,a])=>a.forEach(f=>{Y3K[f[0]]=f;(f[4]||[]).forEach(r=>{Y3R[r]=f[0]})}));
+const Y3_DEP={social:['studyroom','fplay','wall'],music:['scene']};
+function y3Off(){const a=S.settings&&S.settings.yoff;return Array.isArray(a)?a.filter(k=>Y3K[k]):[]}
+function y3Eff(){const s=new Set(y3Off());for(const k in Y3_DEP)if(s.has(k))Y3_DEP[k].forEach(x=>s.add(x));if(s.has('music')&&s.has('pomo')&&s.has('calm'))s.add('dock');return s}
+const y3Is=k=>document.documentElement.classList.contains('yoff-'+k);
+/* 依表格產生 CSS：.yoff-key 選擇器、連到該功能路由的連結（data-y3k） */
+(()=>{let c='';for(const k in Y3K){const f=Y3K[k];const s=f[3]?f[3].split(','):[];s.push('[data-y3k="'+k+'"]');c+=s.map(x=>'.yoff-'+k+' '+x.trim()).join(',')+'{display:none!important}\n'}
+ c+='.yoff-dock #dock,.yoff-dock #dktab{display:none!important}\n';
+ document.head.insertAdjacentHTML('beforeend','<style id="y3off">'+c+'</style>')})();
+/* 把連到某功能頁的連結標上 data-y3k，關掉時一起收起 */
+function y3Tag(root){if(!root)return;root.querySelectorAll('a[href^="#"]:not([data-y3k])').forEach(a=>{const k=Y3R[a.getAttribute('href').slice(1)];if(k)a.dataset.y3k=k})}
+function y3Guard(){const h=(location.hash||'#home').slice(1),k=Y3R[h];if(k&&y3Eff().has(k)){location.replace('#home');toast('「'+Y3K[k][1]+'」已在功能開關裡關掉了')}}
+function y3Apply(){const de=document.documentElement,eff=y3Eff();[...de.classList].forEach(c=>{if(c.startsWith('yoff-')&&!eff.has(c.slice(5)))de.classList.remove(c)});eff.forEach(k=>de.classList.add('yoff-'+k));
+ if(eff.has('p3quiz')&&S.settings.p3quiz){S.settings.p3quiz=false;save('settings')}
+ if(eff.has('music')&&typeof muStopAll==='function'&&typeof MU!=='undefined'&&Object.keys(MU.on||{}).length)try{muStopAll()}catch(e){}
+ if(eff.has('wk7'))y3Wk7();y3Tag(document.body)}
+/* 考前一週模式關掉：拿掉它收起其他卡片的 class */
+function y3Wk7(){if(!y3Is('wk7'))return;$$('#app main.p5wk').forEach(m=>m.classList.remove('p5wk'));$$('#app .hero.p5-hide').forEach(h=>h.classList.remove('p5-hide'));$$('#app .p5-mk.p5-mk-in').forEach(m=>m.classList.remove('p5-mk-in'))}
+function y3Set(list){S.settings.yoff=[...new Set(list)];save('settings');y3Apply()}
+/* 關掉時連背後的動作也停：通知、備份提醒 */
+if(typeof n5Notify==='function'){const _n=n5Notify;n5Notify=function(test){if(!test&&y3Is('remind'))return;return _n.apply(this,arguments)}}
+if(typeof p6BkCheck==='function'){const _b=p6BkCheck;p6BkCheck=function(){if(y3Is('backup'))return;return _b.apply(this,arguments)}}
+{const _fl=fbLoad;fbLoad=async function(){const r=await _fl.apply(this,arguments);try{y3Apply()}catch(e){}return r}}
+try{y3Apply()}catch(e){}
+
+/* 功能開關對話框 */
+function y3Dlg(){const off=new Set(y3Off()),simple=!!(S.settings&&S.settings.simple);
+ const {box,close}=openDlg(`<h3>功能開關</h3><p class="small mute" style="margin:0 0 10px">用不到的功能取消勾選，整個網站就不會再出現它的按鈕和入口；隨時可以再打開。題目、答案、詳解一定會留著。</p>
+ ${simple?`<div class="y3-sbar"><span>目前是<b>簡潔模式</b>：只留做題、答案和詳解，下面的設定要恢復完整版才看得到效果。</span><button class="sm" data-y3full>恢復完整版</button></div>`:''}
+ <div class="row y3-quick"><button class="sm" data-y3all>全部開啟</button><button class="sm" data-y3simple>只留做題（簡潔模式）</button></div>
+ <div class="y3-gs">${Y3F.map(([g,a])=>`<fieldset class="y3-g"><legend>${esc(g)}</legend>${a.map(([k,n,d])=>`<label class="y3-it"><input type="checkbox" data-y3="${k}" ${off.has(k)?'':'checked'}><span><b>${esc(n)}</b><small>${esc(d)}</small></span></label>`).join('')}</fieldset>`).join('')}</div>
+ <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="pri" data-ok>完成</button></div>`,'功能開關');
+ box.classList.add('y3-dlg');
+ const sync=()=>{const eff=y3Eff();box.querySelectorAll('[data-y3]').forEach(c=>{const k=c.dataset.y3,dep=eff.has(k)&&!off.has(k);c.checked=!off.has(k)&&!dep;c.disabled=dep;c.closest('.y3-it').classList.toggle('dep',dep)})};
+ box.querySelectorAll('[data-y3]').forEach(c=>c.onchange=()=>{const k=c.dataset.y3;c.checked?off.delete(k):off.add(k);y3Set([...off]);sync()});
+ box.querySelector('[data-y3all]').onclick=()=>{off.clear();y3Set([]);sync();toast('全部功能都打開了')};
+ box.querySelector('[data-y3simple]').onclick=()=>{close();if(typeof zsToggle==='function'&&!S.settings.simple)zsToggle();else if(typeof zsToggle!=='function')toast('這個版本沒有簡潔模式')};
+ const fb=box.querySelector('[data-y3full]');if(fb)fb.onclick=()=>{close();if(typeof zsToggle==='function'&&S.settings.simple)zsToggle()};
+ box.querySelector('[data-ok]').onclick=close;box.addEventListener('cancel',close);sync();box.querySelector('[data-y3all]').focus()}
+/* 入口：網站風格對話框、側欄底部、作答紀錄頁（簡潔模式也看得到） */
+{const _sd=skinDlg;skinDlg=function(){const r=_sd.apply(this,arguments);try{const box=document.querySelector('#dlg [role=dialog]'),ok=box&&box.querySelector('[data-ok]');
+ if(ok&&!box.querySelector('.y3-skrow')){const row=ok.closest('.row');row.insertAdjacentHTML('beforebegin','<div class="y3-skrow"><span><b>功能開關</b><small class="mute">東西太多？把用不到的功能收起來</small></span><button class="sm" data-y3open>打開</button></div>');
+  box.querySelector('[data-y3open]').onclick=()=>{y3Dlg()}}}catch(e){console.error('y3',e)}return r}}
+function y3Stats(){if(location.hash!=='#stats')return;const w=$('#app main .wrap');if(!w||w.querySelector('.y3-st'))return;const h=w.querySelector('h1');if(!h)return;
+ const row=document.createElement('div');row.className='y3-st';h.before(row);row.appendChild(h);
+ row.insertAdjacentHTML('beforeend','<button class="sm" data-y3open title="把用不到的功能收起來"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>功能開關</button>');row.querySelector('[data-y3open]').onclick=()=>y3Dlg()}
+MODINIT.push(()=>{
+ const ft=$('#sidenav .sn-foot');if(ft&&!ft.querySelector('.y3-fbtn')){ft.insertAdjacentHTML('afterbegin','<a href="#" role="button" class="y3-fbtn">功能開關</a>');ft.querySelector('.y3-fbtn').onclick=e=>{e.preventDefault();document.body.classList.remove('sn-open');y3Dlg()}}
+ /* 其他 mod 在 MODINIT 才補的側欄連結：已在分組裡的不會重複（它們都先查 data-v）；萬一多出來就移除 */
+ $$('#sidenav .sn-sub').forEach(sub=>{const seen=new Set();[...sub.children].forEach(a=>{const v=a.dataset.v;if(!v||seen.has(v)||!Y3_ORDER.some(g=>(Y3_NAV[g]||[]).some(x=>x[0]===v)))a.remove();else seen.add(v)})});
+ /* 簡潔模式下藏起不在白名單的選單連結 */
+ if(typeof ZS_OK!=='undefined')$$('#sidenav .sn-sub a').forEach(a=>{if(!ZS_OK.test(a.dataset.v))a.classList.add('y3-nz')});
+ y3Apply();
+ const app=$('#app');let t=0;if(app)new MutationObserver(()=>{cancelAnimationFrame(t);t=requestAnimationFrame(()=>{try{y3Tag(app);y3Wk7();y3Stats();if(typeof ZS_OK!=='undefined')$$('#app nav.seg a:not(.y3-nz)').forEach(a=>{if(!ZS_OK.test(a.getAttribute('href').slice(1)))a.classList.add('y3-nz')})}catch(e){console.error('y3',e)}})}).observe(app,{childList:true,subtree:true});
+ y3Stats();addEventListener('hashchange',y3Guard)});
 
 /* ==== tools/mods\z_simple.js ==== */
 /* z_ 簡潔模式（關掉花裡胡哨）：只留下計時寫題、看答案、看詳解；其他頁面、裝飾、音樂、番茄鐘、課本與社群都收起來。存在 S.settings.simple */
