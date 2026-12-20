@@ -5137,7 +5137,11 @@ function c_heatMount(wrap,exam,subj){
  const _vz=V.jz;V.jz=function(){const r=_vz.apply(this,arguments);c_heatMount($('#app main .wrap'),'教甄',V.jz.s);return r}}
 
 /* ---- 3. 全體作答統計（Firestore qstats/{題目id}）---- */
-const c_qs={cache:new Map()};
+// 統計快取存本機 12 小時，同一題 12 小時內不重複向 Firestore 讀取（省讀取額度）
+const c_qs={cache:(()=>{const K='texam-qs',TTL=12*3600e3,m=new Map(),ts=new Map();
+ try{const o=JSON.parse(localStorage.getItem(K)||'{}'),now=Date.now();for(const k in o)if(now-o[k][0]<TTL){m.set(k,o[k][1]);ts.set(k,o[k][0])}}catch(e){}
+ let tm=0;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{const o={};m.forEach((v,k)=>o[k]=[ts.get(k),v]);localStorage.setItem(K,JSON.stringify(o))}catch(e){}},800)};
+ return {get:k=>m.get(k),has:k=>m.has(k),set(k,v){m.set(k,v);ts.set(k,Date.now());save();return this},delete(k){ts.delete(k);save();return m.delete(k)}}})()};
 {const _rec=rec;rec=function(id,ok,ch){const first=!(S.prog[id]&&S.prog[id].n);const r=_rec.apply(this,arguments);
  try{const q=QM.get(id);if(first&&fbUser&&FB&&FB.db&&q&&q.type==='mc'&&Number.isInteger(ch)&&ch>=0&&ch<=3&&id.length<=40&&!/\//.test(id)){
   const inc=firebase.firestore.FieldValue.increment(1);const bt=FB.db.batch();bt.set(FB.db.doc('qstats/'+id),{n:inc,['o'+ch]:inc},{merge:true});bt.set(FB.db.doc('qstats/'+id+'/by/'+fbUser.uid),{o:ch,at:FB.TS()});bt.commit().then(()=>c_qs.cache.delete(id)).catch(()=>{})}}catch(e){}
