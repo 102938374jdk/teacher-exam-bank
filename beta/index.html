@@ -8903,6 +8903,31 @@ VT['w-ink']='手寫筆記本';NAVG['w-ink']='me';
 MODINIT.push(()=>{try{if(!SEG.me.some(x=>x[0]==='w-ink'))SEG.me.push(['w-ink','手寫筆記本']);const sub=document.querySelector('#sidenav .sn-item[data-nav="me"]');const box=sub&&sub.parentNode.querySelector('.sn-sub');if(box&&!box.querySelector('[data-v="w-ink"]'))box.insertAdjacentHTML('beforeend','<a href="#w-ink" data-v="w-ink">手寫筆記本</a>')}catch(e){console.error('w_ink nav',e)}});
 window.__wink={WI,wGet,get SEC(){return SEC},get S(){return S}};
 
+/* ==== tools/mods\w_ink2.js ==== */
+/* w_ink2 筆記專區整合：打字筆記標上「第幾章」，手寫筆記也列進來（縮圖＋章節＋點了直接開到那一節的手寫） */
+(()=>{
+const chOf=sid=>{const x=SEC.get(sid);if(!x)return '';const c=x.c||(x.b.chapters||[]).find(ch=>ch.sections.some(s=>s.id===sid));return c?c.title:''};
+const label=box=>{box.querySelectorAll('article.note-it').forEach(a=>{if(a.querySelector('.w2-ch'))return;const l=a.querySelector('a[href^="#book-"]');if(!l)return;
+  const sid=decodeURIComponent(l.getAttribute('href').slice(6));const t=chOf(sid);if(!t)return;const s=document.createElement('span');s.className='tag w2-ch';s.textContent=t;l.before(s)})};
+const _vn=V.notes;
+V.notes=async function(){const r=await _vn.apply(this,arguments);
+ if((V.notes.tab||'mine')!=='mine')return r;
+ const nl=$('#nl');if(nl){label(nl);new MutationObserver(()=>label(nl)).observe(nl,{childList:true})}
+ let all=[];try{all=(await wAll()).filter(b=>!wEmptyNb(b)&&SEC.has(b.sid))}catch(e){}
+ const box=$('#nbox');if(!box||!all.length)return r;
+ /* 依課本順序排 */
+ const ord=typeof SORD!=='undefined'?SORD:[];all.sort((a,b)=>ord.indexOf(a.sid)-ord.indexOf(b.sid));
+ const sec=document.createElement('section');sec.className='card w2-box';
+ sec.innerHTML='<div class="sec"><h2 style="margin:0">手寫筆記</h2><a class="btn sm" href="#w-ink">手寫筆記本</a></div><p class="small mute">只存在這台裝置。點一下會打開那一節的課本和手寫。</p><div class="wo-grid"></div>';
+ const g=sec.querySelector('.wo-grid');
+ for(const nb of all){const sc=SEC.get(nb.sid);const n=nb.pages.reduce((a,p)=>a+p.strokes.length,0);
+  const d=document.createElement('div');d.className='wo-c';
+  d.innerHTML=`<a class="wo-a" href="#book-${esc(nb.sid)}" data-w2="1"><canvas width="240" height="340" aria-hidden="true"></canvas><span class="tag">${esc(sc.b.subj)}</span><span class="small">${esc(chOf(nb.sid))}</span><b>${esc(sc.s.title)}</b><span class="small mute">${nb.pages.length} 頁・${n} 筆</span></a>`;
+  g.appendChild(d);try{wThumb(d.querySelector('canvas'),nb)}catch(e){}}
+ g.onclick=e=>{if(e.target.closest('[data-w2]'))WI.want=true};
+ box.prepend(sec);return r};
+})();
+
 /* ==== tools/mods\y1_home.js ==== */
 /* y1_ 首頁整理：把「今天要處理的事」（倒數與進度、今天的待辦、補簽、週報、考前一週、考後心情、弱點練習）收進同一張「今天」卡；
    每日一題以外的卡片（小樹/家園、今天的一句、形音義小測驗、其他 mod 卡）收進「更多」，展開狀態存 S.settings.y1more。
