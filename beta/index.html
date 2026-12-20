@@ -4458,13 +4458,14 @@ V.book=sid=>{
   const hot=secs.slice().sort((a,b)=>(b.freq||0)-(a.freq||0)).slice(0,6);const bms=SORD.filter(id=>(S.bnotes[id]||{}).bm&&SEC.get(id).b.subj===subj);
   const box=(t,list)=>list?`<div class="card"><h3>${t}</h3><div class="list">${list}</div></div>`:'';
   $('#app').innerHTML=head+`<main style="--c:${col(subj)}"><div class="wrap">
-  <div class="card mmcard"><div class="sec"><h2 style="margin:0">心智圖</h2><a class="btn pribtn" href="#book-${last&&SEC.get(last).b.subj===subj?last:secs[0].id}">${last&&SEC.get(last).b.subj===subj?'翻到上次讀的地方':'從第一頁開始讀'}</a></div>${mindmap(bk)}</div>
+  <div class="card"><div class="sec"><h2 style="margin:0">目錄</h2><a class="btn pribtn" href="#book-${last&&SEC.get(last).b.subj===subj?last:secs[0].id}">${last&&SEC.get(last).b.subj===subj?'翻到上次讀的地方':'從第一頁開始讀'}</a></div><div class="chgrid" style="grid-template-columns:1fr">${bk.chapters.map(c=>`<div class="chcard"><div class="tct">${esc(c.title)}</div><p class="small mute">${esc(c.intro||'')}</p>${c.sections.map(s=>`<a href="#book-${s.id}">${(S.bnotes[s.id]||{}).r?'<b class="okc">✓</b> ':''}${esc(s.title)}${s.freq?`<em>${s.freq}</em>`:''}</a>`).join('')}</div>`).join('')}</div></div>
   <div class="bk-home">
    ${box('最常考的觀念',hot.map(s=>`<a class="srow" href="#book-${s.id}"><span>${esc(s.title)}</span><span class="small mute">考過 ${s.freq||0} 題</span></a>`).join(''))}
    ${weak.length?box('你最弱的觀念',weak.slice(0,6).map(([s,a])=>`<a class="srow" href="#book-${s.id}"><span>${esc(s.title)}</span><span class="mark">${a.r}%</span></a>`).join('')):''}
    ${bms.length?box('我的書籤',bms.map(id=>`<a class="srow" href="#book-${id}"><span>▼ ${esc(SEC.get(id).s.title)}</span></a>`).join('')):''}
   </div>
-  <div class="card" style="margin-top:20px"><h2>章節</h2><div class="chgrid">${bk.chapters.map(c=>`<div class="chcard"><div class="tct">${esc(c.title)}</div><p class="small mute">${esc(c.intro||'')}</p>${c.sections.map(s=>`<a href="#book-${s.id}">${(S.bnotes[s.id]||{}).r?'<b class="okc">✓</b> ':''}${esc(s.title)}${s.freq?`<em>${s.freq}</em>`:''}</a>`).join('')}</div>`).join('')}</div></div>
+
+  <details class="card mmcard" style="margin-top:20px"><summary style="cursor:pointer;font-weight:700;font-size:18px">打開心智圖</summary>${mindmap(bk)}</details>
   </div></main>`;bookCommon();return false}
  const {s,c}=SEC.get(sid);const gi=SORD.indexOf(sid);const pv=SORD[gi-1],nx=SORD[gi+1];const b=BN(sid);const qs=secQs(sid).sort((x,y)=>(y.year||0)-(x.year||0));const a=secAcc(sid);
  const mine=Object.entries(S.prog).filter(([id,p])=>(p.cx||[]).includes(sid)&&QM.has(id)).map(([id])=>QM.get(id));
@@ -8062,7 +8063,7 @@ function p4BookHome(){const app=document.getElementById('app');if(!app||location
  const el=document.createElement('div');el.className='card p4mini p4card';el.dataset.subj=subj;el.style.marginTop='20px';
  el.innerHTML=`<div class="sec"><h2 style="margin:0">遺忘曲線</h2><div class="row"><a class="btn sm" href="#p4-fav">口訣收藏夾</a><a class="btn sm" href="#p4-recs">我的錄音</a><a class="btn sm" href="#p4-forget">四科總覽</a></div></div>
   <p class="small mute" style="margin:0 0 10px">顏色越紅越久沒碰，點格子直接翻過去。</p>${p4Grid(bk,t)}${p4Legend()}${top.length?`<div class="small mute" style="margin-top:12px">最該複習</div>${p4TopHTML(top,t)}`:''}`;
- card.parentNode.insertBefore(el,card)}
+ card.parentNode.insertBefore(el,card.nextSibling)}
 
 /* 記錄時間：讀完那一刻 rt；停留 15 秒 vt */
 const p4Seen=new Map();let p4Vt=0,p4VtSid='';
