@@ -3057,6 +3057,100 @@ body:has(#mtbar) .top{top:var(--mtbar-h,44px)}
 body:has(#mtbar) .bk-lcol{top:calc(76px + var(--mtbar-h,44px))}
 :root[data-skin="retro"] #snmenu{position:relative;z-index:6}
 
+/* ==== tools/mods\w_ink.css ==== */
+/* w_ink 手寫筆記 */
+#w-pane,#w-div,#w-fab{display:none}
+body.w-on{overflow:hidden}
+body.w-on :is(.sidenav,.sn-scrim,.snmenu,#dock,.dktab,.foot,#app .band.bband,.bk-toc,.bk-rail,.bk-qsec,.bk-stage .pg,.bk-pno){display:none!important}
+body.w-on,body.w-on.sn-min{padding-left:0!important}
+body.w-on #bookroot{position:fixed;left:0;top:var(--w-top,60px);bottom:0;width:var(--w-a);display:block;overflow:auto;box-sizing:border-box;padding:10px 16px 60px;background:var(--bg);z-index:9;margin:0}
+body.w-on #bookroot .bk-main{min-width:0}
+body.w-on #bookroot .bk-stage{display:block}
+body.w-on #bookroot .bk-page{max-width:none;margin:0}
+body.w-on #bookroot .bk-lcol{position:static!important;display:block!important;grid-column:auto!important}
+body.w-on #bookroot .bk-lcol .pg,body.w-on #bookroot .bk-stage>.pg{display:none!important}
+body.w-on #bookroot .bk-lcol .bk-bar{flex-direction:row!important;flex-wrap:wrap;width:auto!important;margin:0 0 10px!important;padding:6px!important;align-items:center}
+body.w-on #bookroot .bk-lcol .bk-bar>button,body.w-on #bookroot .bk-lcol .bk-bar .d-tts button,body.w-on #bookroot .bk-lcol .bk-bar>.y2-more>button{font-size:13px!important;width:auto!important;padding:4px 10px!important;min-height:34px}
+body.w-on #bookroot .bk-lcol .bk-bar button[data-s]::before{content:none!important}
+body.w-on #bookroot .bk-lcol .bk-bar .d-tts{flex-direction:row}
+body.w-on #bookroot .bk-stage>#spread{grid-column:auto!important}
+body.w-on #w-pane{display:flex;flex-direction:column;position:fixed;left:var(--w-a);right:0;top:var(--w-top,60px);bottom:0;z-index:9;background:var(--bg);border-left:1px solid var(--line);min-width:0}
+body.w-on #w-div{display:block;position:fixed;z-index:10;left:calc(var(--w-a) - 8px);width:16px;top:var(--w-top,60px);bottom:0;cursor:col-resize;touch-action:none}
+body.w-on #w-div::after{content:"";position:absolute;left:6px;top:50%;width:4px;height:56px;margin-top:-28px;border-radius:3px;background:var(--mute);opacity:.55}
+body.w-on #w-div:hover::after,body.w-on #w-div:focus-visible::after,body.w-drag #w-div::after{opacity:1;background:var(--c,var(--ink))}
+body.w-drag{user-select:none;cursor:col-resize}
+/* 直向：上下 */
+body.w-on.w-m-v #bookroot{right:0;width:auto;height:var(--w-a);bottom:auto;border-bottom:1px solid var(--line)}
+body.w-on.w-m-v #w-pane{left:0;top:calc(var(--w-top,60px) + var(--w-a))}
+body.w-on.w-m-v #w-div{left:0;right:0;width:auto;height:16px;top:calc(var(--w-top,60px) + var(--w-a) - 8px);bottom:auto;cursor:row-resize}
+body.w-on.w-m-v #w-div::after{left:50%;top:6px;width:56px;height:4px;margin:0 0 0 -28px}
+body.w-drag.w-m-v{cursor:row-resize}
+/* 手機：二選一 */
+body.w-on.w-m-p #bookroot,body.w-on.w-m-p #w-pane{left:0;right:0;width:auto;height:auto;top:var(--w-top,60px);bottom:0}
+body.w-on.w-m-p #w-div{display:none}
+body.w-on.w-m-p.w-phnote #bookroot,body.w-on.w-m-p.w-phbook #w-pane{display:none}
+body.w-on.w-m-p.w-phbook #w-fab{display:block;position:fixed;right:14px;bottom:18px;z-index:12;border-radius:26px;padding:12px 18px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.w-ph{display:none}body.w-m-p .w-ph{display:inline-flex}
+/* 全螢幕：筆記鋪滿，課本變小卡 */
+body.w-on.w-full #w-pane{left:0;right:0;top:0;bottom:0;z-index:15;border:0}
+body.w-on.w-full #w-div{display:none}
+body.w-on.w-full #bookroot{z-index:16;left:var(--w-cx);top:var(--w-cy);right:auto;bottom:auto;width:var(--w-cw);height:var(--w-ch);border:2px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:0 12px 12px;resize:both}
+body.w-on.w-full #bookroot.w-fold{height:auto!important;resize:none;overflow:hidden}
+body.w-on.w-full #bookroot.w-fold>:not(.w-bkh){display:none!important}
+body.w-on.w-full.w-m-p #bookroot{display:block}
+body.w-on.w-full.w-m-p.w-phnote #bookroot{display:block}
+body.w-on.w-full .w-bkh{top:0;margin:0 -12px 6px;border-radius:12px 12px 0 0;cursor:move;touch-action:none}
+/* 課本欄頂端：上下節＋（全螢幕時）可拖動的小卡標題列 */
+.w-bkh{display:none}
+body.w-on .w-bkh{display:flex;position:sticky;top:-10px;z-index:4;align-items:center;gap:8px;margin:-10px -16px 8px;padding:8px 12px;background:var(--paper);border-bottom:1px solid var(--line)}
+.w-bkt{flex:1;min-width:0;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.w-bkf{display:none}body.w-full .w-bkf{display:inline-flex}
+/* 工具列 */
+.w-tb{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.08);z-index:3}
+.w-b{min-height:40px;padding:6px 11px;font-size:14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.w-b[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.w-b:disabled{opacity:.35;cursor:default}
+.w-sep{width:1px;height:26px;background:var(--line);margin:0 2px}
+.w-cols,.w-ws{display:inline-flex;gap:4px}
+.w-c{width:34px;height:34px;border-radius:50%;border:3px solid var(--paper);background:var(--c);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}
+.w-c[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.w-w{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;cursor:pointer;padding:0}
+.w-w i{display:block;width:var(--s);height:var(--s);border-radius:50%;background:var(--ink)}
+.w-w[aria-pressed=true]{background:var(--ink)}.w-w[aria-pressed=true] i{background:var(--paper)}
+.w-pn{font-size:13px;color:var(--mute);margin-left:auto;white-space:nowrap}
+.w-menu{position:absolute;right:8px;top:100%;margin-top:4px;min-width:250px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.3);padding:8px;display:flex;flex-direction:column;gap:2px;z-index:6}
+.w-menu[hidden]{display:none}
+.w-menu button{text-align:left;padding:10px 12px;border:0;background:none;color:var(--ink);border-radius:8px;font-size:14px;cursor:pointer;min-height:40px}
+.w-menu button:hover,.w-menu button.on{background:var(--bg)}
+.w-menu button.on{font-weight:700;outline:2px solid var(--line)}
+.w-mh{font-size:12px;color:var(--mute);padding:4px 12px 0}
+.w-mrow{display:flex;gap:4px}.w-mrow button{flex:1;text-align:center;border:1px solid var(--line)}
+/* 筆記頁 */
+#w-scroll{flex:1;overflow:auto;padding:12px;background:color-mix(in srgb,var(--ink) 9%,var(--bg));touch-action:none;position:relative;overscroll-behavior:contain;-webkit-user-select:none;user-select:none}
+#w-col{margin:0 auto;--u:.7px}
+.w-pg{position:relative;width:100%;margin:0 auto 14px;background-color:#fff;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.25);overflow:hidden;color:#222}
+.w-pg[data-bg=lines]{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--u)*46 - 1px),#c9d4e8 calc(var(--u)*46 - 1px),#c9d4e8 calc(var(--u)*46));background-position:0 calc(var(--u)*70)}
+.w-pg[data-bg=grid]{background-image:linear-gradient(#d3dcec 1px,transparent 1px),linear-gradient(90deg,#d3dcec 1px,transparent 1px);background-size:calc(var(--u)*40) calc(var(--u)*40)}
+.w-pg canvas,.w-pg .w-im{position:absolute;inset:0;width:100%;height:100%;display:block}
+.w-im{object-fit:contain;object-position:top;pointer-events:none}
+#w-scroll[data-tool=er] .w-pg{cursor:cell}#w-scroll .w-pg{cursor:crosshair}
+.w-no{position:absolute;right:8px;bottom:5px;font-size:12px;color:#8a8f9c;pointer-events:none}
+.w-sts{position:absolute;inset:0;pointer-events:none}
+.w-st{position:absolute;pointer-events:auto;background:#fff3a8;color:#2a2a2a;border-radius:calc(var(--u)*8);padding:calc(var(--u)*10) calc(var(--u)*14);box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:move;touch-action:none;box-sizing:border-box;font-size:calc(var(--u)*24);line-height:1.45;border-left:calc(var(--u)*6) solid #e0a800}
+.w-st.drag{opacity:.85}
+.w-stt{white-space:pre-wrap;word-break:break-word}
+.w-stx{position:absolute;right:calc(var(--u)*-8);top:calc(var(--u)*-12);width:26px;height:26px;border-radius:50%;border:0;background:#444;color:#fff;font-size:16px;line-height:1;cursor:pointer;padding:0}
+.w-hint{position:sticky;bottom:6px;margin:0 auto;width:max-content;max-width:90%;background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:20px;font-size:14px}
+.w-hint:empty,.w-hint[hidden]{display:none}
+/* 總覽 */
+.wo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:12px}
+.wo-c{display:flex;flex-direction:column;gap:6px}
+.wo-a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--paper)}
+.wo-a canvas{width:100%;height:auto;aspect-ratio:240/340;background:#fff;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.wo-a:hover{border-color:var(--ink)}
+@media(max-width:699px){.w-tb{gap:4px;padding:5px 6px}.w-b{min-height:34px;padding:3px 8px;font-size:13px}.w-c{width:27px;height:27px;border-width:2px}.w-w{width:30px;height:30px}.w-sep{display:none}.w-pn{display:none}.w-menu{left:6px;right:6px}#w-scroll{padding:8px 6px}}
+body.w-m-p [data-a=full]{display:none}
+
 /* ==== tools/mods\y1_home.css ==== */
 /* y1_ 首頁整理：今天卡＋更多區 */
 #app main .wrap>.y1-today{display:block!important;margin:8px 0 36px}
@@ -8554,6 +8648,261 @@ MODINIT.push(()=>{sAcw();const a=document.getElementById('acct');if(window.Resiz
 /* 量維修倒數條高度，給 CSS 讓固定按鈕避開 */
 MODINIT.push(()=>{const f=()=>{const b=document.getElementById('mtbar');document.documentElement.style.setProperty('--mtbar-h',(b?b.offsetHeight:0)+'px')};new MutationObserver(f).observe(document.body,{childList:true});addEventListener('resize',f)});
 
+/* ==== tools/mods\w_ink.js ==== */
+/* w_ink 手寫筆記（第 1 步：只存本機 IndexedDB，不進 S、不上雲）
+   課本節頁「手寫」按鈕 → 課本＋手寫並排／上下／手機切換／全螢幕。向量筆畫、A4 頁、PDF／照片底圖、備份匯出入、文字貼紙。 */
+const W_COL=['#1b1b1b','#1e5fd6','#d62d2d','#1f9d55','#f2c200','#7b3fc4'],W_CN=['黑','藍','紅','綠','黃','紫'];
+const W_PW=[2.2,4,7],W_HW=[16,26,40],W_ER=[14,26,44];
+const WI={on:false,sid:null,nb:null,tool:'pen',color:1,width:1,fing:false,full:false,ph:'note',zoom:1,pg:null,sel:'',undo:[],redo:[],els:new Map(),penT:0,tok:0,want:false,card:null,dirty:false,had:false};
+try{const u=JSON.parse(localStorage.getItem('wink-ui')||'{}');['tool','color','width','fing'].forEach(k=>{if(u[k]!=null)WI[k]=u[k]})}catch(e){}
+const wUiSave=()=>{try{localStorage.setItem('wink-ui',JSON.stringify({tool:WI.tool,color:WI.color,width:WI.width,fing:WI.fing}))}catch(e){}};
+const wRid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const wCap=(el,e)=>{try{el.setPointerCapture(e.pointerId)}catch(_){}};
+const wClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* ---------- IndexedDB ---------- */
+const W_DBN='wink-'+((location.pathname||'/').replace(/[^/]*$/,'').replace(/[^a-z0-9]+/gi,'_')||'_');let W_DB=null;
+function wdb(){if(W_DB)return W_DB;W_DB=new Promise((ok,no)=>{try{if(!window.indexedDB)throw new Error('no idb');const r=indexedDB.open(W_DBN,1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('books',{keyPath:'sid'});d.createObjectStore('imgs',{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});return W_DB}
+function wq(st,mode,fn){return wdb().then(db=>new Promise((ok,no)=>{const t=db.transaction(st,mode);const r=fn(t.objectStore(st));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)}))}
+const wGet=sid=>wq('books','readonly',s=>s.get(sid)).catch(()=>null);
+const wPut=nb=>wq('books','readwrite',s=>s.put(nb));
+const wDelBook=sid=>wq('books','readwrite',s=>s.delete(sid));
+const wAll=()=>wq('books','readonly',s=>s.getAll()).catch(()=>[]);
+const wImgPut=(id,blob)=>wq('imgs','readwrite',s=>s.put({id,blob}));
+const wImgDel=id=>wq('imgs','readwrite',s=>s.delete(id)).catch(()=>0);
+const wImgAll=()=>wq('imgs','readonly',s=>s.getAll()).catch(()=>[]);
+const W_URL=new Map();
+async function wImgUrl(id){if(W_URL.has(id))return W_URL.get(id);const r=await wq('imgs','readonly',s=>s.get(id)).catch(()=>null);if(!r)return '';const u=URL.createObjectURL(r.blob);W_URL.set(id,u);return u}
+async function wImgBlob(id){const r=await wq('imgs','readonly',s=>s.get(id)).catch(()=>null);return r&&r.blob}
+/* ---------- 資料 ---------- */
+const wNewPg=(bg,img,h)=>({id:wRid(),bg:bg||'blank',img:img||null,h:h||1414,strokes:[],stickers:[]});
+const wNewNb=sid=>({sid,bg:'blank',pages:[wNewPg('blank')],upd:Date.now()});
+const wEmptyPg=p=>!p.strokes.length&&!p.stickers.length&&!p.img;
+const wEmptyNb=nb=>!nb||nb.pages.every(wEmptyPg);
+const wPgObj=id=>WI.nb&&WI.nb.pages.find(p=>p.id===id);
+function wDirty(){WI.dirty=true;clearTimeout(wDirty.t);wDirty.t=setTimeout(wFlush,500)}
+async function wFlush(){clearTimeout(wDirty.t);if(!WI.dirty||!WI.nb)return;WI.dirty=false;const nb=WI.nb;nb.upd=Date.now();
+ try{if(wEmptyNb(nb)){if(WI.had){await wDelBook(nb.sid);WI.had=false}}else{await wPut(nb);WI.had=true}}catch(e){console.warn('w_ink save',e);if(!wFlush.w){wFlush.w=1;toast('手寫筆記無法存到這個瀏覽器（可能是無痕模式）')}}}
+addEventListener('pagehide',()=>{wFlush()});document.addEventListener('visibilitychange',()=>{if(document.hidden)wFlush()});
+/* 筆畫：點以 1/4 邏輯單位量化成整數、差分編碼；q＝壓力 0–9（滑鼠沒有） */
+const W_DEC=new WeakMap();
+function wDec(s){let a=W_DEC.get(s);if(a)return a;const xs=[],ys=[];let x=0,y=0,n0=1e9,n1=1e9,m0=-1e9,m1=-1e9;for(let i=0;i<s.p.length;i+=2){x+=s.p[i];y+=s.p[i+1];const fx=x/4,fy=y/4;xs.push(fx);ys.push(fy);if(fx<n0)n0=fx;if(fx>m0)m0=fx;if(fy<n1)n1=fy;if(fy>m1)m1=fy}a={xs,ys,b:[n0,n1,m0,m1]};W_DEC.set(s,a);return a}
+function wEnc(pts,t,c,w){const p=[];let px=0,py=0,hasQ=false;for(const q of pts){const x=Math.round(q[0]*4),y=Math.round(q[1]*4);p.push(x-px,y-py);px=x;py=y;if(q[2]!=null)hasQ=true}
+ const s={t,c,w,p};if(hasQ){let last=5;s.q=pts.map(q=>{if(q[2]!=null)last=wClamp(Math.round(q[2]*9),0,9);return last});if(s.q.every(v=>v===s.q[0]&&v===5))delete s.q}return s}
+const wPf=v=>.4+1.2*v;
+function wDrawS(ctx,s,k){const a=wDec(s),n=a.xs.length;if(!n)return;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=W_COL[s.c]||W_COL[0];
+ if(s.t==='h'){ctx.globalAlpha=.36;ctx.lineWidth=W_HW[s.w]*k;ctx.beginPath();ctx.moveTo(a.xs[0]*k,a.ys[0]*k);if(n===1)ctx.lineTo(a.xs[0]*k+.01,a.ys[0]*k);for(let i=1;i<n;i++)ctx.lineTo(a.xs[i]*k,a.ys[i]*k);ctx.stroke()}
+ else{const base=W_PW[s.w]*k;
+  if(!s.q){ctx.lineWidth=base;ctx.beginPath();ctx.moveTo(a.xs[0]*k,a.ys[0]*k);if(n===1)ctx.lineTo(a.xs[0]*k+.01,a.ys[0]*k);for(let i=1;i<n;i++)ctx.lineTo(a.xs[i]*k,a.ys[i]*k);ctx.stroke()}
+  else if(n===1){ctx.lineWidth=base*wPf(s.q[0]/9);ctx.beginPath();ctx.moveTo(a.xs[0]*k,a.ys[0]*k);ctx.lineTo(a.xs[0]*k+.01,a.ys[0]*k);ctx.stroke()}
+  else for(let i=1;i<n;i++){ctx.lineWidth=base*wPf((s.q[i]+s.q[i-1])/18);ctx.beginPath();ctx.moveTo(a.xs[i-1]*k,a.ys[i-1]*k);ctx.lineTo(a.xs[i]*k,a.ys[i]*k);ctx.stroke()}}
+ ctx.restore()}
+function wHit(s,x,y,r){const a=wDec(s),hw=(s.t==='h'?W_HW[s.w]:W_PW[s.w])/2+r,b=a.b;if(x<b[0]-hw||x>b[2]+hw||y<b[1]-hw||y>b[3]+hw)return false;const n=a.xs.length;
+ for(let i=0;i<n;i++){const x1=a.xs[i],y1=a.ys[i];let d;if(i===0&&n===1)d=Math.hypot(x-x1,y-y1);else if(i===0)continue;else{const x0=a.xs[i-1],y0=a.ys[i-1],dx=x1-x0,dy=y1-y0,l=dx*dx+dy*dy;let t=l?((x-x0)*dx+(y-y0)*dy)/l:0;t=wClamp(t,0,1);d=Math.hypot(x-(x0+t*dx),y-(y0+t*dy))}if(d<=hw)return true}return false}
+/* ---------- 確認框（自製，不用 confirm） ---------- */
+function wConfirm(msg,okText){return new Promise(ok=>{openDlg(`<h3>${esc(msg)}</h3><div class="row" style="justify-content:flex-end;gap:8px;margin-top:16px"><button class="sm" data-c>取消</button><button class="pri sm" data-o>${esc(okText||'確定')}</button></div>`,'確認');const box=$('#dlg [role=dialog]');const close=v=>{$('#dlg').innerHTML='';ok(v)};box.querySelector('[data-c]').onclick=()=>close(false);box.querySelector('[data-o]').onclick=()=>close(true);box.addEventListener('cancel',()=>close(false));box.querySelector('[data-c]').focus()})}
+/* ---------- 頁面 DOM ---------- */
+const wBaseW=()=>{const sc=$('#w-scroll');return wClamp((sc?sc.clientWidth:600)-24,260,1200)};
+function wApplyW(){const col=$('#w-col');if(!col)return;const w=Math.round(wBaseW()*WI.zoom);col.style.width=w+'px';col.style.setProperty('--u',(w/1000)+'px')}
+function wPgEl(p,idx){const el=document.createElement('div');el.className='w-pg';el.dataset.id=p.id;el.dataset.bg=p.bg;el.style.aspectRatio='1000/'+(p.h||1414);
+ el.innerHTML='<img class="w-im" alt="" draggable="false" hidden><canvas class="w-hl"></canvas><canvas class="w-ink"></canvas><div class="w-sts"></div><span class="w-no">'+(idx+1)+'</span>';
+ WI.els.set(p.id,el);wStickers(el,p);return el}
+function wStickers(el,p){const box=el.querySelector('.w-sts');box.innerHTML='';const H=p.h||1414;p.stickers.forEach(st=>{const d=document.createElement('div');d.className='w-st';d.dataset.id=st.id;
+ d.style.left=(st.x/10)+'%';d.style.top=(st.y/H*100)+'%';d.style.width=(st.w/10)+'%';d.innerHTML='<div class="w-stt"></div><button class="w-stx" aria-label="刪除貼紙" title="刪除">×</button>';d.firstChild.textContent=st.t;box.appendChild(d)})}
+let W_IO=null;
+function wIO(){if(W_IO)return W_IO;W_IO=new IntersectionObserver(es=>es.forEach(en=>{const el=en.target;if(en.isIntersecting){el._vis=true;wSize(el);const p=wPgObj(el.dataset.id);const im=el.querySelector('.w-im');if(p&&p.img){wImgUrl(p.img).then(u=>{if(el._vis&&u){im.src=u;im.hidden=false}})}}
+ else{el._vis=false;el.querySelectorAll('canvas').forEach(c=>{c.width=0;c.height=0});const im=el.querySelector('.w-im');im.removeAttribute('src');im.hidden=true}}),{root:$('#w-scroll'),rootMargin:'1400px 0px'});return W_IO}
+function wSize(el){const p=wPgObj(el.dataset.id);if(!p)return;const w=el.clientWidth;if(!w)return;const d=Math.min(devicePixelRatio||1,2),H=p.h||1414;el.querySelectorAll('canvas').forEach(c=>{c.width=Math.round(w*d);c.height=Math.round(w*d*H/1000)});wPaint(el)}
+function wPaint(el,live){const p=wPgObj(el.dataset.id);if(!p)return;const hl=el.querySelector('.w-hl'),ik=el.querySelector('.w-ink');if(!hl.width)return;const k=hl.width/1000;const c1=hl.getContext('2d'),c2=ik.getContext('2d');c1.clearRect(0,0,hl.width,hl.height);c2.clearRect(0,0,ik.width,ik.height);
+ for(const s of p.strokes)wDrawS(s.t==='h'?c1:c2,s,k);if(live)wDrawS(live.t==='h'?c1:c2,live,k)}
+let W_RF=0;function wReflow(){if(W_RF)return;W_RF=requestAnimationFrame(()=>{W_RF=0;WI.els.forEach(el=>{if(el._vis)wSize(el)})})}
+function wRender(){const col=$('#w-col');if(!col||!WI.nb)return;if(W_IO){W_IO.disconnect()}WI.els.clear();col.innerHTML='';wApplyW();WI.nb.pages.forEach((p,i)=>{const el=wPgEl(p,i);col.appendChild(el);wIO().observe(el)});if(!wPgObj(WI.pg))WI.pg=WI.nb.pages[0].id;wUI()}
+function wCurPg(){const sc=$('#w-scroll');if(!sc)return;const r=sc.getBoundingClientRect(),cy=r.top+Math.min(r.height/2,240);let best=null,bd=1e9;WI.els.forEach((el,id)=>{const b=el.getBoundingClientRect();const d=cy<b.top?b.top-cy:cy>b.bottom?cy-b.bottom:0;if(d<bd){bd=d;best=id}});if(best&&best!==WI.pg){WI.pg=best;wUI()}}
+/* ---------- 工具列 ---------- */
+function wBuildPane(){if($('#w-pane'))return;
+ document.body.insertAdjacentHTML('beforeend',`<section id="w-pane" aria-label="手寫筆記"><div class="w-tb" id="w-tb" role="toolbar" aria-label="手寫工具">
+ <button class="w-b" data-a="exit">結束手寫</button><button class="w-b w-ph" data-a="book">看課本</button><button class="w-b" data-a="full" aria-pressed="false">全螢幕</button><span class="w-sep"></span>
+ <button class="w-b" data-t="pen" aria-pressed="false">✎ 筆</button><button class="w-b" data-t="hl" aria-pressed="false">螢光筆</button><button class="w-b" data-t="er" aria-pressed="false">橡皮擦</button><span class="w-sep"></span>
+ <span class="w-cols">${W_COL.map((c,i)=>`<button class="w-c" data-c="${i}" style="--c:${c}" aria-label="${W_CN[i]}色" aria-pressed="false"></button>`).join('')}</span><span class="w-sep"></span>
+ <span class="w-ws">${[0,1,2].map(i=>`<button class="w-w" data-w="${i}" aria-label="${['細','中','粗'][i]}" aria-pressed="false"><i style="--s:${[3,6,10][i]}px"></i></button>`).join('')}</span><span class="w-sep"></span>
+ <button class="w-b" data-a="undo" aria-label="復原">↶</button><button class="w-b" data-a="redo" aria-label="重做">↷</button><span class="w-sep"></span>
+ <button class="w-b" data-a="addpg">＋加頁</button><button class="w-b" data-a="imp">匯入PDF/照片</button><span class="w-pn" id="w-pn" aria-live="polite"></span><button class="w-b" data-a="more" aria-haspopup="true" aria-expanded="false">更多 ▾</button>
+ <div class="w-menu" id="w-menu" hidden>
+  <div class="w-mh">這一頁的背景</div><div class="w-mrow"><button data-bg="blank">空白</button><button data-bg="lines">橫線</button><button data-bg="grid">方格</button></div>
+  <button data-a="delpg">刪除本頁</button><button data-a="clrpg">清除本頁筆跡</button><button data-a="stick">把選取的課本文字貼上來</button><button data-a="fing" aria-pressed="false">手指也能畫（目前：關）</button><button data-a="z1">縮放回到 100%</button>
+  <button data-a="exp">匯出手寫備份（.json）</button><button data-a="impb">匯入手寫備份</button><button data-a="over">手寫筆記本總覽</button></div></div>
+ <div id="w-scroll"><div id="w-col"></div><div class="w-hint" id="w-hint"></div></div>
+ <input type="file" id="w-file" accept="application/pdf,image/*" multiple hidden><input type="file" id="w-bfile" accept=".json,application/json" hidden></section><div id="w-div" role="separator" aria-label="拖曳調整課本與筆記的大小" tabindex="0"></div><button id="w-fab" class="pri">寫筆記</button>`);
+ const tb=$('#w-tb');tb.addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
+ tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t){WI.tool=b.dataset.t;wUiSave();wUI();return}
+  if(b.dataset.c!=null){WI.color=+b.dataset.c;if(WI.tool==='er')WI.tool='pen';wUiSave();wUI();return}
+  if(b.dataset.w!=null){WI.width=+b.dataset.w;wUiSave();wUI();return}
+  if(b.dataset.bg){wSetBg(b.dataset.bg);return}
+  const a=b.dataset.a;if(a!=='more')wMenu(false);({exit:wExit,full:wFull,undo:wUndo,redo:wRedo,addpg:wAddPg,imp:()=>$('#w-file').click(),more:()=>wMenu(),delpg:wDelPg,clrpg:wClrPg,stick:()=>wStickSel(),fing:()=>{WI.fing=!WI.fing;wUiSave();wUI()},z1:()=>wZoom(1),exp:wExport,impb:()=>$('#w-bfile').click(),over:()=>{wExit();location.hash='w-ink'},book:()=>{WI.ph='book';wClasses()}})[a]?.()});
+ $('#w-fab').onclick=()=>{WI.ph='note';wClasses()};
+ $('#w-file').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)wImport(fs)};
+ $('#w-bfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)wImportBackup(f)};
+ const sc=$('#w-scroll');wPointer(sc);
+ sc.addEventListener('scroll',()=>{clearTimeout(wCurPg.t);wCurPg.t=setTimeout(wCurPg,80)},{passive:true});
+ sc.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();const r=sc.getBoundingClientRect();wZoom(WI.zoom*(e.deltaY<0?1.1:.9),e.clientX-r.left,e.clientY-r.top)}},{passive:false});
+ sc.addEventListener('contextmenu',e=>e.preventDefault());
+ /* 課本文字拖進來 */
+ sc.addEventListener('dragover',e=>{if([...(e.dataTransfer&&e.dataTransfer.types||[])].includes('text/plain')){e.preventDefault();e.dataTransfer.dropEffect='copy'}});
+ sc.addEventListener('drop',e=>{const t=(e.dataTransfer&&e.dataTransfer.getData('text/plain')||'').trim();if(!t)return;e.preventDefault();const el=e.target.closest('.w-pg')||WI.els.get(WI.pg);if(!el)return;const r=el.getBoundingClientRect();const p=wPgObj(el.dataset.id);wAddSticker(p,t,(e.clientX-r.left)/r.width*1000,(e.clientY-r.top)/r.width*1000)});
+ document.addEventListener('selectionchange',()=>{const s=getSelection();if(!s||s.isCollapsed)return;const n=s.anchorNode&&(s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement);if(n&&n.closest&&n.closest('#bookroot'))WI.sel=String(s).trim()});
+ const dv=$('#w-div');wDivider(dv);
+ document.addEventListener('click',e=>{const m=$('#w-menu');if(m&&!m.hidden&&!e.target.closest('#w-menu,[data-a=more]'))wMenu(false)});
+ document.addEventListener('keydown',e=>{if(!WI.on||e.target.closest('input,textarea,select,[contenteditable]'))return;if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key==='z'){e.preventDefault();wUndo()}else if((e.ctrlKey||e.metaKey)&&(e.key==='y'||(e.shiftKey&&e.key==='Z'))){e.preventDefault();wRedo()}});
+ addEventListener('resize',()=>{if(WI.on){wLayout();wApplyW();wReflow()}})}
+function wMenu(v){const m=$('#w-menu'),b=$('[data-a=more]');const open=v==null?m.hidden:v;m.hidden=!open;b.setAttribute('aria-expanded',String(open))}
+function wUI(){const tb=$('#w-tb');if(!tb)return;tb.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===WI.tool)));tb.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.c===WI.color)));tb.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.w===WI.width)));
+ const cols=tb.querySelector('.w-cols');cols.style.opacity=WI.tool==='er'?.35:1;
+ tb.querySelector('[data-a=undo]').disabled=!WI.undo.length;tb.querySelector('[data-a=redo]').disabled=!WI.redo.length;
+ const fb=tb.querySelector('[data-a=fing]');fb.textContent='手指也能畫（目前：'+(WI.fing?'開':'關')+'）';fb.setAttribute('aria-pressed',String(WI.fing));
+ const fu=tb.querySelector('[data-a=full]');fu.setAttribute('aria-pressed',String(WI.full));fu.textContent=WI.full?'離開全螢幕':'全螢幕';
+ const n=WI.nb?WI.nb.pages.length:0,i=WI.nb?WI.nb.pages.findIndex(p=>p.id===WI.pg):0;$('#w-pn').textContent=n?'第 '+(i+1)+' / '+n+' 頁':'';
+ const p=wPgObj(WI.pg);tb.querySelectorAll('[data-bg]').forEach(b=>b.classList.toggle('on',!!p&&b.dataset.bg===p.bg));
+ const sc=$('#w-scroll');if(sc)sc.dataset.tool=WI.tool}
+function wSetBg(bg){const p=wPgObj(WI.pg);if(!p)return;p.bg=bg;WI.nb.bg=bg;const el=WI.els.get(p.id);if(el)el.dataset.bg=bg;wDirty();wUI();wMenu(false)}
+/* ---------- 畫筆事件 ---------- */
+function wPointer(sc){
+ let cur=null;const tp=new Map();let pinch=null,vel={x:0,y:0},lt=0,raf=0;
+ const pos=(e,el)=>{const r=el.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1000,(e.clientY-r.top)/r.width*1000]};
+ sc.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.w-st'))return;
+  const touch=e.pointerType==='touch';
+  if(touch&&!WI.fing){if(Date.now()-WI.penT<800)return;cancelAnimationFrame(raf);tp.set(e.pointerId,{x:e.clientX,y:e.clientY});wCap(sc,e);
+   if(tp.size===2){const [a,b]=[...tp.values()];const r=sc.getBoundingClientRect();pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:WI.zoom,cx:(a.x+b.x)/2-r.left,cy:(a.y+b.y)/2-r.top}}else{vel={x:0,y:0};lt=e.timeStamp}return}
+  if(e.pointerType==='mouse'&&e.button!==0)return;if(cur)return;
+  if(e.pointerType==='pen')WI.penT=Date.now();
+  const el=e.target.closest('.w-pg');if(!el)return;const p=wPgObj(el.dataset.id);if(!p)return;e.preventDefault();
+  const eraseBtn=e.pointerType==='pen'&&((e.buttons&32)||e.button===5);const tool=eraseBtn?'er':WI.tool;
+  WI.pg=p.id;wCap(sc,e);
+  cur={id:e.pointerId,el,p,tool,pts:[],type:e.pointerType,gone:[],lastHL:0};wMenu(false);add(e)});
+ function add(e){const {el,p,tool}=cur;const [x,y]=pos(e,el);
+  if(tool==='er'){const R=W_ER[WI.width];const keep=[];for(const s of p.strokes){if(wHit(s,x,y,R))cur.gone.push(s);else keep.push(s)}
+   if(keep.length!==p.strokes.length){p.strokes=keep;wPaint(el)}return}
+  const pr=cur.type==='pen'&&e.pressure>0?e.pressure:null;const last=cur.pts[cur.pts.length-1];
+  if(last&&Math.hypot(x-last[0],y-last[1])<.7&&cur.pts.length>1)return;
+  cur.pts.push([x,y,pr]);
+  const t=tool==='hl'?'h':'p';
+  if(t==='h'||cur.pts.length===1){wPaint(el,wEnc(cur.pts,t,WI.color,WI.width))}
+  else{const ik=el.querySelector('.w-ink'),k=ik.width/1000,c=ik.getContext('2d'),a=cur.pts[cur.pts.length-2],b=cur.pts[cur.pts.length-1];
+   c.save();c.lineCap='round';c.strokeStyle=W_COL[WI.color];c.lineWidth=W_PW[WI.width]*k*(pr!=null?wPf((((a[2]==null?.5:a[2])+pr)/2)):1);c.beginPath();c.moveTo(a[0]*k,a[1]*k);c.lineTo(b[0]*k,b[1]*k);c.stroke();c.restore()}}
+ sc.addEventListener('pointermove',e=>{
+  if(tp.has(e.pointerId)){const o=tp.get(e.pointerId);
+   if(tp.size>=2&&pinch){o.x=e.clientX;o.y=e.clientY;const [a,b]=[...tp.values()];wZoom(pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,pinch.cx,pinch.cy);return}
+   const dx=e.clientX-o.x,dy=e.clientY-o.y;o.x=e.clientX;o.y=e.clientY;sc.scrollLeft-=dx;sc.scrollTop-=dy;const dt=Math.max(1,e.timeStamp-lt);lt=e.timeStamp;vel={x:dx/dt,y:dy/dt};return}
+  if(!cur||e.pointerId!==cur.id)return;e.preventDefault();
+  const list=e.getCoalescedEvents?e.getCoalescedEvents():[];(list.length?list:[e]).forEach(add)});
+ const end=e=>{
+  if(tp.has(e.pointerId)){tp.delete(e.pointerId);if(tp.size<2)pinch=null;
+   if(!tp.size&&(Math.abs(vel.x)>.05||Math.abs(vel.y)>.05)&&e.type==='pointerup'){const step=()=>{vel.x*=.94;vel.y*=.94;sc.scrollLeft-=vel.x*16;sc.scrollTop-=vel.y*16;if(Math.abs(vel.x)>.02||Math.abs(vel.y)>.02)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}return}
+  if(!cur||e.pointerId!==cur.id)return;const {p,el,tool,pts,gone}=cur;cur=null;
+  if(tool==='er'){if(gone.length){WI.undo.push({k:'del',pg:p.id,items:gone.map(o=>({kind:'s',o}))});WI.redo=[];wDirty();wUI()}return}
+  if(!pts.length)return;const s=wEnc(pts,tool==='hl'?'h':'p',WI.color,WI.width);p.strokes.push(s);WI.undo.push({k:'add',pg:p.id,kind:'s',o:s});WI.redo=[];wPaint(el);wDirty();wUI()};
+ sc.addEventListener('pointerup',end);sc.addEventListener('pointercancel',end);
+ /* 貼紙拖曳／刪除 */
+ sc.addEventListener('pointerdown',e=>{const st=e.target.closest('.w-st');if(!st)return;const el=st.closest('.w-pg'),p=wPgObj(el.dataset.id),o=p.stickers.find(x=>x.id===st.dataset.id);if(!o)return;
+  if(e.target.closest('.w-stx')){e.preventDefault();e.stopPropagation();wRem(p,'t',o);WI.undo.push({k:'del',pg:p.id,items:[{kind:'t',o}]});WI.redo=[];wStickers(el,p);wDirty();wUI();return}
+  e.preventDefault();e.stopPropagation();wCap(st,e);const r=el.getBoundingClientRect(),H=p.h||1414;const sx=e.clientX,sy=e.clientY,ox=o.x,oy=o.y;st.classList.add('drag');
+  const mv=ev=>{o.x=wClamp(ox+(ev.clientX-sx)/r.width*1000,0,1000-40);o.y=wClamp(oy+(ev.clientY-sy)/r.width*1000,0,H-30);st.style.left=(o.x/10)+'%';st.style.top=(o.y/H*100)+'%'};
+  const up=()=>{st.removeEventListener('pointermove',mv);st.removeEventListener('pointerup',up);st.removeEventListener('pointercancel',up);st.classList.remove('drag');wDirty()};
+  st.addEventListener('pointermove',mv);st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up)})}
+/* ---------- 復原／重做 ---------- */
+function wIns(p,kind,o){const L=kind==='s'?p.strokes:p.stickers;if(!L.includes(o))L.push(o)}
+function wRem(p,kind,o){const L=kind==='s'?p.strokes:p.stickers;const i=L.indexOf(o);if(i>=0)L.splice(i,1)}
+function wApplyOp(op,undo){const p=wPgObj(op.pg);if(!p)return;const del=(op.k==='del')!==undo;
+ const items=op.k==='add'?[{kind:op.kind,o:op.o}]:op.items;items.forEach(it=>del?wRem(p,it.kind,it.o):wIns(p,it.kind,it.o));
+ const el=WI.els.get(p.id);if(el){wPaint(el);wStickers(el,p)}wDirty()}
+function wUndo(){const o=WI.undo.pop();if(!o)return;wApplyOp(o,true);WI.redo.push(o);wUI()}
+function wRedo(){const o=WI.redo.pop();if(!o)return;wApplyOp(o,false);WI.undo.push(o);wUI()}
+/* ---------- 頁面操作 ---------- */
+function wAddPg(){const i=WI.nb.pages.findIndex(p=>p.id===WI.pg);const p=wNewPg(WI.nb.bg);WI.nb.pages.splice(i+1,0,p);wRender();WI.pg=p.id;wDirty();wUI();requestAnimationFrame(()=>{const el=WI.els.get(p.id);el&&el.scrollIntoView({block:'start',behavior:'smooth'})})}
+async function wDelPg(){const p=wPgObj(WI.pg);if(!p)return;if(!await wConfirm('刪除這一頁？這一頁的筆跡、貼紙、底圖都會不見。','刪除'))return;
+ const i=WI.nb.pages.indexOf(p);WI.nb.pages.splice(i,1);if(p.img&&!WI.nb.pages.some(x=>x.img===p.img)){wImgDel(p.img);W_URL.delete(p.img)}if(!WI.nb.pages.length)WI.nb.pages.push(wNewPg(WI.nb.bg));
+ WI.undo=WI.undo.filter(o=>o.pg!==p.id);WI.redo=WI.redo.filter(o=>o.pg!==p.id);WI.pg=WI.nb.pages[Math.min(i,WI.nb.pages.length-1)].id;wRender();wDirty();wUI()}
+async function wClrPg(){const p=wPgObj(WI.pg);if(!p||(!p.strokes.length&&!p.stickers.length))return toast('這一頁沒有筆跡');if(!await wConfirm('清除這一頁的所有筆跡和貼紙？（底圖會保留，之後可按復原）','清除'))return;
+ const items=[...p.strokes.map(o=>({kind:'s',o})),...p.stickers.map(o=>({kind:'t',o}))];p.strokes=[];p.stickers=[];WI.undo.push({k:'del',pg:p.id,items});WI.redo=[];const el=WI.els.get(p.id);if(el){wPaint(el);wStickers(el,p)}wDirty();wUI()}
+function wAddSticker(p,text,x,y){text=String(text).replace(/\s+/g,' ').trim().slice(0,400);if(!text)return;const H=p.h||1414;const o={id:wRid(),x:wClamp(Math.round(x),0,700),y:wClamp(Math.round(y),0,H-80),w:Math.min(420,Math.max(220,text.length*26+60)),t:text};p.stickers.push(o);WI.undo.push({k:'add',pg:p.id,kind:'t',o});WI.redo=[];const el=WI.els.get(p.id);el&&wStickers(el,p);wDirty();wUI()}
+function wStickSel(){const t=WI.sel||String(getSelection()||'').trim();if(!t)return toast('先在課本上選取一段文字，再按這個鈕（或直接把選取的字拖進筆記頁）');const p=wPgObj(WI.pg);const sc=$('#w-scroll'),el=WI.els.get(WI.pg);let y=60;if(el){const r=el.getBoundingClientRect(),s=sc.getBoundingClientRect();y=wClamp((s.top+40-r.top)/r.width*1000,20,1200)}wAddSticker(p,t,80,y)}
+function wZoom(z,cx,cy){const sc=$('#w-scroll'),col=$('#w-col');if(!sc||!col)return;z=wClamp(z,1,3);if(Math.abs(z-WI.zoom)<.001)return;if(cx==null){cx=sc.clientWidth/2;cy=sc.clientHeight/2}
+ const ow=col.offsetWidth,oh=col.offsetHeight,px=(sc.scrollLeft+cx)/ow,py=(sc.scrollTop+cy)/oh;WI.zoom=z;wApplyW();sc.scrollLeft=px*col.offsetWidth-cx;sc.scrollTop=py*col.offsetHeight-cy;wReflow()}
+/* ---------- 匯入 PDF／照片 ---------- */
+async function wShrink(src,sw,sh,mx){const k=Math.min(1,mx/Math.max(sw,sh));const w=Math.max(1,Math.round(sw*k)),h=Math.max(1,Math.round(sh*k));const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(src,0,0,w,h);return {c,w,h}}
+const wBlob=c=>new Promise(ok=>c.toBlob(b=>{if(b&&b.type==='image/webp')ok(b);else c.toBlob(j=>ok(j),'image/jpeg',.82)},'image/webp',.82));
+async function wImport(files){if(!WI.nb)return;const added=[];let n=0;const note=m=>{const h=$('#w-hint');if(h){h.textContent=m;h.hidden=!m}};
+ try{for(const f of files){
+  if(/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)){for(const s of VSRC.pdf)await loadJS(s);const lib=window.pdfjsLib;const doc=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false}).promise;
+   for(let i=1;i<=doc.numPages;i++){note('匯入 PDF：'+i+' / '+doc.numPages+' 頁…');const pg=await doc.getPage(i);const v1=pg.getViewport({scale:1});const sc=1600/Math.max(v1.width,v1.height);const vp=pg.getViewport({scale:sc});
+    const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:vp}).promise;
+    const b=await wBlob(c);const id='i'+wRid();await wImgPut(id,b);added.push(wNewPg('blank',id,wClamp(Math.round(1000*c.height/c.width),400,3000)));n++}}
+  else if(/^image\//.test(f.type)){note('匯入照片…');const bm=await createImageBitmap(f);const {c,w,h}=await wShrink(bm,bm.width,bm.height,1600);const b=await wBlob(c);const id='i'+wRid();await wImgPut(id,b);added.push(wNewPg('blank',id,wClamp(Math.round(1000*h/w),400,3000)));n++}}
+ }catch(e){console.error('w_ink import',e);toast('匯入失敗：'+(e&&e.message||'檔案無法讀取'))}
+ note('');if(!added.length)return;
+ if(WI.nb.pages.length===1&&wEmptyPg(WI.nb.pages[0]))WI.nb.pages=[];const i=WI.nb.pages.findIndex(p=>p.id===WI.pg);WI.nb.pages.splice(i+1,0,...added);wRender();WI.pg=added[0].id;wDirty();wUI();toast('已匯入 '+n+' 頁，可以直接在上面寫字');requestAnimationFrame(()=>{const el=WI.els.get(added[0].id);el&&el.scrollIntoView({block:'start'})})}
+/* ---------- 備份 ---------- */
+const wB64=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)});
+async function wExport(){await wFlush();const books=await wAll();const ids=new Set();books.forEach(b=>b.pages.forEach(p=>p.img&&ids.add(p.img)));const imgs={};for(const r of await wImgAll())if(ids.has(r.id))imgs[r.id]=await wB64(r.blob);
+ if(!books.length)return toast('還沒有任何手寫筆記可以匯出');const blob=new Blob([JSON.stringify({app:'w_ink',v:1,at:Date.now(),books,imgs})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='手寫筆記備份-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},2000);toast('已匯出 '+books.length+' 節的手寫筆記')}
+async function wImportBackup(f){try{const d=JSON.parse(await f.text());if(d.app!=='w_ink'||!Array.isArray(d.books))throw new Error('這不是手寫筆記備份檔');
+ for(const id in d.imgs||{}){const b=await (await fetch(d.imgs[id])).blob();await wImgPut(id,b)}
+ let n=0;for(const b of d.books){const cur=await wGet(b.sid);if(cur){const ids=new Set(cur.pages.map(p=>p.id));b.pages.forEach(p=>{const j=cur.pages.findIndex(x=>x.id===p.id);if(j>=0)cur.pages[j]=p;else cur.pages.push(p)});cur.upd=Date.now();await wPut(cur)}else await wPut(b);n++}
+ toast('已匯入 '+n+' 節的手寫筆記');if(WI.on&&WI.sid){await wFlush();WI.nb=(await wGet(WI.sid))||wNewNb(WI.sid);WI.had=!!(await wGet(WI.sid));WI.pg=WI.nb.pages[0].id;wRender()}else if(location.hash==='#w-ink')V['w-ink']()}
+ catch(e){toast('匯入失敗：'+(e&&e.message||'檔案格式不對'))}}
+/* ---------- 版面 ---------- */
+const wMode=()=>innerWidth<700?'p':(innerHeight>innerWidth&&innerWidth<1100?'v':'h');
+function wLayout(){const top=Math.max(0,Math.round(($('.top')&&$('.top').getBoundingClientRect().bottom)||0));const m=wMode();const B=document.body;B.style.setProperty('--w-top',top+'px');
+ ['h','v','p'].forEach(k=>B.classList.toggle('w-m-'+k,m===k));
+ const S0=S.settings;const rH=wClamp(S0.wRatioH||45,25,75),rV=wClamp(S0.wRatioV||35,20,70);
+ const a=m==='h'?Math.round(innerWidth*rH/100):Math.round((innerHeight-top)*rV/100);B.style.setProperty('--w-a',a+'px');
+ if(WI.full){const c=WI.card||(WI.card={x:Math.max(8,innerWidth-396),y:Math.max(8,top+8),w:380,h:300});c.x=wClamp(c.x,0,innerWidth-80);c.y=wClamp(c.y,0,innerHeight-40);B.style.setProperty('--w-cx',c.x+'px');B.style.setProperty('--w-cy',c.y+'px');B.style.setProperty('--w-cw',Math.min(c.w,innerWidth-16)+'px');B.style.setProperty('--w-ch',Math.min(c.h,innerHeight-60)+'px')}}
+function wClasses(){const B=document.body;B.classList.toggle('w-on',WI.on);B.classList.toggle('w-full',WI.on&&WI.full);B.classList.toggle('w-phnote',WI.on&&WI.ph==='note');B.classList.toggle('w-phbook',WI.on&&WI.ph==='book');
+ if(WI.on)wLayout();wApplyW();wReflow();wUI();const br=$('#bookroot');if(br)wHandle(br)}
+function wHandle(br){br.classList.toggle('w-fold',br.classList.contains('w-fold')&&WI.full);let h=br.querySelector('.w-bkh');
+ if(!h){br.insertAdjacentHTML('afterbegin','<div class="w-bkh"><button class="sm" data-k="pv" aria-label="上一節">‹ 上一節</button><span class="w-bkt"></span><button class="sm" data-k="nx" aria-label="下一節">下一節 ›</button><button class="sm w-bkf" data-k="fold" aria-label="收起課本">收起</button></div>');h=br.querySelector('.w-bkh');
+  h.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k==='pv')V.book.flip&&V.book.flip(-1);else if(k==='nx')V.book.flip&&V.book.flip(1);else{const f=br.classList.toggle('w-fold');b.textContent=f?'展開':'收起'}});
+  h.addEventListener('pointerdown',e=>{if(!WI.full||e.target.closest('button'))return;e.preventDefault();wCap(h,e);const c=WI.card,sx=e.clientX,sy=e.clientY,ox=c.x,oy=c.y;
+   const mv=ev=>{c.x=ox+ev.clientX-sx;c.y=oy+ev.clientY-sy;wLayout()};const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);if(!br.classList.contains('w-fold')){const r=br.getBoundingClientRect();c.w=r.width;c.h=r.height}};
+   h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)})}
+ const t=h.querySelector('.w-bkt');const sc=wSidNow()&&SEC.get(wSidNow());if(sc)t.textContent=sc.s.title;
+ h.querySelector('[data-k=pv]').disabled=!V.book.pv;h.querySelector('[data-k=nx]').disabled=!V.book.nx}
+function wDivider(dv){let drag=false;const set=e=>{const m=wMode();const top=parseInt(document.body.style.getPropertyValue('--w-top'))||0;if(m==='h')S.settings.wRatioH=Math.round(wClamp(e.clientX/innerWidth*100,25,75));else S.settings.wRatioV=Math.round(wClamp((e.clientY-top)/(innerHeight-top)*100,20,70));wLayout();wApplyW();wReflow()};
+ dv.addEventListener('pointerdown',e=>{e.preventDefault();drag=true;wCap(dv,e);document.body.classList.add('w-drag')});
+ dv.addEventListener('pointermove',e=>{if(drag)set(e)});
+ const up=e=>{if(!drag)return;drag=false;document.body.classList.remove('w-drag');save('settings')};dv.addEventListener('pointerup',up);dv.addEventListener('pointercancel',up);
+ dv.addEventListener('keydown',e=>{const m=wMode();if(!/^Arrow/.test(e.key))return;e.preventDefault();const d=(e.key==='ArrowLeft'||e.key==='ArrowUp')?-3:3;if(m==='h')S.settings.wRatioH=wClamp((S.settings.wRatioH||45)+d,25,75);else S.settings.wRatioV=wClamp((S.settings.wRatioV||35)+d,20,70);wLayout();wApplyW();wReflow();save('settings')})}
+function wFull(){WI.full=!WI.full;wClasses();toast(WI.full?'全螢幕手寫：課本縮成小卡，可拖動、可收起':'已回到並排版面')}
+async function wSetSid(sid){const tok=++WI.tok;await wFlush();WI.sid=sid;WI.undo=[];WI.redo=[];WI.zoom=1;const rec=await wGet(sid);if(tok!==WI.tok)return;WI.had=!!rec;WI.nb=rec||wNewNb(sid);WI.pg=WI.nb.pages[0].id;const sc=$('#w-scroll');wRender();if(sc){sc.scrollTop=0;sc.scrollLeft=0}const br=$('#bookroot');br&&(br.scrollTop=0)}
+function wEnter(){const sid=wSidNow();if(!sid)return;wBuildPane();WI.on=true;WI.want=false;wClasses();scrollTo(0,0);wSetSid(sid);const b=$('#w-btn');b&&b.classList.add('pri')}
+function wExit(){wFlush();WI.on=false;WI.full=false;wClasses();document.body.style.removeProperty('--w-a');const b=$('#w-btn');b&&b.classList.remove('pri');const br=$('#bookroot');br&&wHandle(br)}
+const wSidNow=()=>{const m=/^#book-(.+)$/.exec(location.hash||'');return m&&typeof SEC!=='undefined'&&SEC.has(m[1])?m[1]:null};
+/* ---------- 掛進課本節頁 ---------- */
+{const _vb=V.book;V.book=function(sid){const r=_vb.apply(this,arguments);try{
+  const cur=wSidNow();const bar=$('#bookroot .bk-bar');
+  if(cur&&bar){if(!$('#w-btn')){const np=$('#b-np');const b=document.createElement('button');b.className='sm';b.id='w-btn';b.textContent='手寫';b.title='開啟手寫筆記（課本與筆記並排）';b.setAttribute('aria-label','手寫筆記');b.onclick=()=>WI.on?wExit():wEnter();np?np.insertAdjacentElement('afterend',b):bar.appendChild(b)}
+   $('#w-btn').classList.toggle('pri',WI.on)}
+  if(cur&&$('#bookroot'))wHandle($('#bookroot'));
+  if(cur&&(WI.want||WI.on)){if(!WI.on)wEnter();else{wClasses();if(cur!==WI.sid)wSetSid(cur)}}
+  else if(WI.on&&!cur)wExit()}catch(e){console.error('w_ink',e)}return r};Object.assign(V.book,_vb)}
+{const _ar=afterRoute;afterRoute=function(v){const r=_ar.apply(this,arguments);try{if(WI.on&&!/^#book-/.test(location.hash||''))wExit()}catch(e){}return r}}
+/* ---------- 總覽頁：我的 → 手寫筆記本 ---------- */
+async function wThumb(c,nb){const p=nb.pages.find(x=>!wEmptyPg(x)&&(x.strokes.length||x.stickers.length))||nb.pages[0];const W=c.width,H=Math.min(c.height,Math.round(W*(p.h||1414)/1000));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+ if(p.img){try{const b=await wImgBlob(p.img);if(b){const bm=await createImageBitmap(b);x.drawImage(bm,0,0,W,H)}}catch(e){}}
+ const k=W/1000;for(const s of p.strokes)if(s.t==='h')wDrawS(x,s,k);for(const s of p.strokes)if(s.t!=='h')wDrawS(x,s,k);
+ p.stickers.forEach(t=>{x.fillStyle='#fff3a8';x.fillRect(t.x*k,t.y*k,t.w*k,50*k);x.fillStyle='#333';x.font=(22*k)+'px sans-serif';x.fillText(t.t.slice(0,12),t.x*k+4,t.y*k+32*k)})}
+V['w-ink']=async function(){
+ $('#app').innerHTML='<main><div class="wrap"><div class="card"><div class="sec"><h2 style="margin:0">手寫筆記本</h2><div class="row"><button class="sm" id="wo-exp">匯出備份</button><button class="sm" id="wo-imp">匯入備份</button></div></div><p class="small mute">到「課本」打開任一節，按上方的「手寫」就能寫。筆跡只存在這台裝置的瀏覽器裡（不會上傳），換裝置請用匯出備份。</p><div id="wo-list" class="wo-grid"><p class="mute">讀取中…</p></div></div><input type="file" id="wo-f" accept=".json,application/json" hidden></div></main>';
+ $('#wo-exp').onclick=wExport;$('#wo-imp').onclick=()=>$('#wo-f').click();$('#wo-f').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)wImportBackup(f)};
+ const all=(await wAll()).filter(b=>!wEmptyNb(b)).sort((a,b)=>(b.upd||0)-(a.upd||0));const box=$('#wo-list');if(!box)return;
+ if(!all.length){box.innerHTML='<p class="mute">還沒有手寫筆記。到課本打開一節，按「手寫」開始。</p>';return}
+ box.innerHTML='';for(const nb of all){const sc=SEC.get(nb.sid);if(!sc)continue;const n=nb.pages.reduce((a,p)=>a+p.strokes.length,0);
+  const d=document.createElement('div');d.className='wo-c';d.innerHTML=`<a class="wo-a" href="#book-${esc(nb.sid)}" data-open="${esc(nb.sid)}"><canvas width="240" height="340" aria-hidden="true"></canvas><b>${esc(sc.s.title)}</b><span class="small mute">${esc(sc.b.subj)}・${nb.pages.length} 頁・${n} 筆</span></a><button class="sm" data-del="${esc(nb.sid)}" aria-label="刪除「${esc(sc.s.title)}」的手寫筆記">刪除</button>`;box.appendChild(d);wThumb(d.querySelector('canvas'),nb)}
+ box.onclick=async e=>{const a=e.target.closest('[data-open]');if(a){WI.want=true;return}const b=e.target.closest('[data-del]');if(b){if(await wConfirm('刪除這一節的全部手寫筆記？刪掉就找不回來（除非有備份）。','刪除')){const sid=b.dataset.del;const nb=await wGet(sid);if(nb)nb.pages.forEach(p=>p.img&&wImgDel(p.img));await wDelBook(sid);V['w-ink']()}}}};
+VT['w-ink']='手寫筆記本';NAVG['w-ink']='me';
+MODINIT.push(()=>{try{if(!SEG.me.some(x=>x[0]==='w-ink'))SEG.me.push(['w-ink','手寫筆記本']);const sub=document.querySelector('#sidenav .sn-item[data-nav="me"]');const box=sub&&sub.parentNode.querySelector('.sn-sub');if(box&&!box.querySelector('[data-v="w-ink"]'))box.insertAdjacentHTML('beforeend','<a href="#w-ink" data-v="w-ink">手寫筆記本</a>')}catch(e){console.error('w_ink nav',e)}});
+window.__wink={WI,wGet,get SEC(){return SEC},get S(){return S}};
+
 /* ==== tools/mods\y1_home.js ==== */
 /* y1_ 首頁整理：把「今天要處理的事」（倒數與進度、今天的待辦、補簽、週報、考前一週、考後心情、弱點練習）收進同一張「今天」卡；
    每日一題以外的卡片（小樹/家園、今天的一句、形音義小測驗、其他 mod 卡）收進「更多」，展開狀態存 S.settings.y1more。
@@ -8671,7 +9020,7 @@ function y2Sync(x){if(!x.isConnected)return;let n=0;
  try{y2Org(el,q);requestAnimationFrame(()=>{try{y2Org(el,q)}catch(e){}})}catch(e){console.error('y2',e)}return r}}
 
 /* ---------- B 課本工具列 ---------- */
-const Y2_KEEP=new Set(['b-toc','b-rc','d-tts','bpos']);
+const Y2_KEEP=new Set(['b-toc','b-rc','d-tts','bpos','w-btn']);
 function y2Bar(){const bar=document.querySelector('.bk-bar');if(!bar)return;
  let m=bar.querySelector('.y2-more');
  if(!m){m=document.createElement('div');m.className='y2-more';
