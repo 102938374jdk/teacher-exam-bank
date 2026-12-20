@@ -2,7 +2,7 @@
    - 網頁、data.js、fonts.css、manifest：網路優先（每次都向伺服器確認），離線才用快取 → 有新版一定拿到新版，不會卡在舊版。
    - 字型檔、vendor、題目附圖、圖示：先用快取，背景再更新。
    - status.json（維修公告／新版本輪詢）、其他網域（Firebase、Google）、非 GET 請求：完全不經過這裡。 */
-const VER='02ddd52848';
+const VER='1fb1abc479';
 const C_MAIN='texam-main-'+VER,C_ASSET='texam-asset-'+VER;
 const PRE=['./','data.js','fonts/fonts.css','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();
