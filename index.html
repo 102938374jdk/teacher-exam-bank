@@ -1858,6 +1858,56 @@ html:root[data-skin="retro"] .vchip.on{background:var(--ink)!important;color:var
 /* SKINS=[{"id":"cyber","name":"賽博龐克","sw":["#05060a","#00e5ff","#ff2a6d"]},{"id":"pixel","name":"像素風","sw":["#3b3fa0","#ffd400","#d4e6b5"]},{"id":"sweet","name":"可愛甜美","sw":["#ffd3e2","#fffaf4","#b6e8d4"]},{"id":"forest","name":"森林手帳","sw":["#35573d","#ebe1cb","#d9b44a"]},{"id":"night","name":"深夜護眼","sw":["#17130f","#e0a458","#e9dcc6"]},{"id":"retro","name":"復古報紙","sw":["#f2ecdc","#16130f","#b3261e"]},{"id":"glass","name":"玻璃透感","sw":["#ffc2dc","#b7c9ff","#5b3fd6"]},{"id":"lofi","name":"咖啡廳夜讀","sw":["#1b1025","#ff8fa3","#ffb36b"]},{"id":"zen","name":"和風","sw":["#f3eee2","#1d1b18","#c4361b"]},{"id":"minimal","name":"極簡專注","sw":["#ffffff","#111111","#0b57d0"]}] */
 
 
+/* ==== tools/mods\a0_grade.css ==== */
+/* a0_ 申論 25 分評分表 */
+.swg{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:14px 16px}
+.swg-h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:6px}.swg-h h3{margin:0}
+.swg-sec{border:0;border-top:1px dashed var(--line);margin:10px 0 0;padding:10px 0 0}
+.swg-sec legend{font-weight:700;padding:0;font-size:16px}.swg-sec legend b{color:var(--c);font-size:18px}
+.swg-pt{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.swg-w{font-size:12px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.swg-t{line-height:1.5}
+.swg-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.swg-seg button{border:0;border-radius:0;min-height:34px;padding:4px 10px;font-size:14px;background:none;box-shadow:none;color:var(--ink)}
+.swg-seg button+button{border-left:1px solid var(--line)}
+.swg-seg button.on{background:var(--c);color:#fff}
+@media(max-width:620px){.swg-pt{grid-template-columns:auto 1fr}.swg-pt .swg-seg{grid-column:1/-1;justify-self:start}}
+.swg-keys{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0}.swg-keys label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.swg-keys input{width:18px;height:18px;min-height:0}
+.swg-cnt{display:grid;grid-template-columns:minmax(0,max-content) auto auto auto;justify-content:start;align-items:center;gap:6px 8px;margin-top:6px;font-size:14px}.swg-cnt b{min-width:1.5em;text-align:center}
+.swg-cnt button{min-height:30px;min-width:30px;padding:0 8px}
+.swg-exh{background:color-mix(in srgb,var(--hl) 22%,transparent);border-radius:8px;padding:6px 10px}
+.swg-break{margin-top:14px;border:2px solid var(--gc,var(--c));border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--gc,var(--c)) 5%,var(--paper))}
+.swg-break.g-a{--gc:#2f8a5b}.swg-break.g-b{--gc:#2a7a6e}.swg-break.g-c{--gc:#c48a1c}.swg-break.g-d{--gc:#c4553f}
+.swg-bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:8px}
+.swg-tot{font:700 30px/1 var(--font-num,"LXGW WenKai TC"),sans-serif;color:var(--gc)}.swg-tot small{font-size:15px;color:var(--mute)}
+.swg-lv{background:var(--gc);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}
+.swg-conv{font-size:14px}
+.swg-t{width:100%}table.swg-t{border-collapse:collapse;font-size:14px}
+table.swg-t th,table.swg-t td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.swg-t thead th{font-size:12px;color:var(--mute);font-weight:500}
+table.swg-t th[scope=row]{white-space:nowrap}.swg-n{white-space:nowrap;text-align:right!important}
+.swg-sum td,.swg-sum th{font-weight:700;border-bottom:0!important}
+.swg-why{color:var(--mute);font-size:13px;margin-top:4px}
+.swg-act{margin-top:12px;align-items:center}
+.swg-aiout{white-space:pre-wrap;margin-top:6px}
+.swg-why,.swg-t td{overflow-wrap:anywhere}
+.n3-ai>summary{cursor:pointer;color:var(--mute)}
+/* 手機：明細表改成一項一塊，不用左右滑 */
+@media(max-width:620px){table.swg-t,.swg-t tbody{display:block}table.swg-t thead{display:none}
+ table.swg-t tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line)}table.swg-t tr:last-child{border-bottom:0}
+ table.swg-t th,table.swg-t td{border:0!important;padding:0}table.swg-t td:nth-child(2){grid-column:1/-1;grid-row:2}}
+
+/* ==== tools/mods\a1_byo.css ==== */
+/* a1_ 帶去自己的 AI 評分 */
+.byo-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:12px;padding:8px 10px;border:1px dashed var(--line);border-radius:12px;font-size:14px}
+.byo-l{font-weight:700;margin-right:4px}
+.byo-b{min-height:32px;padding:2px 12px}
+.byo-pv,.byo-paste{flex:1 0 100%}.byo-pv summary{cursor:pointer;color:var(--mute)}
+.byo-pv textarea,.byo-paste textarea{width:100%;margin-top:6px;font-size:13px;min-height:90px}
+.byo-paste>summary{display:inline-flex;cursor:pointer;list-style:none}
+.byo-paste .row{margin-top:6px;align-items:center}
+
 /* ==== tools/mods\a_qext.css ==== */
 .a_rp{margin:6px 2px 0;text-align:right}
 .a_rp a{font-size:12px;color:var(--mute);text-decoration:underline dotted;text-underline-offset:3px}
@@ -2288,7 +2338,7 @@ body.focus .nightnote,body.focus .h4-sky{display:none}
 .kb-mic{flex:none}
 /* 知識家園小卡 */
 [data-kf]{cursor:pointer;outline:none}[data-kf]:focus-visible{outline:2px solid var(--c)}
-.kb-pop{position:absolute;z-index:20;width:min(280px,86%);padding:12px 14px;border-radius:14px;background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 30px -10px rgba(0,0,0,.35);line-height:1.65}
+.kb-pop{position:absolute;z-index:35;box-sizing:border-box;width:min(280px,calc(100vw - 16px));padding:12px 14px;border-radius:14px;background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 30px -10px rgba(0,0,0,.35);line-height:1.65}
 .kb-pop p{margin:6px 0 10px}.kb-pop .kb-tag{background:#b07a3a}
 .kb-x{position:absolute;top:4px;right:6px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--mute);padding:2px 6px;min-height:0}
 @media (prefers-reduced-motion:reduce){.kw-a,.kw-b,.kb-zbar i,.kb-zme{transition:none}.kb-ln.in,.kb-water.pour .kw-arc{animation:none}}
@@ -3742,7 +3792,7 @@ V.privacy=()=>legalPage('隱私權政策',`
 <p>這些都是必要的功能性儲存，沒有分析或廣告用途，所以本站不另外跳出 Cookie 同意視窗。你可以在瀏覽器設定中清除本站資料；在公用電腦上使用時，請記得登出並清除瀏覽資料。</p>
 <h2>八、資料安全</h2><ul><li>密碼由 Google Firebase Authentication 直接處理與加密保存，本站與維護者看不到、也不儲存你的密碼。</li><li>所有傳輸都經過 HTTPS 加密。</li><li>「匯入題目」選擇的檔案只在你的瀏覽器裡讀取，不會上傳到任何伺服器；匯入後的題目和其他紀錄一樣加密保存。</li><li><b>端對端加密</b>：你的作答紀錄、筆記、畫線與設定，在離開你的裝置前就用 AES-256 加密；解密金鑰只能用你的登入密碼、你設定的資料密碼（Google 登入者）或你的備援碼打開，本站伺服器上只有加密後的內容。好友與讀書會需要看到的暱稱、進度摘要與上線狀態，以及聊天訊息、公開分享的筆記、知識家園與訪客留言、好友出題與對戰、問題回報（含聯絡方式）都<b>不是端對端加密</b>，網站維護者（或取得資料庫的人）可以讀到，請不要在這些地方寫敏感內容。</li><li>請妥善保存備援碼：忘記密碼又遺失備援碼時，任何人（包括維護者）都無法還原你的加密資料。</li><li>資料庫設有存取規則：個人資料只有你本人能讀寫；好友與讀書會成員只能讀到上表所列的摘要資料。</li><li>讀書會邀請碼等於入場券，請只分享給你信任的人；房主可以把成員移出並封鎖。</li></ul>
 <h2>九、未成年人</h2><p>本站是為成年的師資生、實習教師與準教師設計，並非針對兒童。未成年人使用登入功能前，應取得法定代理人同意。</p>
-<h2>十、claude.ai 版本</h2><p>本站另有一個只在 claude.ai 上提供給維護者本人使用的版本，該版本的資料存放在 Anthropic 提供的空間，並有 AI 講解功能；公開的 GitHub 版本沒有 AI 功能，不會把你的資料傳給 AI 服務。</p>
+<h2>十、claude.ai 版本</h2><p>本站另有一個只在 claude.ai 上提供給維護者本人使用的版本，該版本的資料存放在 Anthropic 提供的空間，並有 AI 講解功能；公開的 GitHub 版本沒有內建 AI，不會自動把你的資料傳給 AI 服務。只有你自己按下「帶去自己的 AI」的按鈕時，才會把該題與你的作答複製到剪貼簿，並開啟你選的 ChatGPT、Claude 或 Gemini（內容可能一併帶在開啟的網址裡）；之後的處理適用該服務的條款與隱私權政策。</p>
 <h2>十一、政策修訂</h2><p>本政策修改時會在本頁公告並更新日期。若修改涉及蒐集範圍擴大或用途改變，會在網站上明顯提示。</p>`);
 V.terms=()=>legalPage('服務條款',`
 <p>使用「教檢・教甄題庫」（下稱本站）即表示你同意本條款。若不同意，請停止使用。</p>
@@ -4190,7 +4240,7 @@ function passResult(a){if(!a.bys)return '';const sc={};let any=0;
  return `<p class="ps-1 small">${any===1?`${esc(s)} ${v} 分：${v>=60?'達平均線':v>=50?'未滿 60，要靠其他科拉平均':'未滿 50，四科只能有一科這樣'}。`:'四科都寫完才能判定及格。'}<a href="#stats">看及格預估</a></p>`}
 
 /* ---------- 維修公告・新版本提示（讀網站根目錄的 status.json） ---------- */
-const BUILD='ee5cbfc97f';
+const BUILD='3d4980cd9a';
 const freshReload=v=>{try{const u=new URL(location.href);u.searchParams.set('v',v||Date.now());location.replace(u.toString())}catch(e){location.reload()}};
 function maintInit(){if(!/^https?:/.test(location.protocol)||BUILD.startsWith('__'))return;
  let st=null,tk=null,timer=null,shown='';
@@ -4591,7 +4641,7 @@ V.book=sid=>{
    ${bms.length?box('我的書籤',bms.map(id=>`<a class="srow" href="#book-${id}"><span>▼ ${esc(SEC.get(id).s.title)}</span></a>`).join('')):''}
   </div>
 
-  <details class="card mmcard" style="margin-top:20px"><summary style="cursor:pointer;font-weight:700;font-size:18px">打開心智圖</summary>${mindmap(bk)}</details>
+  <details class="card mmcard" style="margin-top:20px"><summary style="cursor:pointer;font-weight:700;font-size:18px">打開整科心智圖</summary>${mindmap(bk)}</details>
   </div></main>`;bookCommon();return false}
  const {s,c}=SEC.get(sid);const gi=SORD.indexOf(sid);const pv=SORD[gi-1],nx=SORD[gi+1];const b=BN(sid);const qs=secQs(sid).sort((x,y)=>(y.year||0)-(x.year||0));const a=secAcc(sid);
  const mine=Object.entries(S.prog).filter(([id,p])=>(p.cx||[]).includes(sid)&&QM.has(id)).map(([id])=>QM.get(id));
@@ -4799,8 +4849,7 @@ function review(el,q,mine,o={}){
  if(q.type==='mc'){const ok=isOk(q,mine);h+=`<div class="exp"><b>${mine==null?'未作答':ok===null?'無官方答案':ok?'答對了':'答錯了'}</b>  ${q.ans==null?'':'正解 '+ansT(q)}${mine!=null&&ok===false?'，你選 '+L[mine]:''}${q.src==='past'?'  <span class="mute small">'+esc(pname(q))+' 第 '+esc(q.no)+' 題'+(q.source&&/^https:/.test(q.source)?'・<a href="'+esc(q.source)+'" target="_blank" rel="noopener">官方來源</a>':'')+(q.exam==='教甄'&&(q.year===113||q.year===114)?'・答案為初試公告版':'')+'</span>':''}\n${q.exp?'<span class="small mute">解析（本站自編，AI 協助撰寫）</span>\n'+esc(q.exp):'<span class="mute">這題的解析還在整理中，可以先按「AI 再講一次」。</span>'}${q.doubt?'\n<span class="mute small">備註（非官方）：'+esc(q.doubt)+'</span>':''}</div>`}
  else{h+=`${o.showMine&&mine?`<div class="small mute" style="margin-top:12px">你的作答</div><div class="exp" style="border-color:var(--blue)">${esc(mine)}</div>`:''}
  <div class="small mute" style="margin-top:12px">參考答案${q.src==='past'?'（非官方，供參考）':''}</div><div class="exp">${q.ref?esc(q.ref):'<span class="mute">參考答案整理中，可以先按「AI 示範高分寫法」。</span>'}</div>
- <div class="pts" style="margin-top:10px"><div class="small mute">評分要點（勾你有寫到的）</div>${(q.points||[]).map((t,i)=>`<label><input type="checkbox" data-pt="${i}" ${(p.pts||[]).includes(i)?'checked':''}><span>${esc(t)}</span></label>`).join('')}<div class="small" data-ptsum></div></div>
- <div class="row ai" style="margin-top:8px"><button class="sm" data-grade>AI 批改我的答案</button></div>`}
+ <div class="swg-host"></div>`}
  h+=`<div class="cxw"></div><div class="row" style="margin-top:12px"><button class="sm star ${p.star?'on':''}" data-star>${p.star?'★ 已收藏':'☆ 收藏'}</button>
  <button class="sm" data-note>${p.note?'編輯筆記':'寫筆記'}</button>
  <button class="sm ai" data-ex>${q.type==='mc'?'AI 再講一次':'AI 示範高分寫法'}</button><button class="sm ai" data-sim>出一題類似的</button><button class="sm" data-report="${esc(q.id)}" data-rtype="q">回報這題有問題</button></div>
@@ -4812,11 +4861,7 @@ function review(el,q,mine,o={}){
  const nt=el.querySelector('.note');el.querySelector('[data-note]').onclick=()=>{nt.hidden=false;nt.querySelector('textarea').focus()};
  nt.querySelector('[data-nclose]').onclick=()=>{nt.hidden=true;el.querySelector('[data-note]').focus()};
  nt.querySelector('textarea').oninput=e=>{p.note=e.target.value;save('prog')};
- const ptsum=el.querySelector('[data-ptsum]');
- if(ptsum){const upd=()=>{const c=[...el.querySelectorAll('[data-pt]')].filter(x=>x.checked).map(x=>+x.dataset.pt);p.pts=c;ptsum.textContent='自評：寫到 '+c.length+'/'+(q.points||[]).length+' 個要點';save('prog')};
-  el.querySelectorAll('[data-pt]').forEach(x=>x.onchange=upd);ptsum.textContent='自評：寫到 '+(p.pts||[]).length+'/'+(q.points||[]).length+' 個要點';
-  el.querySelector('[data-grade]').onclick=()=>{const m=typeof mine==='string'?mine.trim():'';if(!m){out.textContent='先寫下你的答案，AI 才能批改。';return}
-   aiRun(out,`你是台灣教師檢定與教師甄試的閱卷委員。請批改下面這題申論題的作答。\n題目：${q.q}\n參考答案：${q.ref}\n評分要點：${(q.points||[]).join('；')}\n考生作答：${m}\n\n請用繁體中文、台灣用語回覆，不要用 Markdown 符號（不要 # 或 **），用短段落和「・」條列：\n1. 給一個分數（滿分 10 分）\n2. 有寫到的要點\n3. 缺漏或不精確的地方\n4. 具體修改建議（可以給一兩句示範句）`)}}
+ const swg=el.querySelector('.swg-host');if(swg)swGrade(swg,q,typeof mine==='string'?mine:'',o);
  el.querySelector('[data-ex]').onclick=()=>aiRun(out,q.type==='mc'?
   `你是台灣教檢／教甄的補習班名師。請用繁體中文、台灣用語，針對下面這題再講解一次，幫考生真正弄懂。不要用 Markdown 符號，用短段落與「・」條列，400 字內。\n內容：1. 這題在考什麼觀念 2. 為什麼正解是 ${ansT(q)} 3. 其他選項的陷阱 4. 一個好記的口訣或比較表 5. 延伸可能怎麼考。\n題目：${q.q}\n${q.opts.map((t,i)=>L[i]+'. '+t).join('\n')}\n正解：${ansT(q)}\n原解析：${q.exp||'（無）'}${typeof mine==='number'&&isOk(q,mine)===false?'\n考生選了 '+L[mine]+'，請特別說明這個選項錯在哪。':''}`:
   `你是台灣教檢／教甄的申論題名師。請用繁體中文寫一份這題的高分示範答案（約 400 字，有架構：前言、分點論述、結語），並在最後用「・」列出三個得分關鍵。不要用 Markdown 符號。\n題目：${q.q}\n評分要點：${(q.points||[]).join('；')}`);
@@ -4895,7 +4940,7 @@ function drawQ(){const q=QM.get(E.qids[E.cur]);const n=E.qids.length;const a=E.a
  qc.innerHTML=`<div class="row" style="justify-content:space-between"><b>第 ${E.cur+1} / ${n} 題</b><span><span class="tag">${esc(q.subj)}</span><span class="small mute">${q.src==='past'?esc(pname(q))+' 第 '+esc(q.no)+' 題':esc(q.topic||'')}</span></span></div>${figHTML(q)}
  <p class="qt">${esc(q.q)}</p>
  ${q.type==='mc'?`<ol class="opts">${q.opts.map((t,i)=>`<li><button class="opt ${a===i?'sel':''} ${shown&&isR(q,i)?'right':''} ${shown&&a===i&&ok===false?'wrong':''}" data-i="${i}" aria-pressed="${a===i}"><i>${L[i]}</i><span>${esc(t)}</span></button></li>`).join('')}</ol>`:
- `<div class="small mute">問答題：寫完交卷後可看參考答案、自評與 AI 批改</div><textarea id="ta" placeholder="開始作答…">${esc(a||'')}</textarea>`}
+ `<div class="small mute">問答題：寫完交卷後可看參考答案，並用 25 分評分表評分</div><textarea id="ta" placeholder="開始作答…">${esc(a||'')}</textarea>`}
  <div class="res"></div>
  <div class="row" style="margin-top:16px;justify-content:space-between"><button id="fl" class="sm ${E.flag[E.cur]?'star on':''}">${E.flag[E.cur]?'已標記不確定':'標記不確定'}</button>
  <div class="row"><button id="pv" ${E.cur?'':'disabled'}>上一題</button><button class="pri" id="nx">${E.cur<n-1?'下一題':'看總覽'}</button></div></div>`;
@@ -4991,10 +5036,186 @@ V.stats=()=>{const at=S.atts.slice().reverse();const last=S.atts.filter(a=>a.m).
  <div class="grid2 wkps" style="margin-bottom:20px">${passStats()}${weakCard()}</div>
  <div style="margin-bottom:20px">${calCard()}</div>
  <div class="grid2"><div class="card"><h2>最近 ${last.length} 回選擇題得分</h2>${last.length?`<div class="spark" role="img" aria-label="最近 ${last.length} 回得分：${last.map(a=>Math.round(a.c/a.m*100)).join('、')} 分">${last.map(a=>{const r=Math.round(a.c/a.m*100);return `<span class="${r<60?'lo':''}" style="height:${Math.max(3,r)}%" title="${esc(a.day)} ${r}分"></span>`}).join('')}</div><p class="small mute">紅色＝低於 60 分</p>`:'<p class="mute">還沒有紀錄</p>'}
- <h2 style="margin-top:24px">歷次作答</h2><div class="scroll"><table><thead><tr><th>日期</th><th>範圍</th><th>得分</th><th>用時</th></tr></thead><tbody>${at.map(a=>`<tr><td>${esc(a.day)}</td><td><a href="#result-${esc(a.id)}">${esc(a.label)}</a></td><td>${a.m?Math.round(a.c/a.m*100)+'分':'問答'}</td><td>${fmt(a.dur)}</td></tr>`).join('')||'<tr><td colspan="4" class="mute">還沒有紀錄</td></tr>'}</tbody></table></div></div>
- <div class="card"><h2>教檢歷屆</h2><div class="bars">${subjBars('past','教檢')}</div><h2 style="margin-top:20px">教甄歷屆</h2><div class="bars">${subjBars('past','教甄')}</div><h2 style="margin-top:20px">自編模擬題</h2><div class="bars">${subjBars('self','教檢')}${subjBars('self','教甄')}</div></div></div></div></main>`};
+ <h2 style="margin-top:24px">歷次作答</h2><div class="scroll"><table><thead><tr><th>日期</th><th>範圍</th><th>得分</th><th>用時</th></tr></thead><tbody>${at.map(a=>`<tr><td>${esc(a.day)}</td><td><a href="#result-${esc(a.id)}">${esc(a.label)}</a></td><td>${swAttScore(a)}</td><td>${fmt(a.dur)}</td></tr>`).join('')||'<tr><td colspan="4" class="mute">還沒有紀錄</td></tr>'}</tbody></table></div></div>
+ <div class="card"><h2>教檢歷屆</h2><div class="bars">${subjBars('past','教檢')}</div><h2 style="margin-top:20px">教甄歷屆</h2><div class="bars">${subjBars('past','教甄')}</div><h2 style="margin-top:20px">自編模擬題</h2><div class="bars">${subjBars('self','教檢')}${subjBars('self','教甄')}</div>${swEssayStats()}</div></div></div></main>`};
 
 const MODINIT=[];
+
+/* ==== tools/mods\a0_grade.js ==== */
+/* a0_ 申論題 25 分評分表（從社工網移植）：自評＋AI 同一張表、逐項顯示怎麼算
+   一般申論：要點 15（每點 w；一半 w÷2）＋理論法規名詞 4（每個 1，最多 4；用錯每個扣 1，不低於 0）＋架構 3＋教學現場舉例 3（3／1.5／0）。
+   國語文（作文、閱讀簡答）：只有要點，25 分平均分給各要點（swOnly）。
+   分級：20 以上優、15～19.5 及格、10～14.5 待加強、未滿 10 建議重讀。這是本站的練習量尺，不是官方配分；題目有 pts 欄位時才換算。
+   關鍵詞：題目沒有 keys，改用「課本關鍵詞出現在參考答案或要點裡的」（swKeys）。
+   紀錄：S.prog[id].g（最近一次）；在成績頁時同時存 a.grade[id]。舊的「勾要點」自評（p.pts、a.self）保留不刪，第一次開評分表時帶入。 */
+const swOnly=q=>q.subj==='國語文能力測驗';
+const swMax=q=>swOnly(q)?25:15;
+/* 兩字詞多半太泛（分析、能力、連結…），只收這些真正的概念與人名；三字以上則排除泛用詞 */
+const SW_K2=new Set('鷹架 信度 效度 同化 調適 基模 歸因 增強 消弱 懲罰 遷移 霸凌 同理 規準 性向 常模 面質 早閉 迷失 未定 總綱 規訓 解構 內化 楷模 杜威 韋伯 盧梭 溫納 舒伯 洛克 沙特 布伯 傅科 米德 金納 康德 庫寧'.split(' '));
+const SW_KNO=new Set('教科書 開放式 可觀察 具體化 穩定性 準備度 選擇題 結構式 分析式 引導式 研究型 平均數 學習目標 教師角色 教學活動 教學設計 學習經驗 學生特質 同儕關係 同儕互動 親子關係 教育目的 教育目標 學習策略 課程計畫 課程發展 專業成長 專業發展 座位安排 學校文化 學校願景 角色衝突 邏輯推理 負面情緒 挫折容忍力 教育政策 特殊教育 在地文化'.split(' '));
+const SW_KC=new Map();let SW_KW=null;
+function swKeys(q){if(swOnly(q))return [];if(q.keys)return q.keys;if(SW_KC.has(q.id))return SW_KC.get(q.id);
+ if(!SW_KW)SW_KW=[...new Set(BOOK.filter(b=>b.subj!=='國語文能力測驗').flatMap(b=>b.chapters.flatMap(c=>c.sections.flatMap(s=>s.keys||[]))).map(k=>String(k).trim()).filter(k=>k.length>2?!SW_KNO.has(k):SW_K2.has(k)))].sort((a,b)=>b.length-a.length);
+ const t=String(q.ref||'')+(q.points||[]).map(x=>x&&x.t||x).join('\n');const out=[];for(const k of SW_KW)if(t.includes(k)&&!out.some(o=>o.includes(k)))out.push(k);
+ const r=out.sort((a,b)=>t.indexOf(a)-t.indexOf(b)).slice(0,10);SW_KC.set(q.id,r);return r}
+const SWG_LV=[['f','完整'],['h','一半'],['n','沒寫']];
+const SWG_EX=[['f','具體貼題',3],['h','有但空泛',1.5],['n','沒有',0]];
+const swNum=x=>{const r=Math.round(x*100)/100;return String(r)};
+const swHalf=x=>Math.round(x*2)/2;
+/* 給分點：新格式 {t,w}；舊格式字串或缺漏時平均分配 15 分；完全沒有時用一個「整體」點 */
+function swPts(q){let a=(q.points||[]).map(x=>typeof x==='string'?{t:x,w:null}:{t:String(x&&x.t||''),w:x&&+x.w||null}).filter(x=>x.t);
+ if(!a.length)return [{t:'整體內容：對照參考答案，你寫到的重點有多完整',w:swMax(q),gen:1}];
+ const known=a.filter(x=>x.w).reduce((s,x)=>s+x.w,0),un=a.filter(x=>!x.w);
+ if(un.length){const each=Math.max(0,swMax(q)-known)/un.length;un.forEach(x=>x.w=each)}
+ return a}
+const swGradeOf=t=>t>=20?['優','g-a']:t>=15?['及格','g-b']:t>=10?['待加強','g-c']:['建議重讀對應章節','g-d'];
+function swBlank(q,old){return {p:swPts(q).map((_,i)=>(old||[]).includes(i)?'f':'n'),k:swKeys(q).map(()=>0),kn:swKeys(q),ko:0,kw:0,st:[0,0,0],ex:'n',src:'self'}}
+/* 計算：回傳每項得分與計算過程文字 */
+function swCalc(q,g){const pts=swPts(q);
+ const full=[],half=[];let A=0;pts.forEach((p,i)=>{const lv=g.p[i]||'n';if(lv==='f'){full.push(p.w);A+=p.w}else if(lv==='h'){half.push(p.w);A+=p.w/2}});
+ const fT=full.length?`命中 ${full.length} 點（${full.map(swNum).join('+')}）`:'',hT=half.length?`一半 ${half.length} 點（${half.map(w=>swNum(w)+'÷2='+swNum(w/2)).join('、')}）`:'';
+ const aTxt=(fT||hT)?[fT,hT].filter(Boolean).join('＋')+`＝${swNum(A)}`:'沒有命中任何給分點＝0';
+ const kc=(g.k||[]).filter(Boolean).length+(g.ko||0),kw=g.kw||0,kCap=Math.min(4,kc),B=Math.max(0,kCap-kw);
+ const bTxt=`正確使用 ${kc} 個${kc>4?'（上限 4）':''}${kw?`－用錯 ${kw} 個`:''}＝${B}${kCap-kw<0?'（最低 0）':''}`;
+ const SN=['前言','分點小標','結論'];const C=(g.st||[]).filter(Boolean).length;
+ const cTxt=SN.map((n,i)=>n+' '+((g.st||[])[i]?1:0)).join('＋')+'＝'+C;
+ const ex=SWG_EX.find(x=>x[0]===g.ex)||SWG_EX[2];const D=ex[2];const dTxt=ex[1]+'＝'+swNum(D);
+ if(swOnly(q))return {A,B:0,C:0,D:0,tot:A,aTxt,pts};
+ const tot=A+B+C+D;
+ return {A,B,C,D,tot,aTxt,bTxt,cTxt,dTxt,pts}}
+/* 明細表（自評與 AI 共用） */
+function swBreak(q,g){const c=swCalc(q,g);const [gn,gc]=swGradeOf(c.tot);const why=g.why||{};const ai=g.src==='ai'||g.src==='ai-paste';
+ const row=(n,txt,got,max,w)=>`<tr><th scope="row">${n}</th><td>${esc(txt)}${ai&&w?`<div class="swg-why">${esc(w)}</div>`:''}</td><td class="swg-n">得 <b>${swNum(got)}</b>／滿 ${max}</td></tr>`;
+ const pts=q.pts&&+q.pts!==25?+q.pts:null;const conv=pts?swHalf(c.tot*pts/25):null;
+ return `<div class="swg-break ${gc}"><div class="swg-bh"><b>${g.src==='ai-paste'?'AI 依評分表給分（貼回）':ai?'AI 依評分表給分':'自評結果'}</b><span class="swg-tot">${swNum(c.tot)}<small>／25</small></span><span class="swg-lv">${gn}</span>${pts?`<span class="swg-conv">換算原卷 ${pts} 分：<b>${swNum(conv)}</b>／${pts}</span>`:''}</div>
+ <div class="scroll"><table class="swg-t"><thead><tr><th>項目</th><th>怎麼算的</th><th>分數</th></tr></thead><tbody>
+ ${row('要點',c.aTxt,c.A,swMax(q),why.p)}${swOnly(q)?'':row('理論、法規與名詞',c.bTxt,c.B,4,why.k)+row('架構',c.cTxt,c.C,3,why.st)+row('教學現場舉例',c.dTxt,c.D,3,why.ex)}
+ <tr class="swg-sum"><th scope="row">總分</th><td>${swOnly(q)?'要點':[c.A,c.B,c.C,c.D].map(swNum).join('＋')}＝${swNum(c.tot)}　→ ${gn}${pts?`<br>換算原卷：${swNum(c.tot)}×${pts}÷25＝${swNum(Math.round(c.tot*pts/25*100)/100)}，四捨五入到 0.5 ＝ ${swNum(conv)}`:''}</td><td class="swg-n"><b>${swNum(c.tot)}</b>／25</td></tr></tbody></table></div>
+ ${ai&&why.all?`<p class="small swg-why">${esc(why.all)}</p>`:''}<p class="small mute">分級：20 以上優；15～19.5 及格；10～14.5 待加強；未滿 10 建議重讀對應章節。25 分是本站的練習量尺，不是官方配分。${g.t?'　評分時間 '+new Date(g.t).toLocaleString('zh-TW',{hour12:false}):''}</p></div>`}
+/* 存檔：最近一次存在 S.prog[id].g；成績頁時另存進該次作答紀錄 a.grade[id]。未滿 15 分收進錯題本，及格就移出 */
+function swSave(q,g){const p=P(q.id);g.t=Date.now();g.tot=swCalc(q,g).tot;p.g=JSON.parse(JSON.stringify(g));
+ p.last=Date.now();if(g.tot<15){if(!p.gw){p.w=(p.w||0)+1;p.gw=1}p.st=0;srs(p,false)}else{p.gw=0;if(p.w){p.st=2;srs(p,true)}}
+ const m=/^#result-(.+)$/.exec(location.hash),a=m&&S.atts.find(z=>z.id===m[1]);
+ if(a&&a.qids.includes(q.id)){(a.grade=a.grade||{})[q.id]=p.g;save('prog','att:'+a.id);swResSum(a)}else save('prog')}
+const gsAny=a=>!!a.grade&&Object.keys(a.grade).length>0;
+function swResSum(a){const es=a.qids.filter(x=>{const q=QM.get(x);return q&&q.type!=='mc'});if(!es.length)return;
+ const d=$$('.hero .stats3>div')[2];if(!d)return;if(!gsAny(a)&&a.self)return;let el=d.querySelector('.sw-rs');if(!el){el=document.createElement('div');el.className='small sw-rs';d.appendChild(el)}
+ const gs=es.map(x=>a.grade&&a.grade[x]).filter(Boolean);
+ el.textContent=gs.length?'申論自評 '+swNum(gs.reduce((s,g)=>s+g.tot,0))+'／'+gs.length*25+(gs.length<es.length?'（還有 '+(es.length-gs.length)+' 題沒評）':''):'申論還沒評分'}
+const _swSr=showResult;showResult=function(id){const r=_swSr.apply(this,arguments);try{const a=S.atts.find(x=>x.id===id);if(a)swResSum(a)}catch(e){console.error('a0',e)}return r};
+function swAttScore(a){const g=a.grade?Object.values(a.grade):[];const es=a.n-(a.m||0);
+ const mc=a.m?Math.round(a.c/a.m*100)+'分':'';const e=g.length?'申論 '+swNum(g.reduce((s,x)=>s+x.tot,0))+'/'+g.length*25:es>0?'申論未評':'';
+ return esc([mc,e].filter(Boolean).join('・')||'—')}
+function swEssayStats(){const L=Object.entries(S.prog).filter(([id,p])=>p.g&&QM.has(id));
+ if(!L.length)return `<h2 style="margin-top:20px">申論自評</h2><p class="mute small">還沒有評分過的申論題。寫完申論題後，在參考答案下方用 25 分評分表自評，分數會記在這裡。</p>`;
+ const avg=L.reduce((s,[,p])=>s+p.g.tot,0)/L.length;const cnt=[0,0,0,0];L.forEach(([,p])=>{const t=p.g.tot;cnt[t>=20?0:t>=15?1:t>=10?2:3]++});
+ const by={};L.forEach(([id,p])=>{const q=QM.get(id);const b=q.subj;(by[b]=by[b]||[]).push(p.g.tot)});
+ return `<h2 style="margin-top:20px">申論自評（25 分制）</h2><p class="small">評過 <b>${L.length}</b> 題・平均 <b>${swNum(swHalf(avg))}</b>／25・優 ${cnt[0]}・及格 ${cnt[1]}・待加強 ${cnt[2]}・建議重讀 ${cnt[3]}</p>
+ <div class="bars">${Object.entries(by).map(([b,a])=>{const v=a.reduce((x,y)=>x+y,0)/a.length;return `<div style="--c:${col(b)}"><div class="l"><span>${esc(b.replace(/（.*?）/,''))}</span><span>${swNum(swHalf(v))}/25 <span class="mute">・${a.length} 題</span></span></div><div class="bar ${v<15?'r':''}"><span style="width:${Math.round(v/25*100)}%"></span></div></div>`}).join('')}</div>`}
+/* 評分元件 */
+function swGrade(box,q,mine,o){const p=P(q.id);const m=/^#result-(.+)$/.exec(location.hash),att=m&&S.atts.find(z=>z.id===m[1]);
+ let saved=(att&&att.grade&&att.grade[q.id])||p.g;const pts=swPts(q),keys=swKeys(q);
+ let g=saved&&saved.p&&saved.p.length===pts.length?JSON.parse(JSON.stringify(saved)):swBlank(q,p.pts);
+ {const on=new Set((g.kn||[]).filter((_,i)=>(g.k||[])[i]));g.k=keys.map(k=>on.has(k)?1:0);g.kn=keys}
+ const aiOn=typeof AI!=='undefined'&&AI&&!AI.local;
+ const draw=()=>{const c=swCalc(q,g);
+  box.innerHTML=`<div class="swg">
+  <div class="swg-h"><h3>25 分評分表</h3><span class="small mute">對照參考答案，逐項勾你寫到的；系統即時算分並列出計算過程。${q.pts&&+q.pts!==25?'原卷配分 '+q.pts+' 分，會另外換算。':''}</span></div>
+  <fieldset class="swg-sec"><legend>${swOnly(q)?'要點':'一、要點'} <b>${swNum(c.A)}</b>／${swMax(q)}</legend><p class="small mute">每個給分點：完整＝該點分數；只寫到一半＝該點÷2；沒寫或寫錯＝0。</p>
+  ${pts.map((x,i)=>`<div class="swg-pt"><span class="swg-w">${swNum(x.w)} 分</span><span class="swg-t">${esc(x.t)}</span><span class="swg-seg" role="radiogroup" aria-label="第 ${i+1} 個給分點">${SWG_LV.map(([v,t])=>`<button type="button" role="radio" aria-checked="${g.p[i]===v}" class="${g.p[i]===v?'on':''}" data-gp="${i}" data-v="${v}">${t}</button>`).join('')}</span></div>`).join('')}</fieldset>
+  ${swOnly(q)?'':`<fieldset class="swg-sec"><legend>二、理論、法規與名詞 <b>${swNum(c.B)}</b>／4</legend><p class="small mute">每正確使用一個 1 分，最多 4 分；用錯一個扣 1 分，最低 0 分。</p>
+  ${keys.length?`<div class="swg-keys">${keys.map((k,i)=>`<label><input type="checkbox" data-gk="${i}" ${g.k[i]?'checked':''}><span>${esc(k)}</span></label>`).join('')}</div>`:'<p class="small mute">這題沒有對應到課本關鍵詞，請用下面的「其他正確使用的」自己計數。</p>'}
+  <div class="swg-cnt"><span>其他正確使用的理論／法規</span><button type="button" class="sm" data-gc="ko" data-d="-1" aria-label="減一">－</button><b>${g.ko||0}</b><button type="button" class="sm" data-gc="ko" data-d="1" aria-label="加一">＋</button>
+  <span>用錯的（扣分）</span><button type="button" class="sm" data-gc="kw" data-d="-1" aria-label="減一">－</button><b class="mark">${g.kw||0}</b><button type="button" class="sm" data-gc="kw" data-d="1" aria-label="加一">＋</button></div></fieldset>
+  <fieldset class="swg-sec"><legend>三、架構 <b>${swNum(c.C)}</b>／3</legend><div class="swg-keys">${['前言（破題、定義）','分點小標（一、二、三）','結論'].map((t,i)=>`<label><input type="checkbox" data-gs="${i}" ${g.st[i]?'checked':''}><span>${t}　1 分</span></label>`).join('')}</div></fieldset>
+  <fieldset class="swg-sec"><legend>四、教學現場舉例 <b>${swNum(c.D)}</b>／3</legend>${q.example?`<p class="small swg-exh">舉例提示：${esc(q.example)}</p>`:''}
+  <span class="swg-seg" role="radiogroup" aria-label="教學現場舉例">${SWG_EX.map(([v,t,n])=>`<button type="button" role="radio" aria-checked="${g.ex===v}" class="${g.ex===v?'on':''}" data-ge="${v}">${t} ${n}</button>`).join('')}</span></fieldset>`}
+  ${swBreak(q,g)}
+  <div class="row swg-act"><button type="button" class="pri sm" data-gsave>${saved?'更新評分紀錄':'存進作答紀錄'}</button><button type="button" class="sm" data-greset>重設</button>${aiOn?'<button type="button" class="sm ai" data-gai>請 AI 依同一張表評分</button>':''}<span class="small mute" data-gmsg>${saved?'已存：'+swNum(saved.tot)+'／25（'+swGradeOf(saved.tot)[0]+'）':'勾完按「存進作答紀錄」，錯題本和作答紀錄就看得到分數。'}</span></div>
+  <div class="swg-aiout" aria-live="polite"></div></div>`;
+  bind();if(typeof swGradeHook==='function')try{swGradeHook(box,q,mine,()=>g,ng=>{g=ng;swSave(q,g);saved=P(q.id).g;draw();toast('AI 評分已存：'+swNum(g.tot)+'／25')},ng=>{g=ng;draw()})}catch(e){console.error('a1',e)}};
+ const bind=()=>{
+  box.querySelectorAll('[data-gp]').forEach(b=>b.onclick=()=>{g.p[+b.dataset.gp]=b.dataset.v;g.src='self';g.why=null;redraw(b)});
+  box.querySelectorAll('[data-gk]').forEach(x=>x.onchange=()=>{g.k[+x.dataset.gk]=x.checked?1:0;g.src='self';g.why=null;redraw(x)});
+  box.querySelectorAll('[data-gs]').forEach(x=>x.onchange=()=>{g.st[+x.dataset.gs]=x.checked?1:0;g.src='self';g.why=null;redraw(x)});
+  box.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>{const k=b.dataset.gc;g[k]=Math.max(0,Math.min(9,(g[k]||0)+ +b.dataset.d));g.src='self';g.why=null;redraw(b)});
+  box.querySelectorAll('[data-ge]').forEach(b=>b.onclick=()=>{g.ex=b.dataset.ge;g.src='self';g.why=null;redraw(b)});
+  box.querySelector('[data-gsave]').onclick=()=>{swSave(q,g);saved=P(q.id).g;const c=swCalc(q,g);toast('已存：'+swNum(c.tot)+'／25（'+swGradeOf(c.tot)[0]+'）');draw()};
+  box.querySelector('[data-greset]').onclick=()=>{g=swBlank(q);draw()};
+  const ab=box.querySelector('[data-gai]');if(ab)ab.onclick=()=>swAI(q,mine,g,box.querySelector('.swg-aiout'),ng=>{g=ng;swSave(q,g);saved=P(q.id).g;draw();toast('AI 評分已存：'+swNum(g.tot)+'／25')})};
+ /* 重畫後把焦點放回原本那顆（鍵盤操作不跳走） */
+ const redraw=el=>{const sel=el.dataset.gp!=null?`[data-gp="${el.dataset.gp}"][data-v="${el.dataset.v}"]`:el.dataset.gk!=null?`[data-gk="${el.dataset.gk}"]`:el.dataset.gs!=null?`[data-gs="${el.dataset.gs}"]`:el.dataset.gc?`[data-gc="${el.dataset.gc}"][data-d="${el.dataset.d}"]`:el.dataset.ge?`[data-ge="${el.dataset.ge}"]`:'';draw();const n=sel&&box.querySelector(sel);if(n)n.focus({preventScroll:true})};
+ draw()}
+/* AI 評分：同一張表，要求回傳每項等級與理由的 JSON，再轉成同一個明細元件 */
+function swAIPrompt(q,mine){const pts=swPts(q);return `你是台灣教師資格考試（教檢）與教師甄試的閱卷委員。請用下面這張 25 分評分表批改考生的${swOnly(q)?'國語文作答':'申論作答'}，嚴謹、具體，不要因為字數多就給分。
+考試科目：${q.exam}｜${q.subj}
+題目：${q.q}${q.alt?'\n題目附圖說明：'+(Array.isArray(q.alt)?q.alt.join('；'):q.alt):''}
+參考答案：${q.ref||'（無，請依你的專業判斷）'}
+給分點（要點共 ${swMax(q)} 分）：
+${pts.map((x,i)=>`${i+1}. ${x.t}（${swNum(x.w)} 分）`).join('\n')}${swOnly(q)?'':'\n關鍵理論、法規與名詞：'+(swKeys(q).join('、')||'（無清單，請依你的專業判斷）')}
+考生作答：
+${mine}
+
+評分規則：
+一、要點：每個給分點判定 full（完整寫到）、half（只寫到一半）、none（沒寫或寫錯）。
+${swOnly(q)?'':`二、理論法規名詞（最多 4 分）：列出考生「正確使用」的清單內名詞（keys_used，照清單原文）、清單外但正確的理論法規（keys_other）、用錯的（keys_wrong）。
+三、架構：intro（有前言破題）、heads（有分點小標）、concl（有結論），各 true/false。
+四、教學現場舉例：full（具體且貼題，例如學生、班級、課堂、輔導情境）、half（有但空泛）、none（沒有）。
+`}只回 JSON，不要其他文字，理由用繁體中文、台灣用語，每項 60 字內：
+{"points":[{"lv":"full|half|none","why":"命中或漏掉什麼"}]${swOnly(q)?'':',"keys_used":[],"keys_other":[],"keys_wrong":[],"keys_why":"","struct":{"intro":true,"heads":true,"concl":true,"why":""},"example":{"lv":"full|half|none","why":""}'},"summary":"整體評語與最該補強的一點"}
+points 陣列要剛好 ${pts.length} 個，順序同給分點。`}
+/* AI 回傳的 JSON → 評分狀態 g（API 與「貼回 AI 的評分」共用）；不合格式丟出例外 */
+function swAIConv(q,v,src){const pts=swPts(q),keys=swKeys(q);const lv=x=>({full:'f',half:'h',none:'n'})[String(x||'').toLowerCase()]||'n';
+ if(!v||!Array.isArray(v.points))throw Object.assign(new Error('格式不對'),{code:'bad_json'});
+ if(v.points.length!==pts.length)throw Object.assign(new Error('給分點數量不對'),{code:'bad_n',uMsg:'給分點數量不對：這題有 '+pts.length+' 個，AI 回了 '+v.points.length+' 個。請確認貼的是這一題的評分，或請 AI 重給一次。'});
+ const used=new Set((v.keys_used||[]).map(String));const g={src:src||'ai',kn:keys,p:pts.map((_,i)=>lv(v.points[i]&&v.points[i].lv)),k:keys.map(k=>used.has(k)||[...used].some(u=>u&&(k.includes(u)||u.includes(k)))?1:0),
+  ko:Math.min(9,(v.keys_other||[]).length),kw:Math.min(9,(v.keys_wrong||[]).length),st:[v.struct&&v.struct.intro?1:0,v.struct&&v.struct.heads?1:0,v.struct&&v.struct.concl?1:0],ex:lv(v.example&&v.example.lv)};
+ const pw=pts.map((x,i)=>(i+1)+'. '+(SWG_LV.find(z=>z[0]===g.p[i])||[])[1]+'：'+((v.points[i]&&v.points[i].why)||'')).join('　');
+ const kwhy=[(v.keys_used||[]).length?'正確：'+v.keys_used.join('、'):'',(v.keys_other||[]).length?'其他正確：'+v.keys_other.join('、'):'',(v.keys_wrong||[]).length?'用錯：'+v.keys_wrong.join('、'):'',v.keys_why||''].filter(Boolean).join('；');
+ g.why={p:pw,k:kwhy,st:v.struct&&v.struct.why||'',ex:v.example&&v.example.why||'',all:v.summary||''};return g}
+async function swAI(q,mine,g0,out,done){mine=String(mine||'').trim();if(!mine){out.textContent='先寫下你的答案，AI 才能評分。';return}
+ if(!AI||!AI.json){out.textContent='這個版本沒有 AI。';return}out.textContent='AI 評分中…';
+ try{const v=await AI.json(swAIPrompt(q,mine),{imgs:typeof essImgs==='function'?await essImgs():null});const g=swAIConv(q,v,'ai');out.textContent='';done(g)}
+ catch(e){out.textContent=e&&e.code==='rate_limited'?'AI 還在回答上一個問題，等一下再試。':e&&e.code==='not_granted'?'沒有開啟 AI 權限。':e&&e.uMsg?e.uMsg:'AI 這次沒有回傳可用的評分，再按一次試試。'}}
+
+/* ==== tools/mods\a1_byo.js ==== */
+/* a1_ 帶去自己的 AI 評分（從社工網移植；網站不出 AI 費用、不經過任何伺服器，沒有自備 API 金鑰）
+   把題目＋參考答案＋評分表＋作答複製到剪貼簿，另開 ChatGPT／Claude／Gemini；AI 的回覆貼回來解析 JSON，變成同一張評分明細。 */
+const BYO_HEAD='請一律使用繁體中文與台灣用語回答。涉及現行制度、法規條文與數字時，以最新官方公告為準；不確定的地方要直說，不可捏造。\n\n';
+const BYO_TGT={chatgpt:['ChatGPT','https://chatgpt.com/?q=','https://chatgpt.com/'],claude:['Claude','https://claude.ai/new?q=','https://claude.ai/new'],gemini:['Gemini',null,'https://gemini.google.com/app']};
+async function byoCopy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}
+ try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
+async function byoGo(k,prompt){const [name,qu,home]=BYO_TGT[k];const full=BYO_HEAD+prompt;
+ const ok=await byoCopy(full);let url=home;if(qu){const u=qu+encodeURIComponent(full);if(u.length<=6000)url=u}
+ window.open(url,'_blank','noopener');
+ toast(ok?'提問已複製；若 '+name+' 的對話框是空的，直接貼上（Ctrl+V）':'沒辦法自動複製，請到下方「提問內容」手動複製');return ok}
+/* 一排按鈕：label＋三家。make() 在按下時才組提問（拿到最新作答） */
+function byoRow(label,make,extra){const d=document.createElement('div');d.className='byo-row';
+ d.innerHTML=`<span class="byo-l">${esc(label)}</span>${Object.entries(BYO_TGT).map(([k,[n]])=>`<button type="button" class="sm byo-b" data-byo="${k}">${n}</button>`).join('')}<details class="byo-pv"><summary class="small">提問內容</summary><textarea readonly rows="6" aria-label="提問內容"></textarea></details>${extra||''}`;
+ d.querySelectorAll('[data-byo]').forEach(b=>b.onclick=async()=>{const p=make();if(!p)return;d.querySelector('.byo-pv textarea').value=BYO_HEAD+p;await byoGo(b.dataset.byo,p)});
+ d.querySelector('.byo-pv').ontoggle=e=>{const t=d.querySelector('.byo-pv textarea');if(e.target.open&&!t.value){const p=make(true);if(p)t.value=BYO_HEAD+p}};
+ return d}
+const byoGradePrompt=(q,mine)=>swAIPrompt(q,mine).replace('只回 JSON，不要其他文字，','請先用條列逐項說明評分理由（每個給分點、其他項目照評分規則），最後輸出一個 ```json 區塊（區塊內只放 JSON），');
+/* 從 AI 回覆抓最後一個 JSON：先找 ```json 區塊（取最後一個），再找最後一個能解析的 {…} */
+function byoPickJSON(t){t=String(t||'');const bl=[...t.matchAll(/```(?:json)?\s*([\s\S]*?)```/gi)].map(m=>m[1].trim()).filter(x=>x.startsWith('{'));
+ for(const x of bl.reverse()){try{return JSON.parse(x)}catch(e){}}
+ const end=t.lastIndexOf('}');if(end<0)return null;
+ for(let i=t.lastIndexOf('{',end);i>=0;i=i>0?t.lastIndexOf('{',i-1):-1){try{const v=JSON.parse(t.slice(i,end+1));if(v&&Array.isArray(v.points))return v}catch(e){}}
+ for(let i=t.indexOf('{');i>=0&&i<end;i=t.indexOf('{',i+1)){try{return JSON.parse(t.slice(i,end+1))}catch(e){}}
+ return null}
+/* 申論評分元件的掛點（a0_grade.js 每次重畫後呼叫） */
+function swGradeHook(box,q,mine,getG,saveG,setG){const act=box.querySelector('.swg-act');if(!act||box.querySelector('.byo-gr'))return;
+ const rm=/^#result-(.+)$/.exec(location.hash),ra=rm&&S.atts.find(z=>z.id===rm[1]),hw=!!(ra&&ra.hw);
+ const row=byoRow('帶去自己的 AI 依評分表評分',quiet=>{const m=String(mine||'').trim();if(!m){if(hw){if(!quiet)setTimeout(()=>toast('這份只有手寫、還沒轉成文字：請把手寫圖片一起貼給 AI'),2600);return byoGradePrompt(q,'（考生作答是手寫的，在我附上的圖片裡，依頁序閱讀；看不清楚的字不要猜，請註明）')}if(!quiet)toast('先寫下你的答案，再請 AI 評分');return quiet?byoGradePrompt(q,'（尚未作答）'):null}return byoGradePrompt(q,m)},
+  `<details class="byo-paste"><summary class="sm btn">貼回 AI 的評分</summary><textarea rows="6" placeholder="把 AI 的整段回覆貼在這裡（要含最後的 json 區塊）" aria-label="貼上 AI 的評分回覆"></textarea><div class="row"><button type="button" class="pri sm" data-byop>解析並顯示明細</button><span class="small" data-byom aria-live="polite"></span></div></details>`);
+ row.classList.add('byo-gr');act.after(row);
+ if(hw&&!String(mine||'').trim())row.insertAdjacentHTML('afterbegin','<p class="small" style="flex:1 0 100%;margin:0">這份作答只有手寫原稿。先按上面「手寫原稿」的「開啟 → 下載圖片」，再把圖片和提問一起貼給 AI。</p>');
+ row.querySelector('[data-byop]').onclick=()=>{const t=row.querySelector('.byo-paste textarea').value,msg=row.querySelector('[data-byom]');
+  if(!t.trim()){msg.textContent='還沒貼上內容。';return}
+  const v=byoPickJSON(t);if(!v){msg.textContent='找不到 JSON：請確認有貼到 AI 回覆最後的 ```json 區塊（從 { 到 }）。';msg.className='small mark';return}
+  try{const g=swAIConv(q,v,'ai-paste');setG(g);toast('已解析 AI 的評分，確認後按「存進作答紀錄」');const nb=box.querySelector('.swg-break');nb&&nb.scrollIntoView({block:'nearest'})}
+  catch(e){msg.textContent=e&&e.uMsg||'JSON 的格式不對：要有 points 陣列（每個給分點一個 {"lv":"full|half|none"}）。';msg.className='small mark'}}}
+const byoErr=(m,code)=>Object.assign(new Error(m),{uMsg:m,code});
 
 /* ==== tools/mods\a_qext.js ==== */
 /* a_：題目詳解區擴充（回報詳解、易混淆對照、自我測驗遮答案、課本筆記連結） */
@@ -5194,7 +5415,8 @@ const _bSr2=showResult;showResult=function(id){const r=_bSr2.apply(this,argument
    qt.textContent=s.rem})}}catch(e){console.error('b_review',e)}return r};
 
 /* ==== tools/mods\b_self.js ==== */
-/* b_ 問答題自評：勾評分要點，算出分數，存進 S.prog[id].sc 與作答紀錄 a.self */
+/* 12-22 起自評改用 a0_grade 的 25 分評分表；這裡只負責顯示舊紀錄 a.self
+   b_ 問答題自評：勾評分要點，算出分數，存進 S.prog[id].sc 與作答紀錄 a.self */
 const _bRv=review;review=function(el,q,mine,o){const r=_bRv.apply(this,arguments);try{bSelf(el,q)}catch(e){console.error('b_self',e)}return r};
 function bSelf(el,q){if(q.type==='mc')return;const pts=q.points||[],sum=el.querySelector('[data-ptsum]');if(!sum||!pts.length)return;const p=P(q.id);
  const show=()=>{const c=el.querySelectorAll('[data-pt]:checked').length,t=pts.length;
@@ -5203,7 +5425,7 @@ function bSelf(el,q){if(q.type==='mc')return;const pts=q.points||[],sum=el.query
  el.querySelectorAll('[data-pt]').forEach(x=>x.addEventListener('change',()=>{const sc=show();p.sc=sc;p.sct=Date.now();
   const m=/^#result-(.+)$/.exec(location.hash),a=m&&S.atts.find(z=>z.id===m[1]);
   if(a){(a.self=a.self||{})[q.id]=sc;save('prog','att:'+a.id);bResSum(a.id)}else save('prog')}))}
-function bResSum(id){const a=S.atts.find(x=>x.id===id);if(!a)return;const es=a.qids.filter(x=>{const q=QM.get(x);return q&&q.type!=='mc'&&(q.points||[]).length});if(!es.length)return;
+function bResSum(id){const a=S.atts.find(x=>x.id===id);if(!a||!a.self||(a.grade&&Object.keys(a.grade).length))return;const es=a.qids.filter(x=>{const q=QM.get(x);return q&&q.type!=='mc'&&(q.points||[]).length});if(!es.length)return;
  const d=$$('.stats3>div')[2];if(!d)return;let el=d.querySelector('.b-ss');if(!el){el=document.createElement('div');el.className='small b-ss';d.appendChild(el)}
  let g=0,t=0,done=0;es.forEach(x=>{const s=a.self&&a.self[x];if(s){g+=s[0];t+=s[1];done++}});
  el.textContent=done?'自評 '+g+'/'+t+(done<es.length?'（還有 '+(es.length-done)+' 題沒自評）':''):'還沒自評'}
@@ -7033,10 +7255,16 @@ function kHomeTip(e){const g=e.target.closest&&e.target.closest('[data-kf]');con
  const s0=(f.secs||[])[0],k=s0&&KB[s0],nm=s0&&typeof h3Sec==='function'?h3Sec(s0):s0;
  const p=document.createElement('div');p.className='kb-pop';p.setAttribute('role','dialog');p.setAttribute('aria-label',f.n);
  p.innerHTML=`<button type="button" class="kb-x" aria-label="關閉">×</button><b>${esc(f.n)}</b>${k&&k.mem?`<p><span class="kb-tag">聯想口訣</span>${esc(k.mem)}</p>`:`<p class="small">${esc(f.d||'')}</p>`}${s0?`<a class="btn sm pri" href="#book-${s0}">去讀「${esc(nm)}」</a>`:''}`;
- const sc=g.closest('svg').parentElement;sc.style.position||(sc.style.position='relative');sc.appendChild(p);
- const r=g.getBoundingClientRect(),R=sc.getBoundingClientRect();p.style.left=Math.max(6,Math.min(R.width-p.offsetWidth-6,r.left-R.left+r.width/2-p.offsetWidth/2))+'px';{let y=r.top-R.top-p.offsetHeight-6;if(y<6)y=r.bottom-R.top+6;p.style.top=y+'px'}
+ /* 掛在 body：舞台框有 overflow:hidden，放在裡面會被裁掉。位置夾在上方列與手機底部分頁列之間 */
+ document.body.appendChild(p);p._t=performance.now();/* 剛滑完就點：延遲的捲動事件不要把小卡關掉 */
+ const r=g.getBoundingClientRect(),vw=document.documentElement.clientWidth,w=p.offsetWidth,h=p.offsetHeight,tp=document.querySelector('.top'),tb=document.querySelector('.tabbar'),tr=tb&&tb.getBoundingClientRect();
+ const lo=Math.max(0,tp?tp.getBoundingClientRect().bottom:0)+8,hi=(tr&&tr.height?tr.top:innerHeight)-8;
+ let x=r.left+r.width/2-w/2,y=r.top-h-6;if(y<lo)y=r.bottom+6;
+ if(y+h>hi){y=r.top+r.height/2-h/2;x=r.right+6+w<=vw-8?r.right+6:r.left-6-w}
+ p.style.left=Math.max(8,Math.min(vw-w-8,x))+scrollX+'px';p.style.top=Math.max(lo,Math.min(hi-h,y))+scrollY+'px';
  p.querySelector('.kb-x').onclick=()=>p.remove()}
 MODINIT.push(()=>{const app=document.getElementById('app')||document.body;let t=0;new MutationObserver(()=>{cancelAnimationFrame(t);t=requestAnimationFrame(()=>{try{kBook()}catch(e){console.error(e)}})}).observe(app,{childList:true,subtree:true});
+ const off=()=>document.querySelector('.kb-pop')?.remove();addEventListener('hashchange',off);addEventListener('resize',off);document.addEventListener('scroll',e=>{const q=document.querySelector('.kb-pop');if(q&&e.target.classList?.contains('h3-scw')&&performance.now()-q._t>300)off()},true);
  document.addEventListener('click',kHomeTip);document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.kb-pop')?.remove();if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-kf]')){e.preventDefault();kHomeTip(e)}})});
 
 /* ==== tools/mods\k_4term.js ==== */
@@ -7322,7 +7550,7 @@ function n2Paint(force){const w=document.querySelector('.planwrap');if(!w)return
 MODINIT.push(()=>{const _vh=V.home;V.home=function(){const r=_vh.apply(this,arguments);try{n2Paint(true)}catch(e){console.error(e)}return r};try{n2Paint(true)}catch(e){console.error(e)}});
 
 /* ==== tools/mods\n3_essay.js ==== */
-/* n3_ 非選題（問答題）計時練習：#essay 抽題計時作答 → 存成作答紀錄（mode:'essay'）→ 成績頁加參考答題架構、自評（b_self）、AI 批改（只在 Claude 版） */
+/* n3_ 非選題（問答題）計時練習：#essay 抽題計時作答 → 存成作答紀錄（mode:'essay'）→ 成績頁加參考答題架構、25 分評分表（a0_grade）、帶去 AI 評分（a1_byo） */
 (()=>{
 const EQ=()=>allQ().filter(q=>q.type==='essay');
 const CF=()=>(S.settings.n3=S.settings.n3||{exam:'',subj:'',lim:20});
@@ -7330,7 +7558,6 @@ const wc=t=>String(t||'').replace(/\s/g,'').length;
 const cut=(t,n)=>{t=String(t||'').trim();return t.length>n?t.slice(0,n)+'…':t};
 let sv=0;const saveLater=()=>{clearTimeout(sv);sv=setTimeout(()=>save('settings'),2500)};
 let tk=0;
-const aiOK=()=>typeof AI!=='undefined'&&!(AI&&AI.local);/* GitHub 版（本機 AI）不顯示；沒 AI 時由 .noai .ai 隱藏 */
 
 /* ---------- 參考答題架構 ---------- */
 function frame(q){
@@ -7365,21 +7592,21 @@ function setup(){const c=CF(),all=EQ();
  const subs=[...new Set(all.filter(q=>!c.exam||q.exam===c.exam).map(q=>q.subj))];if(c.subj&&!subs.includes(c.subj))c.subj='';
  const pool=all.filter(q=>(!c.exam||q.exam===c.exam)&&(!c.subj||q.subj===c.subj));const done=pool.filter(q=>P(q.id).essay).length;
  const his=S.atts.filter(a=>a.mode==='essay').slice(-30).reverse();
- $('#app').innerHTML=`<main><div class="wrap n3"><h1>非選題練習</h1><p class="mute">選科目抽一題，限時寫完再對照參考架構、自評${'<span class="ai">、請 AI 批改</span>'}。</p>
+ $('#app').innerHTML=`<main><div class="wrap n3"><h1>非選題練習</h1><p class="mute">選科目抽一題，限時寫完再對照參考答案，用 25 分評分表自評，或帶去自己的 AI 依同一張表評分。</p>
  <div class="card n3-set"><div class="grid2"><div><h3>考試</h3><div class="chips">${[['','全部'],...exams.map(e=>[e,e])].map(([v,t])=>`<button data-n3e="${esc(v)}" class="${c.exam===v?'on':''}">${esc(t)}</button>`).join('')}</div>
  <h3>科目</h3><select id="n3s" aria-label="科目"><option value="">全部科目</option>${subs.map(s=>`<option ${c.subj===s?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
  <div><h3>作答時間</h3><div class="chips">${[[15,'15 分'],[20,'20 分'],[30,'30 分'],[0,'不計時']].map(([v,t])=>`<button data-lim="${v}" class="${c.lim===v?'on':''}">${t}</button>`).join('')}</div>
  <p class="small mute">時間到會提醒，但不會強制交卷。</p></div></div>
  <div class="row" style="margin-top:14px;align-items:center"><button class="pri" id="n3go" ${pool.length?'':'disabled'}>隨機抽一題</button><span class="small mute">共 ${pool.length} 題，寫過 ${done} 題（優先抽沒寫過的）</span></div></div>
  <details class="card n3-list"><summary>自己挑題目（${pool.length} 題）</summary><div class="list" id="n3l"></div></details>
- <div class="card"><h2>我寫過的答案</h2>${his.length?`<div class="scroll"><table class="n3-his"><thead><tr><th>日期</th><th>題目</th><th>字數</th><th>自評</th><th class="ai">AI</th></tr></thead><tbody>${his.map(hRow).join('')}</tbody></table></div><p class="small mute">也會列在「作答紀錄」的歷次作答裡。</p>`:'<p class="mute">還沒有紀錄，抽一題開始寫吧。</p>'}</div></div></main>`;
+ <div class="card"><h2>我寫過的答案</h2>${his.length?`<div class="scroll"><table class="n3-his"><thead><tr><th>日期</th><th>題目</th><th>字數</th><th>評分</th></tr></thead><tbody>${his.map(hRow).join('')}</tbody></table></div><p class="small mute">也會列在「作答紀錄」的歷次作答裡。</p>`:'<p class="mute">還沒有紀錄，抽一題開始寫吧。</p>'}</div></div></main>`;
  $$('[data-n3e]').forEach(b=>b.onclick=()=>{c.exam=b.dataset.n3e;c.subj='';save('settings');setup()});
  $('#n3s').onchange=e=>{c.subj=e.target.value;save('settings');setup()};
  $$('[data-lim]').forEach(b=>b.onclick=()=>{c.lim=+b.dataset.lim;save('settings');$$('[data-lim]').forEach(x=>x.classList.toggle('on',x===b))});
  $('#n3go').onclick=()=>{const fresh=pool.filter(q=>!P(q.id).essay),from=fresh.length?fresh:pool;begin(from[Math.floor(Math.random()*from.length)])};
  const dl=$('.n3-list');dl.ontoggle=()=>{if(!dl.open||dl.dataset.f)return;dl.dataset.f=1;$('#n3l').innerHTML=pool.map(q=>`<button class="n3-pick" data-q="${esc(q.id)}"><span class="tag">${esc(q.exam)}｜${esc(q.subj)}${q.year?'｜'+q.year:''}</span>${P(q.id).essay?'<span class="tag n3-done">寫過</span>':''}<span>${esc(cut(q.q,70))}</span></button>`).join('');$$('.n3-pick').forEach(b=>b.onclick=()=>begin(QM.get(b.dataset.q)))}}
-function hRow(a){const q=QM.get(a.qids[0]);if(!q)return '';const s=a.self&&a.self[q.id],ai=a.n3ai&&a.n3ai.sc;
- return `<tr><td>${esc(a.day)}</td><td><a href="#result-${esc(a.id)}">${esc(cut(q.q.replace(/^題目：/,''),34))}</a><div class="small mute">${esc(q.subj)}</div></td><td>${wc(a.ans[0])}</td><td>${s?s[0]+'/'+s[1]:'<span class="mute">—</span>'}</td><td class="ai">${ai!=null?esc(ai)+'/10':'<span class="mute">—</span>'}</td></tr>`}
+function hRow(a){const q=QM.get(a.qids[0]);if(!q)return '';const g=a.grade&&a.grade[q.id],s=a.self&&a.self[q.id],o=a.n3ai&&a.n3ai.sc;
+ return `<tr><td>${esc(a.day)}</td><td><a href="#result-${esc(a.id)}">${esc(cut(q.q.replace(/^題目：/,''),34))}</a><div class="small mute">${esc(q.subj)}</div></td><td>${wc(a.ans[0])}</td><td>${g?swNum(g.tot)+'/25'+(g.src==='self'?'':'（AI）'):o!=null?esc(o)+'/10（舊 AI）':s?s[0]+'/'+s[1]+' 個要點':'<span class="mute">—</span>'}</td></tr>`}
 function begin(q){if(!q)return;const c=CF();if(typeof essDrop==='function')essDrop(q.id);c.cur={qid:q.id,text:'',acc:0,run:Date.now(),lim:c.lim*60,warn:0};save('settings');write()}
 function write(){const c=CF(),cur=c.cur,q=QM.get(cur.qid);
  const past=S.atts.filter(a=>a.mode==='essay'&&a.qids[0]===q.id);
@@ -7409,7 +7636,6 @@ async function submit(){const c=CF(),cur=c.cur,q=QM.get(cur.qid);clearInterval(t
  S.atts.push(a);c.cur=null;save('settings','prog','att:'+a.id);location.hash='result-'+a.id}
 
 /* ---------- 成績頁（非選題練習） ---------- */
-function aiPrompt(q,a){const t=a.ans[0]||'';return `你是台灣教師檢定與教師甄試的閱卷委員。請依參考要點批改下面這題申論題，評分要嚴謹但具體。\n題目：${q.q}\n參考答案：${q.ref}\n評分要點：${(q.points||[]).map((x,i)=>(i+1)+'. '+x).join('；')}\n作答時間：${fmt(a.dur)}${a.lim?'（限時 '+Math.round(a.lim/60)+' 分）':''}，字數：${wc(t)}\n考生作答：${t}\n\n請用繁體中文、台灣用語回覆，不要用 Markdown 符號（不要 # 或 **），依下面格式：\n分數：X / 10\n要點檢核：每個評分要點一行，寫「・要點 → 有寫到／部分／沒寫到」\n優點：一兩句\n需要加強：用「・」條列缺漏或不精確的地方\n修改建議：具體說怎麼改，並給一到兩句可直接套用的示範句\n架構建議：是否有定義、分點、舉例、應用影響與結語`}
 function enhance(id){const a=S.atts.find(x=>x.id===id);if(!a||a.mode!=='essay')return;const q=QM.get(a.qids[0]);if(!q)return;
  const st=$$('.hero .stats3>div');if(st[0])st[0].innerHTML=`<div class="small">字數</div><div class="big">${wc(a.ans[0])}</div>`;
  if(st[1]&&a.lim){const ov=a.dur>a.lim;st[1].insertAdjacentHTML('beforeend',`<div class="small">${ov?'超時 '+fmt(a.dur-a.lim):'限時 '+Math.round(a.lim/60)+' 分內完成'}</div>`)}
@@ -7417,23 +7643,14 @@ function enhance(id){const a=S.atts.find(x=>x.id===id);if(!a||a.mode!=='essay')r
  if(a.hw&&typeof essResult==='function')setTimeout(()=>{try{essResult(a,q)}catch(e){console.error('essResult',e)}},0);
  const redo=$('#redo');if(redo){redo.textContent='再練一題';redo.onclick=e=>{e.stopImmediatePropagation();location.hash='essay'}}
  const gh=$('.hero .ghost');if(gh){gh.textContent='換科目';gh.onclick=()=>{location.hash='essay'}}
- const cd=$('.hero .card');if(cd)cd.classList.add('n3-hc');cd.innerHTML=`<h3>這次練習</h3><div class="small mute">${esc(q.exam)}｜${esc(q.subj)}</div><div class="n3-hq">${esc(cut(q.q,90))}</div><div class="small mute">下方先看參考答題架構，再勾評分要點自評${'<span class="ai">，也可以請 AI 批改</span>'}。</div>`;
+ const cd=$('.hero .card');if(cd)cd.classList.add('n3-hc');cd.innerHTML=`<h3>這次練習</h3><div class="small mute">${esc(q.exam)}｜${esc(q.subj)}</div><div class="n3-hq">${esc(cut(q.q,90))}</div><div class="small mute">下方先看參考答題架構與參考答案，再用 25 分評分表自評，或帶去自己的 AI 評分。</div>`;
  const flt=$('#flt');if(flt)flt.style.display='none';
  const it=$('#rl .item');if(!it)return;
  const lab=[...it.querySelectorAll('.small.mute')].find(x=>/^參考答案/.test(x.textContent));
  if(lab)lab.insertAdjacentHTML('beforebegin',frame(q));
  const g=it.querySelector('[data-grade]');if(g)g.closest('.row').style.display='none';
- if(!aiOK())return;
- const pts=it.querySelector('.pts');if(!pts)return;
- pts.insertAdjacentHTML('afterend',`<div class="n3-ai ai"><div class="row"><button class="sm pri" data-n3ai>${a.n3ai?'重新請 AI 批改':'請 AI 批改'}</button><span class="small mute">依參考要點給分數與具體建議</span></div><div class="n3-aiout" aria-live="polite"></div></div>`);
- const out=it.querySelector('.n3-aiout'),btn=it.querySelector('[data-n3ai]');
- if(a.n3ai)out.textContent=a.n3ai.text;
- btn.onclick=async()=>{if(!AI){out.textContent='AI 還沒準備好，等一下再試。';return}if(!String(a.ans[0]||'').trim()){out.textContent='這次沒有寫答案，AI 沒辦法批改。';return}
-  btn.disabled=true;out.textContent='批改中…';
-  try{const r=await AI(aiPrompt(q,a),{onText:({text})=>{out.textContent=text}});const text=r.text||'';out.textContent=text;
-   const m=/分數[：:]\s*(\d+(?:\.\d+)?)/.exec(text);a.n3ai={text,t:Date.now(),sc:m?+m[1]:null};save('att:'+a.id);btn.textContent='重新請 AI 批改'}
-  catch(e){out.textContent=e&&e.code==='rate_limited'?'AI 還在回答上一個問題，等一下再試。':e&&e.code==='not_granted'?'沒有開啟 AI 權限。':'AI 暫時無法回應。'}
-  btn.disabled=false}}
+ /* 舊版 AI 批改的文字紀錄（10 分制）仍可看 */
+ const host=it.querySelector('.swg-host');if(host&&a.n3ai&&a.n3ai.text){host.insertAdjacentHTML('afterend','<details class="n3-ai"><summary class="small">先前的 AI 批改（舊版 10 分制）</summary><div class="n3-aiout"></div></details>');it.querySelector('.n3-aiout').textContent=a.n3ai.text}}
 const _n3Sr=showResult;showResult=function(id){const r=_n3Sr.apply(this,arguments);try{enhance(id)}catch(e){console.error('n3_essay',e)}return r};
 
 MODINIT.push(()=>{NAVG.essay='prac';VT.essay='非選題練習';
@@ -7993,7 +8210,7 @@ function p3Flash(){const f=P3.flash;if(!f)return;const sp=document.getElementByI
  const els=[];hits.forEach(t=>{let i;while(t&&(i=t.data.indexOf(f.term))>=0){const m=i>0?t.splitText(i):t;const rest=m.data.length>f.term.length?m.splitText(f.term.length):null;const s=document.createElement('span');s.className='p3-hit';m.parentNode.insertBefore(s,m);s.appendChild(m);els.push(s);t=rest}});
  if(els[0]){els[0].scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});toast('已標出「'+f.term+'」，共 '+els.length+' 處')}}
 /* 新頁面：標題與側欄 */
-Object.assign(VT,{p3map:'章節心智圖',p3sch:'學者時間軸',p3cmp:'易混淆對照'});Object.assign(NAVG,{p3map:'book',p3sch:'book',p3cmp:'book'});
+Object.assign(VT,{p3map:'心智圖',p3sch:'學者時間軸',p3cmp:'易混淆對照'});Object.assign(NAVG,{p3map:'book',p3sch:'book',p3cmp:'book'});
 const p3Head=(t,sub,extra)=>`<section class="band bband p3-band"><div class="wrap"><div class="small"><a href="#book">課本</a> ／ ${esc(t)}</div><h1 style="margin:4px 0 0;font-size:clamp(24px,3.4vw,34px)">${esc(t)}</h1>${sub?`<p class="small mute" style="margin:6px 0 0">${sub}</p>`:''}${extra||''}</div></section>`;
 MODINIT.push(()=>{const app=document.getElementById('app')||document.body;let t=0;
  new MutationObserver(()=>{cancelAnimationFrame(t);t=requestAnimationFrame(()=>{try{p3Flash()}catch(e){}try{p3Mount()}catch(e){console.error('p3',e)}})}).observe(app,{childList:true,subtree:true});requestAnimationFrame(()=>{try{p3Mount()}catch(e){}})});
@@ -8009,10 +8226,18 @@ P3_MOUNT.push(()=>{const mm=document.querySelector('.mmcard');if(!mm||document.q
 /* ==== tools/mods\p3_1map.js ==== */
 /* p3_ 8. 章節心智圖：章 → 節 → 關鍵詞；點節跳到那一節，點關鍵詞跳過去並標亮 */
 function p3MapOpen(k){P3.map=k;go('p3map')}
-V.p3map=()=>{let k=P3.map;if(!p3Ch(k))k=S.settings.lastBook&&SEC.has(S.settings.lastBook)?p3ChOf(S.settings.lastBook):'0:0';P3.map=k;
+const p3Opts=k=>BOOK.map((b,i)=>`<optgroup label="${esc(b.subj)}"><option value="${i}:all" ${k===i+':all'?'selected':''}>整科心智圖（${esc(b.subj)}）</option>${b.chapters.map((c,j)=>`<option value="${i}:${j}" ${k===i+':'+j?'selected':''}>${esc(c.title)}</option>`).join('')}</optgroup>`).join('');
+/* 整科網狀圖：沿用 src.html 的 mindmap() */
+function p3MapAll(i){const b=BOOK[i],n=BOOK.length;const nb=(j,t)=>`<button class="sm" data-go="${j}:all">${t}</button>`;
+ $('#app').innerHTML=p3Head('整科心智圖','整科的章和節都在這一張；點任一節就翻過去。想看單章的關鍵詞，從選單挑一章。',`<div class="row p3-mapbar"><select id="p3-ch" aria-label="選擇整科或某一章">${p3Opts(i+':all')}</select></div>`)
+  +`<main style="--c:${col(b.subj)}"><div class="wrap"><div class="card">${mindmap(b)}</div><nav class="row p3-mapnav" aria-label="換科">${i>0?nb(i-1,'← '+esc(BOOK[i-1].subj)):'<span></span>'}${i<n-1?nb(i+1,esc(BOOK[i+1].subj)+' →'):''}</nav></div></main>`;
+ const w=$('#app .mm-wrap');w.scrollLeft=(w.scrollWidth-w.clientWidth)/2;
+ $('#p3-ch').onchange=e=>{P3.map=e.target.value;V.p3map();scrollTo(0,0)};
+ $$('.p3-mapnav [data-go]').forEach(x=>x.onclick=()=>{P3.map=x.dataset.go;V.p3map();scrollTo(0,0)})}
+V.p3map=()=>{let k=P3.map;if(!p3Ch(k)&&BOOK.length){const m=/^(\d+):all$/.exec(k||'');const lb=S.settings.lastBook;const i=m&&BOOK[+m[1]]?+m[1]:lb&&SEC.has(lb)?BOOK.indexOf(SEC.get(lb).b):0;P3.map=i+':all';return p3MapAll(i)}
  const x=p3Ch(k);if(!x){$('#app').innerHTML='<main><div class="wrap"><div class="card">課本內容整理中。</div></div></main>';return}
  const {b,c,i,j}=x;const nk=c.sections.reduce((a,s)=>a+(s.keys||[]).length,0);const open=nk<=50;
- const opts=BOOK.map((bb,bi)=>`<optgroup label="${esc(bb.subj)}">${bb.chapters.map((cc,ci)=>`<option value="${bi}:${ci}" ${bi===i&&ci===j?'selected':''}>${esc(cc.title)}</option>`).join('')}</optgroup>`).join('');
+ const opts=p3Opts(k);
  const pv=j>0?`${i}:${j-1}`:i>0?`${i-1}:${BOOK[i-1].chapters.length-1}`:'',nx=j<b.chapters.length-1?`${i}:${j+1}`:i<BOOK.length-1?`${i+1}:0`:'';
  const tree=`<div class="p3-tree" style="--c:${col(b.subj)}"><div class="p3-root"><small>${esc(b.subj)}</small><b>${esc(c.title)}</b>${c.intro?`<span>${esc(c.intro)}</span>`:''}</div>
   <ul class="p3-br">${c.sections.map(s=>{const bn=S.bnotes[s.id]||{};const ks=s.keys||[];return `<li class="p3-sec${bn.r?' read':''}${open?'':' shut'}">
@@ -8028,6 +8253,9 @@ V.p3map=()=>{let k=P3.map;if(!p3Ch(k))k=S.settings.lastBook&&SEC.has(S.settings.
  $('#p3-all').onclick=e=>{const on=e.target.textContent==='全部展開';$$('.p3-sec').forEach(li=>{if(!li.querySelector('.p3-tg').disabled)tg(li,on)});e.target.textContent=on?'全部收合':'全部展開'};
  $$('.p3-keys [data-k]').forEach(x=>x.onclick=()=>p3Jump(x.dataset.sid,x.dataset.k))};
 /* 掛按鈕：課本首頁各章卡片、書頁工具列 */
+P3_MOUNT.push(()=>{const a=document.querySelector('.chgrid')?.closest('.card')?.querySelector('.sec>.pribtn');if(!a||document.getElementById('p3-allmap'))return;
+ a.insertAdjacentHTML('beforebegin','<button type="button" class="btn" id="p3-allmap" style="margin-left:auto">整科心智圖</button>');
+ document.getElementById('p3-allmap').onclick=()=>p3MapOpen(Math.max(0,BOOK.findIndex(b=>b.subj===V.book.s))+':all')});
 P3_MOUNT.push(()=>{$$('.chcard').forEach((cd,ci)=>{if(cd.querySelector('.p3-chbtn'))return;const bk=BOOK.find(b=>b.subj===V.book.s);if(!bk)return;const k=BOOK.indexOf(bk)+':'+ci;
   cd.insertAdjacentHTML('beforeend',`<div class="row p3-chbtn"><button type="button" class="sm" data-m>章節圖</button><button type="button" class="sm" data-p>列印講義</button></div>`);
   cd.querySelector('.p3-chbtn [data-m]').onclick=()=>p3MapOpen(k);cd.querySelector('.p3-chbtn [data-p]').onclick=()=>typeof p3PrintCh==='function'&&p3PrintCh(k)});
@@ -8971,11 +9199,6 @@ V.notes=async function(){const r=await _vn.apply(this,arguments);
    三、轉成文字：有自備金鑰（a1_byoai 的 AI.byo）→ 把各頁畫成圖（長邊 ≤1600）送有視覺的模型，結果填進作答框；
        沒金鑰 → 一鍵帶去 AI（複製圖片／提示詞、下載、開 ChatGPT／Claude／Gemini、貼回文字）
    四、評分時可選附手寫原圖（預設關，essImgs）。 */
-/* 教檢網沒有 a1_byoai：補一點相同介面（一鍵帶去 AI 用） */
-const BYO_TGT={chatgpt:['ChatGPT','https://chatgpt.com/?q=','https://chatgpt.com/'],claude:['Claude','https://claude.ai/new?q=','https://claude.ai/new'],gemini:['Gemini',null,'https://gemini.google.com/app']};
-async function byoCopy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}
- try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
-const byoErr=(m,code)=>Object.assign(new Error(m),{uMsg:m,code});
 const ESS_PROMPT=n=>`這是一份考生的手寫作答，共 ${n} 頁圖片（依序為第 1～${n} 頁）。請把手寫內容逐字轉錄成繁體中文文字。規則：
 1. 逐字照抄，不得補寫、改寫、潤飾、更正或總結，也不要評論或批改。
 2. 保留原本的段落、換行與標號（一、二、（一）、1. 等）。
@@ -9247,7 +9470,7 @@ MODINIT.push(()=>{const app=document.getElementById('app')||document.body;let t=
 const Y3_NAV={
  past:[['jj','教檢'],['jz','教甄']],
  prac:[['review','今日複習'],['wrong','錯題本'],['quick','快問快答'],['essay','非選題'],['start','自訂組卷'],['bank','題庫搜尋'],['p4-sleep','睡前 5 分鐘'],['self','自編題'],['import','匯入題目']],
- book:[['book','四科課本'],['p3map','章節心智圖'],['p3sch','學者時間軸'],['p3cmp','易混淆對照'],['laws','教育法規'],['vocab','形音義總表'],['p4-fav','口訣收藏'],['p4-forget','遺忘熱圖']],
+ book:[['book','四科課本'],['p3map','心智圖'],['p3sch','學者時間軸'],['p3cmp','易混淆對照'],['laws','教育法規'],['vocab','形音義總表'],['p4-fav','口訣收藏'],['p4-forget','遺忘熱圖']],
  me:[['stats','作答紀錄'],['p5-week','每週回顧'],['p5-badge','成就徽章'],['notes','筆記專區'],['p4-recs','我的錄音'],['home-yard','知識家園']],
  friends:[['friends','好友'],['groups','讀書會'],['studyroom','一起讀'],['fplay','好友挑戰']]};
 const Y3_ORDER=['home','past','prac','book','me','friends'];
