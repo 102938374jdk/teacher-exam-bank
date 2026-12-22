@@ -123,7 +123,8 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;g
 .okc{color:var(--ok);font-weight:700}
 .star.on{color:var(--amber);border-color:var(--amber)}
 .dlg{position:fixed;inset:0;background:rgba(10,12,25,.55);display:grid;place-items:center;z-index:20;padding:16px}
-.dlg>div{background:var(--paper);border-radius:22px;padding:26px;max-width:460px;width:100%;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.dlg>div{background:var(--paper);border-radius:22px;padding:26px;max-width:460px;width:100%;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.dlg>div.zoomd{max-width:min(1000px,96vw);padding-top:0}.zoomh{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:var(--paper);padding:12px 0;margin-bottom:6px}.zoomh h3{margin:0}.zoomh button{min-height:44px}
 .stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .stats3>div{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh)}
 .hero .stats3>div{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);box-shadow:none;color:#fff}
@@ -3710,7 +3711,7 @@ function startPaper(k,mode){const qs=BUILT.filter(q=>q.src==='past'&&pk(q)===k).
 async function startIds(ids,mode,label,paper){if(mode==='practice'){const last=S.settings.ansMode||'now';
   const i=await ask('<h3>這回怎麼看答案？</h3><p class="small mute ansmode">'+ids.length+' 題。可以每次重新選。</p>',[['取消'],['每題答完馬上看解析',last==='now'?'pri':''],['全部寫完再一起看',last==='end'?'pri':'']]);
   if(!i)return;S.settings.ansMode=i===1?'now':'end';save('settings');if(i===2)mode='mock'}
- E={qids:ids,ans:{},flag:{},mode,label,paper:paper||'',start:Date.now(),cur:0,limit:est(ids.map(x=>QM.get(x))),done:false};keepE();go('exam')}
+ exInkDrop();E={qids:ids,ans:{},flag:{},mode,label,paper:paper||'',start:Date.now(),cur:0,limit:est(ids.map(x=>QM.get(x))),done:false};keepE();go('exam')}
 function readPaper(k){const qs=BUILT.filter(q=>q.src==='past'&&pk(q)===k).sort((a,b)=>a._o-b._o);clearInterval(tick);
  $('#app').innerHTML=`<section class="band" style="--c:${col(qs[0].subj)}"><div class="wrap"><button class="sm ghost" id="back">← 回考卷列表</button><h1 style="margin-top:16px">${esc(pname(qs[0]))}</h1><p>點選項就會顯示答案與解析；非選題可以先寫再看參考答案。</p></div></section><main style="--c:${col(qs[0].subj)}"><div class="wrap"><div class="list" id="rp"></div></div></main>`;
  $('#back').onclick=()=>route();const rp=$('#rp');
@@ -4240,7 +4241,7 @@ function passResult(a){if(!a.bys)return '';const sc={};let any=0;
  return `<p class="ps-1 small">${any===1?`${esc(s)} ${v} 分：${v>=60?'達平均線':v>=50?'未滿 60，要靠其他科拉平均':'未滿 50，四科只能有一科這樣'}。`:'四科都寫完才能判定及格。'}<a href="#stats">看及格預估</a></p>`}
 
 /* ---------- 維修公告・新版本提示（讀網站根目錄的 status.json） ---------- */
-const BUILD='3d4980cd9a';
+const BUILD='b6adc59465';
 const freshReload=v=>{try{const u=new URL(location.href);u.searchParams.set('v',v||Date.now());location.replace(u.toString())}catch(e){location.reload()}};
 function maintInit(){if(!/^https?:/.test(location.protocol)||BUILD.startsWith('__'))return;
  let st=null,tk=null,timer=null,shown='';
@@ -4826,8 +4827,8 @@ const figSrc=p=>FIGS[p]||p;
 function figHTML(q){if(q.img&&q.img.length)return `<figure class="qfig">${q.img.map(p=>`<button class="qimg" data-zoom="${esc(p)}" aria-label="放大附圖"><img src="${esc(figSrc(p))}" alt="${esc(q.alt||'題目附圖')}" loading="lazy"></button>`).join('')}<figcaption class="small mute">原卷附圖（點圖可放大）</figcaption></figure>`;
  return q.fig?'<p class="small mark">本題原卷有附圖或表格，網頁上無法完整呈現，請搭配原卷。</p>':''}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(!b)return;e.preventDefault();const img=b.querySelector('img');
- const {box,close}=openDlg(`<h3>附圖</h3><img src="${esc(img.src)}" alt="${esc(img.alt)}" style="width:100%;height:auto;border-radius:8px;background:#fff"><p class="small mute">${esc(img.alt)}</p><div class="row" style="justify-content:flex-end"><button class="pri" data-x>關閉</button></div>`);
- box.style.maxWidth='min(1000px,96vw)';box.querySelector('[data-x]').onclick=close;box.addEventListener('cancel',close);box.querySelector('[data-x]').focus()});
+ const {box,close}=openDlg(`<div class="zoomh"><h3>附圖</h3><button class="pri" data-x>關閉</button></div><img src="${esc(img.src)}" alt="${esc(img.alt)}" style="width:100%;height:auto;border-radius:8px;background:#fff"><p class="small mute">${esc(img.alt)}</p>`);
+ box.classList.add('zoomd');box.parentElement.onclick=e=>{if(e.target===box.parentElement)close()};box.querySelector('[data-x]').onclick=close;box.addEventListener('cancel',close);box.querySelector('[data-x]').focus()});
 /* ---------- 單題區塊（每日一題、錯題本練習用） ---------- */
 function qBlock(el,q,o={}){
  const p=S.prog[q.id]||{};
@@ -4907,7 +4908,7 @@ function pick(c,all){let qs=allQ().filter(q=>(!c.kind||q.src===c.kind)&&(!c.exam
  qs.sort((a,b)=>(a.type==='mc'?0:1)-(b.type==='mc'?0:1));
  return all?qs:qs.slice(0,c.n)}
 function startExam(c){const qs=pick(c);if(!qs.length){ask('<h3>沒有題目</h3><p>這個條件下沒有可出的題目。</p>',[['好','pri']]);return}
- E={qids:qs.map(q=>q.id),ans:{},flag:{},mode:c.mode,label:(c.exam||'混合')+(c.subj?'｜'+c.subj:''),start:Date.now(),cur:0,limit:est(qs),done:false};keepE();go('exam')}
+ exInkDrop();E={qids:qs.map(q=>q.id),ans:{},flag:{},mode:c.mode,label:(c.exam||'混合')+(c.subj?'｜'+c.subj:''),start:Date.now(),cur:0,limit:est(qs),done:false};keepE();go('exam')}
 const keepE=()=>{try{localStorage.setItem(CK,JSON.stringify(E))}catch(e){}};
 
 /* ---------- 作答畫面 ---------- */
@@ -4931,7 +4932,7 @@ V.exam=()=>{
  const tog=()=>{if(E.run)pauseE();else{E.run=Date.now();E.paused=0;keepE()}tk()};$('#tp').onclick=tog;$('#tr').onclick=tog;V.exam.tog=tog;
  $('#tset').onclick=async()=>{const r=await form('<h3>計時設定</h3><p class="small mute">倒數時間到不會自動交卷，只會變紅提醒。</p><label class="row">倒數 <input id="f-min" type="number" min="1" max="300" value="'+Math.round(E.limit/60)+'" style="width:90px"> 分鐘</label>',[['取消'],['改成正計時'],['用倒數計時','pri']]);
   if(r.i===1)E.cd=false;if(r.i===2){E.cd=true;E.limit=Math.max(1,Math.min(300,+r['f-min']||Math.round(E.limit/60)))*60}keepE();tk()};
- $('#submit').onclick=async()=>{const un=n-Object.keys(E.ans).filter(k=>E.ans[k]!==''&&E.ans[k]!=null).length;
+ $('#submit').onclick=async()=>{const un=E.qids.filter((_,i)=>!exDone(i)).length;
   const i=await ask('<h3>確定交卷？</h3><p>'+(un?'還有 <b class="mark">'+un+'</b> 題沒作答。':'全部都作答了。')+'</p>',[['再檢查','' ],['交卷','red']]);if(i===1)finish()};
  drawQ();
 };
@@ -4946,26 +4947,33 @@ function drawQ(){const q=QM.get(E.qids[E.cur]);const n=E.qids.length;const a=E.a
  <div class="row"><button id="pv" ${E.cur?'':'disabled'}>上一題</button><button class="pri" id="nx">${E.cur<n-1?'下一題':'看總覽'}</button></div></div>`;
  if(shown)review(qc.querySelector('.res'),q,a);
  qc.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.i));
- const ta=$('#ta');if(ta)ta.oninput=()=>{E.ans[E.cur]=ta.value;keepE();nums()};
+ const ta=$('#ta');if(ta){ta.oninput=()=>{E.ans[E.cur]=ta.value;keepE();nums()};exInkMount(q,ta)}
  $('#fl').onclick=()=>{E.flag[E.cur]=!E.flag[E.cur];keepE();drawQ()};
  if(drawQ.f){const f=drawQ.f;drawQ.f='';setTimeout(()=>{const t=f==='q'?qc.querySelector('b'):qc.querySelector('.opt[data-i="'+f.slice(1)+'"]');if(t){if(f==='q')t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}},0)}$('#pv').onclick=()=>move(-1);$('#nx').onclick=()=>E.cur<n-1?move(1):$('#nums').scrollIntoView({behavior:'smooth'});
  nums()}
 function choose(i){const q=QM.get(E.qids[E.cur]);if(!E.run)return;if(E.mode==='practice'&&E.ans[E.cur]!=null)return;E.ans[E.cur]=i;drawQ.f='o'+i;
  if(E.mode==='practice'&&isOk(q,i)!==null){rec(q.id,isOk(q,i),i);(E.rd=E.rd||{})[E.cur]=1;save('prog')}keepE();drawQ()}
 function move(d){E.cur=Math.max(0,Math.min(E.qids.length-1,E.cur+d));keepE();drawQ.f='q';drawQ();$('#qc').scrollIntoView({block:'nearest'})}
-function nums(){const n=E.qids.length;const done=E.qids.filter((_,i)=>E.ans[i]!=null&&E.ans[i]!=='').length;$('#prog').textContent='已作答 '+done+' / '+n;
- $('#nums').innerHTML=E.qids.map((id,i)=>{const q=QM.get(id),a=E.ans[i];let c=a!=null&&a!==''?'a':'';
-  if(E.mode==='practice'&&q.type==='mc'&&a!=null&&isOk(q,a)!==null)c=isOk(q,a)?'ok':'no';return `<button class="${c} ${E.flag[i]?'f':''} ${i===E.cur?'cur':''}" data-j="${i}" aria-label="第${i+1}題${a!=null&&a!==''?'，已作答':''}${c==='ok'?'，答對':c==='no'?'，答錯':''}${E.flag[i]?'，標記不確定':''}">${i+1}${c==='ok'?'<small aria-hidden="true">✓</small>':c==='no'?'<small aria-hidden="true">✗</small>':''}</button>`}).join('');
+function nums(){const n=E.qids.length;const done=E.qids.filter((_,i)=>exDone(i)).length;$('#prog').textContent='已作答 '+done+' / '+n;
+ $('#nums').innerHTML=E.qids.map((id,i)=>{const q=QM.get(id),a=E.ans[i],dn=exDone(i);let c=dn?'a':'';
+  if(E.mode==='practice'&&q.type==='mc'&&a!=null&&isOk(q,a)!==null)c=isOk(q,a)?'ok':'no';return `<button class="${c} ${E.flag[i]?'f':''} ${i===E.cur?'cur':''}" data-j="${i}" aria-label="第${i+1}題${dn?'，已作答':''}${c==='ok'?'，答對':c==='no'?'，答錯':''}${E.flag[i]?'，標記不確定':''}">${i+1}${c==='ok'?'<small aria-hidden="true">✓</small>':c==='no'?'<small aria-hidden="true">✗</small>':''}</button>`}).join('');
  $$('#nums button').forEach(b=>b.onclick=()=>{E.cur=+b.dataset.j;keepE();drawQ()})}
-addEventListener('keydown',e=>{if(location.hash!=='#exam'||!E||E.done||$('#dlg').innerHTML)return;if(/TEXTAREA|INPUT/.test(e.target.tagName))return;
+addEventListener('keydown',e=>{if(location.hash!=='#exam'||!E||E.done||$('#dlg').innerHTML||WI.on)return;if(/TEXTAREA|INPUT/.test(e.target.tagName))return;
  const k=e.key.toUpperCase();const q=QM.get(E.qids[E.cur]);let i='12345678'.indexOf(k);if(i<0&&k.length===1)i=L.indexOf(k);
  if(q.type==='mc'&&i>=0&&i<q.opts.length){choose(i);e.preventDefault()}else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft')move(-1);else if(k==='F'){E.flag[E.cur]=!E.flag[E.cur];keepE();drawQ()}else if(k==='P'&&V.exam.tog)V.exam.tog()});
 
-function finish(){const qs=E.qids.map(id=>QM.get(id));let c=0,m=0;const bys={};
+/* 作答頁的手寫：E.hwc[題目id]={hw 模式,key 筆跡存放處,ink 有沒有筆跡}；key 含開始時間，每回合各自獨立，交卷後直接記進 a.hwk */
+const exDone=i=>(E.ans[i]!=null&&E.ans[i]!=='')||!!(E.hwc&&E.hwc[E.qids[i]]&&E.hwc[E.qids[i]].ink);
+function exInkMount(q,ta){const e=E,H=e.hwc=e.hwc||{},c=H[q.id]=H[q.id]||{hw:false,key:'essay-x'+e.start+'-'+q.id,ink:0};
+ essMount(q,c,ta,null,ink=>{if(E!==e)return;const v=ink?1:0,ch=c.ink!==v;c.ink=v;keepE();if(ch&&$('#nums'))nums()})}
+function exInkDrop(){if(E&&!E.done&&E.hwc)Object.values(E.hwc).forEach(c=>{if(c.ink)essDropKey(c.key)})}
+function exInkEnd(){if(WI.on&&WI.ess){const c=Object.values(E.hwc||{}).find(x=>x.key===WI.ess.key);if(c)c.ink=essHasInk(WI.nb)?1:0;WI.onExit=null;wExit();const b=$('#w-qbar');if(b)b.hidden=true}
+ const k={};Object.entries(E.hwc||{}).forEach(([id,c])=>{if(c.ink)k[id]=c.key});return Object.keys(k).length?k:null}
+function finish(){const hwk=exInkEnd();const qs=E.qids.map(id=>QM.get(id));let c=0,m=0;const bys={};
  qs.forEach((q,i)=>{const a=E.ans[i];if(q.type!=='mc'){if(a)P(q.id).essay=a;return}if(q.ans==null)return;m++;const ok=!!isOk(q,a);if(ok)c++;
   if(!(E.rd&&E.rd[i])&&(E.mode==='mock'||a!=null))rec(q.id,ok,a);(bys[q.subj]=bys[q.subj]||[0,0])[1]++;if(ok)bys[q.subj][0]++});
  const a={id:'a'+Date.now(),t:Date.now(),day:today(),label:E.label,paper:E.paper||'',mode:E.mode,qids:E.qids,ans:E.ans,flag:E.flag,c,m,n:qs.length,dur:Math.round(used()),qt:Object.fromEntries(Object.entries(E.qt||{}).map(([k,v])=>[k,Math.round(v)])),bys};
- S.atts.push(a);E.done=true;keepE();try{localStorage.removeItem(CK)}catch(e){}E=null;save('prog','att:'+a.id);location.hash='result-'+a.id}
+ if(hwk)a.hwk=hwk;S.atts.push(a);E.done=true;keepE();try{localStorage.removeItem(CK)}catch(e){}E=null;save('prog','att:'+a.id);location.hash='result-'+a.id}
 
 /* ---------- 成績與解析 ---------- */
 function showResult(id){const a=S.atts.find(x=>x.id===id);if(!a){go('stats');return}
@@ -4980,7 +4988,7 @@ function showResult(id){const a=S.atts.find(x=>x.id===id);if(!a){go('stats');ret
   const d=document.createElement('div');d.className='item '+(q.type==='mc'?(ok?'good':'bad'):'');d.dataset.bad=q.type==='mc'&&!ok?1:'';d.dataset.flag=a.flag&&a.flag[i]?1:'';d.dataset.essay=q.type!=='mc'?1:'';
   d.innerHTML=`<div class="row" style="justify-content:space-between"><b>${esc(q.no||i+1)}. ${q.type==='mc'?(q.ans==null?'<span class="mute">無官方答案</span>':ok?'<span class="okc">○ 答對</span>':'<span class="mark">✕ '+(mine==null?'未作答':'答錯')+'</span>'):'問答題'}${a.flag&&a.flag[i]?' <span class="tag">不確定</span>':''}</b><span class="small mute">${a.qt&&a.qt[i]!=null?'用時 '+fmt(a.qt[i])+'・':''}${q.src==='past'?esc(pname(q))+' 第 '+esc(q.no)+' 題':esc(q.subj)}</span></div>
   <p class="qt">${esc(q.q)}</p>${figHTML(q)}${q.type==='mc'?`<ol class="opts">${q.opts.map((t,j)=>`<li><div class="opt ${isR(q,j)?'right':''} ${j===mine&&!ok?'wrong':''}" style="border:1px solid var(--line);border-radius:10px"><i>${L[j]}</i><span>${esc(t)}</span></div></li>`).join('')}</ol>`:''}`;
-  rl.appendChild(d);review(d,q,q.type==='mc'?(mine==null?null:mine):(mine||''),{showMine:true})});
+  rl.appendChild(d);review(d,q,q.type==='mc'?(mine==null?null:mine):(mine||''),{showMine:true});if(a.hwk&&a.hwk[q.id])essResult(a,q,d,a.hwk[q.id])});
  $$('#flt button').forEach(b=>b.onclick=()=>{$$('#flt button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;$$('#rl .item').forEach(it=>it.hidden=f!=='all'&&!it.dataset[f])});
  $('#redo').onclick=()=>{const ids=qs.filter((q,i)=>q&&q.type==='mc'&&isOk(q,a.ans[i])===false||q&&q.type==='mc'&&q.ans!=null&&a.ans[i]==null).map(q=>q.id);if(!ids.length){ask('<h3>全對！</h3><p>這回沒有答錯的選擇題。</p>',[['好','pri']]);return}
   startIds(ids,'practice',a.label+'（訂正）')};
@@ -5205,7 +5213,7 @@ function byoPickJSON(t){t=String(t||'');const bl=[...t.matchAll(/```(?:json)?\s*
  return null}
 /* 申論評分元件的掛點（a0_grade.js 每次重畫後呼叫） */
 function swGradeHook(box,q,mine,getG,saveG,setG){const act=box.querySelector('.swg-act');if(!act||box.querySelector('.byo-gr'))return;
- const rm=/^#result-(.+)$/.exec(location.hash),ra=rm&&S.atts.find(z=>z.id===rm[1]),hw=!!(ra&&ra.hw);
+ const rm=/^#result-(.+)$/.exec(location.hash),ra=rm&&S.atts.find(z=>z.id===rm[1]),hw=!!(ra&&(ra.hwk?ra.hwk[q.id]:ra.hw));
  const row=byoRow('帶去自己的 AI 依評分表評分',quiet=>{const m=String(mine||'').trim();if(!m){if(hw){if(!quiet)setTimeout(()=>toast('這份只有手寫、還沒轉成文字：請把手寫圖片一起貼給 AI'),2600);return byoGradePrompt(q,'（考生作答是手寫的，在我附上的圖片裡，依頁序閱讀；看不清楚的字不要猜，請註明）')}if(!quiet)toast('先寫下你的答案，再請 AI 評分');return quiet?byoGradePrompt(q,'（尚未作答）'):null}return byoGradePrompt(q,m)},
   `<details class="byo-paste"><summary class="sm btn">貼回 AI 的評分</summary><textarea rows="6" placeholder="把 AI 的整段回覆貼在這裡（要含最後的 json 區塊）" aria-label="貼上 AI 的評分回覆"></textarea><div class="row"><button type="button" class="pri sm" data-byop>解析並顯示明細</button><span class="small" data-byom aria-live="polite"></span></div></details>`);
  row.classList.add('byo-gr');act.after(row);
@@ -9216,6 +9224,7 @@ const essBlob=(c,type,q)=>new Promise(ok=>c.toBlob(b=>ok(b),type,q));
 async function essPages(key,long){const nb=await essLoad(key);if(!nb)return [];const L=[];nb.pages.forEach((p,i)=>{if(p.strokes.length)L.push({n:i+1,c:essCanvas(p,long||1600)})});return L}
 async function essDataURLs(key){return (await essPages(key,1600)).map(x=>x.c.toDataURL('image/jpeg',.85))}
 async function essDrop(qid){try{if(WI.sid===essKey(qid)){WI.nb=null;WI.dirty=false;WI.had=false}await wDelBook(essKey(qid))}catch(e){}}
+async function essDropKey(k){try{if(WI.sid===k){WI.nb=null;WI.dirty=false;WI.had=false}await wDelBook(k)}catch(e){}}
 async function essSubmit(a,cur){const nb=await essLoad(essKey(cur.qid));
  if(essHasInk(nb)){const c=JSON.parse(JSON.stringify(nb));c.sid=essAKey(a.id);c.upd=Date.now();await wPut(c);a.hw=1}
  await essDrop(cur.qid)}
@@ -9229,7 +9238,8 @@ async function essOpen(key,q,onExit,bg){wBuildPane();{const x=$('#w-tb [data-a=e
 async function wExitEss(){await wFlush();const cb=WI.onExit;wExit();$('#w-qbar')&&($('#w-qbar').hidden=true);if(cb)cb()}
 /* ---------- 作答頁掛載 ---------- */
 let ESS_CTX=null;
-function essMount(q,cur,ta,sync){ESS_CTX={q,cur,ta,sync};const key=essKey(q.id);
+/* cur.key：歷屆試題／模擬考作答頁自訂筆跡存放處；onInk(有沒有筆跡) */
+function essMount(q,cur,ta,sync,onInk){const key=cur.key||essKey(q.id);ESS_CTX={q,cur,ta,sync,key};
  const tipOn=(()=>{try{return localStorage.getItem('swx-esstip')!=='0'}catch(e){return true}})();
  const box=document.createElement('div');box.className='ess-box';
  box.innerHTML=`<div class="ess-tabs" role="group" aria-label="作答方式"><button type="button" data-m="t" aria-pressed="true">鍵盤／系統手寫</button><button type="button" data-m="h" aria-pressed="false">改用手寫（畫布）</button></div>
@@ -9239,7 +9249,7 @@ function essMount(q,cur,ta,sync){ESS_CTX={q,cur,ta,sync};const key=essKey(q.id);
  ta.before(box);
  const hw=box.querySelector('.ess-hw'),msg=box.querySelector('.ess-msg'),th=box.querySelector('.ess-th');
  box.querySelector('.ess-tip').ontoggle=e=>{try{localStorage.setItem('swx-esstip',e.target.open?'1':'0')}catch(_){}};
- const thumbs=async()=>{const L=await essPages(key,360);th.innerHTML='';L.forEach(x=>{const f=document.createElement('figure');x.c.setAttribute('role','img');x.c.setAttribute('aria-label','手寫第 '+x.n+' 頁');f.appendChild(x.c);const cp=document.createElement('figcaption');cp.textContent='第 '+x.n+' 頁';f.appendChild(cp);th.appendChild(f)});
+ const thumbs=async()=>{const L=await essPages(key,360);if(onInk)onInk(L.length>0);th.innerHTML='';L.forEach(x=>{const f=document.createElement('figure');x.c.setAttribute('role','img');x.c.setAttribute('aria-label','手寫第 '+x.n+' 頁');f.appendChild(x.c);const cp=document.createElement('figcaption');cp.textContent='第 '+x.n+' 頁';f.appendChild(cp);th.appendChild(f)});
   box.querySelector('[data-e=open]').textContent=L.length?'繼續手寫':'開始手寫';box.querySelector('[data-e=ocr]').disabled=!L.length;if(!L.length)th.innerHTML='<p class="small mute">還沒有筆跡。</p>'};
  const mode=m=>{cur.hw=m==='h';box.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));hw.hidden=m!=='h';box.classList.toggle('hw',m==='h');if(m==='h')thumbs()};
  const open=()=>essOpen(key,q,()=>{thumbs();box.scrollIntoView({block:'start'})},'lines').then(()=>{});
@@ -9250,7 +9260,7 @@ function essMount(q,cur,ta,sync){ESS_CTX={q,cur,ta,sync};const key=essKey(q.id);
 const essOCRHook=()=>essOCR();
 function essSay(t,bad){const m=ESS_CTX&&ESS_CTX.msg;if(m){m.textContent=t;m.classList.toggle('mark',!!bad)}}
 /* ---------- 轉成文字 ---------- */
-async function essOCR(){const C=ESS_CTX;if(!C||!document.contains(C.ta))return;const key=essKey(C.q.id);
+async function essOCR(){const C=ESS_CTX;if(!C||!document.contains(C.ta))return;const key=C.key;
  const L=await essPages(key,1600);if(!L.length){toast('手寫畫布還沒有筆跡');return}
  const urls=L.map(x=>x.c.toDataURL('image/jpeg',.85)),prompt=ESS_PROMPT(L.length);
  if(typeof AI!=='undefined'&&AI&&AI.byo){const b=C.ta.closest('main').querySelector('[data-e=ocr]');b&&(b.disabled=true);essSay('轉錄中…（'+L.length+' 頁）');
@@ -9283,11 +9293,11 @@ function essOneClick(L,prompt){const {box,close}=openDlg(`<h3>帶去自己的 AI
   else if(s==='put'){const t=box.querySelector('#ess-back').value.trim();if(!t){say('還沒貼上文字。');return}close();await essFill(t);essSay('已放進下方作答框，請校對。')}});
 }
 /* ---------- 作答紀錄：手寫原稿＋評分附圖 ---------- */
-function essResult(a,q){const it=$('#rl .item');if(!it||it.querySelector('.ess-res'))return;
+function essResult(a,q,it,key){it=it||$('#rl .item');key=key||essAKey(a.id);if(!it||it.querySelector('.ess-res'))return;
  const d=document.createElement('div');d.className='ess-res card';
  d.innerHTML=`<div class="row" style="align-items:center;gap:10px;flex-wrap:wrap"><b>手寫原稿</b><button type="button" class="sm" data-r="view">開啟</button></div>`;
- const fr=it.querySelector('.n3-frame');fr?fr.before(d):it.prepend(d);
-  d.querySelector('[data-r=view]').onclick=async()=>{const L=await essPages(essAKey(a.id),1300);if(!L.length){toast('找不到這份手寫原稿');return}
+ const fr=it.querySelector('.n3-frame');const host=it.querySelector('.swg-host');fr?fr.before(d):a.hwk&&host?host.before(d):it.prepend(d);
+  d.querySelector('[data-r=view]').onclick=async()=>{const L=await essPages(key,1300);if(!L.length){toast('找不到這份手寫原稿');return}
   const {box,close}=openDlg('<h3>手寫原稿</h3><div class="ess-view"></div><div class="row" style="margin-top:14px;justify-content:flex-end"><button type="button" data-v="dl">下載圖片</button><button type="button" class="pri" data-v="x">關閉</button></div>','手寫原稿');
   const v=box.querySelector('.ess-view');L.forEach(x=>{x.c.setAttribute('role','img');x.c.setAttribute('aria-label','手寫第 '+x.n+' 頁');v.appendChild(x.c)});box.addEventListener('cancel',close);
   box.querySelector('[data-v=x]').onclick=close;
